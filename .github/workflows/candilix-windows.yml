@@ -58,17 +58,10 @@ jobs:
         run: cpack -G WIX -V
 
       - name: Start check
-        # Fails if the finished program is missing a DLL or its skin
+        # Opens a karaoke zip and an MP4, answers the first-run questions and
+        # fails if the decks, the lyrics or the video don't appear
         shell: pwsh
-        run: |
-          cmake --install build --prefix portable
-          $s = Join-Path $env:RUNNER_TEMP "settings"
-          New-Item -ItemType Directory $s | Out-Null
-          $p = Start-Process portable/CandilixDJ.exe -ArgumentList "--settings-path","$s" -PassThru
-          Start-Sleep 30
-          if ($p.HasExited) { throw "Candilix DJ closed by itself, code $($p.ExitCode)" }
-          Stop-Process $p
-          Get-Content "$s/mixxx.log" | Select-Object -First 40
+        run: tools/candilix/start_check.ps1
 
       - uses: actions/upload-artifact@v7.0.2
         with:

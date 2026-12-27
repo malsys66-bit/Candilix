@@ -1,0 +1,64 @@
+# Starts the finished program on Windows and checks that it really works.
+$ErrorActionPreference = "Stop"
+cmake --install build --prefix portable | Out-Null
+Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+Add-Type @"
+using System; using System.Text; using System.Runtime.InteropServices;
+public class Win {
+  [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
+  [DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern int GetWindowText(IntPtr h, StringBuilder s, int n);
+  [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int c);
+  [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
+}
+"@
+function Title { $b = New-Object Text.StringBuilder 300; [void][Win]::GetWindowText([Win]::GetForegroundWindow(), $b, 300); $b.ToString() }
+
+$settings = Join-Path $env:RUNNER_TEMP "settings"
+New-Item -ItemType Directory $settings | Out-Null
+$media = (Resolve-Path "tools/candilix/test").Path
+@"
+[Config]
+Version 2.5.7
+hide_menubar 0
+show_menubar_hint 0
+
+[Candilix]
+explorer_path $($media -replace '\\','/')
+"@ | Set-Content "$settings/mixxx.cfg"
+
+$p = Start-Process portable/CandilixDJ.exe -PassThru -ArgumentList "--settings-path","`"$settings`"","`"$media\karaoke.zip`"","`"$media\video.mp4`""
+$log = "$settings/mixxx.log"
+$last = ""
+for ($i = 0; $i -lt 45; $i++) {
+    Start-Sleep 2
+    if ($p.HasExited) { Get-Content $log -Tail 40; throw "Candilix DJ closed by itself, code $($p.ExitCode)" }
+    $title = Title
+    if ($title -ne $last) { Write-Output "Window: $title"; $last = $title }
+    if ($title -match "library directory|Browse|Select Folder") { [Windows.Forms.SendKeys]::SendWait("{ESC}") }
+    elseif ($title -match "Sound|Output Devices") { [Windows.Forms.SendKeys]::SendWait("{ENTER}") }
+    if ((Test-Path $log) -and (Select-String -Path $log -Pattern "shows video from" -Quiet)) { break }
+}
+Start-Sleep 12
+$p.Refresh()
+if (-not $p.HasExited) { [void][Win]::ShowWindow($p.MainWindowHandle, 3); [void][Win]::SetForegroundWindow($p.MainWindowHandle); Start-Sleep 4 }
+
+$area = [Windows.Forms.Screen]::PrimaryScreen.Bounds
+$bitmap = New-Object Drawing.Bitmap $area.Width, $area.Height
+$graphics = [Drawing.Graphics]::FromImage($bitmap)
+$graphics.CopyFromScreen($area.Location, [Drawing.Point]::Empty, $area.Size)
+$jpeg = New-Object IO.MemoryStream
+$bitmap.Save($jpeg, [Drawing.Imaging.ImageFormat]::Jpeg)
+Write-Output "Screen $($area.Width)x$($area.Height)"
+$text = [Convert]::ToBase64String($jpeg.ToArray())
+for ($i = 0; $i -lt $text.Length; $i += 4000) { Write-Output ("PICTURE:" + $text.Substring($i, [Math]::Min(4000, $text.Length - $i))) }
+
+Get-Content $log | Select-String "Karaoke|Video|Skin|Warning|Critical" | ForEach-Object { $_.Line } | Select-Object -First 80
+if ($p.HasExited) { throw "Candilix DJ closed by itself, code $($p.ExitCode)" }
+foreach ($need in "shows karaoke lyrics from", "shows video from") {
+    if (-not (Select-String -Path $log -Pattern $need -Quiet)) { throw "Not in the log: $need" }
+}
+if (Select-String -Path $log -Pattern "No pictures in" -Quiet) { throw "The video could not be read" }
+[void]$p.CloseMainWindow()
+if (-not $p.WaitForExit(20000)) { Write-Output "Still open after 20 seconds, stopping it"; Stop-Process $p }
+else { Write-Output "Closed with code $($p.ExitCode)" }
+exit 0
