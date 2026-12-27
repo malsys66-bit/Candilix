@@ -1,0 +1,84 @@
+
+
+/************** Candilix DJ: file explorer and video ****************/
+
+#ExplorerFolders,
+#ExplorerFiles,
+WFileExplorer QLineEdit {
+  background-color: #0f1015;
+  alternate-background-color: #0c0c10;
+  color: #d9d6d0;
+  border: 1px solid #1c1e27;
+  selection-color: #ffffff;
+  selection-background-color: #30404c;
+  outline: none;
+}
+#ExplorerFolders:focus,
+#ExplorerFiles:focus,
+WFileExplorer QLineEdit:focus {
+  border: 1px solid #ff8c24;
+}
+#ExplorerFolders::item,
+#ExplorerFiles::item {
+  padding: 1px 0px;
+}
+#ExplorerFolders::item:selected,
+#ExplorerFiles::item:selected {
+  background-color: #30404c;
+  color: #ffffff;
+}
+WFileExplorer QHeaderView::section {
+  background-color: #1c1e27;
+  color: #9b9ca8;
+  border: 0px;
+  padding: 2px 4px;
+}
+WFileExplorer QToolButton,
+#VideoControls WVideoDisplayMenu,
+WPushButton#VideoButton {
+  background-color: #1c1e27;
+  color: #d9d6d0;
+  border: 1px solid #2d303e;
+  border-radius: 2px;
+  padding: 2px 6px;
+  font-weight: bold;
+}
+WPushButton#VideoButton {
+  padding: 0px;
+  margin: 0px 1px;
+}
+WPushButton#VideoButton[displayValue="1"],
+WPushButton#VideoButton[pressed="true"] {
+  background-color: #ff8c24;
+  color: #17181d;
+}
+WFileExplorer QToolButton:hover,
+#VideoControls WVideoDisplayMenu:hover {
+  border: 1px solid #ff8c24;
+}
+WFileExplorer QMenu,
+WVideoDisplayMenu QMenu {
+  background-color: #1c1e27;
+  color: #d9d6d0;
+  border: 1px solid #2d303e;
+}
+WFileExplorer QMenu::item,
+WVideoDisplayMenu QMenu::item {
+  padding: 4px 18px;
+}
+WFileExplorer QMenu::item:selected,
+WVideoDisplayMenu QMenu::item:selected {
+  background-color: #ff8c24;
+  color: #17181d;
+}
+WFileExplorer QMenu::item:disabled,
+WVideoDisplayMenu QMenu::item:disabled {
+  color: #6f717f;
+}
+#VideoPanel {
+  background-color: #101116;
+  padding: 0px 3px;
+}
+#ExplorerBox {
+  padding: 2px;
+}

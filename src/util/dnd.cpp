@@ -1,5 +1,6 @@
 #include "util/dnd.h"
 
+#include "candilix/karaokefiles.h"
 #include "control/controlobject.h"
 #include "library/parser.h"
 #include "mixer/playermanager.h"
@@ -34,6 +35,20 @@ bool addFileToList(
         QList<mixxx::FileInfo>* fileInfos) {
     if (!fileInfo.checkFileExists()) {
         return false;
+    }
+
+    if (candilix::isKaraokeContainer(fileInfo.location())) {
+        const QString audio = candilix::resolveKaraoke(fileInfo.location());
+        if (audio.isEmpty()) {
+            return false;
+        }
+        fileInfo = mixxx::FileInfo(audio);
+        // Both halves of an MP3+G pair lead to the same song
+        for (const auto& other : std::as_const(*fileInfos)) {
+            if (other.location() == fileInfo.location()) {
+                return false;
+            }
+        }
     }
 
     // Filter out invalid URLs (eg. files that aren't supported audio

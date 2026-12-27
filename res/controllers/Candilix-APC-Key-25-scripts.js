@@ -11,7 +11,7 @@
 //    with Shift   volume, gain, tempo, then crossfader (4) and headphone mix (8)
 //  Track 1-8      samplers 1-8            Shift: stop
 //  Scene 1-5      library up, down, headphones deck 1, deck 2, sampler panel
-//  Record         record the mix          Play: Auto DJ on or off
+//  Record         record the mix          Play: Automix on or off
 //  Shift + Stop All Clips stops both decks. On its own it does nothing.
 
 var CandilixAPC = {shift: false, connections: [], lastKnob: {}, mk2: false, relative: true};

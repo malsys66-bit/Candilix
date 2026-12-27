@@ -32,6 +32,7 @@
 #ifdef __BROADCAST__
 #include "broadcast/broadcastmanager.h"
 #endif
+#include "candilix/videoengine.h"
 #include "control/controlindicatortimer.h"
 #include "library/library.h"
 #include "library/library_prefs.h"
@@ -326,6 +327,8 @@ void MixxxMainWindow::initialize() {
 
     tryParseAndSetDefaultStyleSheet();
 
+    m_pVideoEngine = std::make_unique<candilix::VideoEngine>(m_pCoreServices->getSettings());
+
     if (!loadConfiguredSkin()) {
         reportCriticalErrorAndQuit(
                 "default skin cannot be loaded - see <b>mixxx</b> trace for more information");
@@ -478,6 +481,8 @@ MixxxMainWindow::~MixxxMainWindow() {
     VERIFY_OR_DEBUG_ASSERT(pSkin.isNull()) {
         qWarning() << "Central widget was not deleted by our sendPostedEvents trick.";
     }
+
+    m_pVideoEngine.reset();
 
     // Delete Controls created by skins
     qDeleteAll(m_skinCreatedControls);

@@ -910,16 +910,16 @@ ControlPickerMenu::ControlPickerMenu(QWidget* pParent)
     pLibraryMenu->addSeparator();
     // Auto DJ
     addLibraryControl("AutoDjAddBottom",
-            tr("Add to Auto DJ Queue (bottom)"),
-            tr("Append the selected track to the Auto DJ Queue"),
+            tr("Add to Automix Queue (bottom)"),
+            tr("Append the selected track to the Automix Queue"),
             pLibraryMenu);
     addLibraryControl("AutoDjAddTop",
-            tr("Add to Auto DJ Queue (top)"),
-            tr("Prepend selected track to the Auto DJ Queue"),
+            tr("Add to Automix Queue (top)"),
+            tr("Prepend selected track to the Automix Queue"),
             pLibraryMenu);
     addLibraryControl("AutoDjAddReplace",
-            tr("Add to Auto DJ Queue (replace)"),
-            tr("Replace Auto DJ Queue with selected tracks"),
+            tr("Add to Automix Queue (replace)"),
+            tr("Replace Automix Queue with selected tracks"),
             pLibraryMenu);
     pLibraryMenu->addSeparator();
     // Search box
@@ -1371,31 +1371,31 @@ ControlPickerMenu::ControlPickerMenu(QWidget* pParent)
             true);
 
     // AutoDJ Controls
-    QMenu* pAutodjMenu = addSubmenu(tr("Auto DJ"));
+    QMenu* pAutodjMenu = addSubmenu(tr("Automix"));
     addControl("[AutoDJ]",
             "shuffle_playlist",
-            tr("Auto DJ Shuffle"),
-            tr("Shuffle the content of the Auto DJ queue"),
+            tr("Automix Shuffle"),
+            tr("Shuffle the content of the Automix queue"),
             pAutodjMenu);
     addControl("[AutoDJ]",
             "skip_next",
-            tr("Auto DJ Skip Next"),
-            tr("Skip the next track in the Auto DJ queue"),
+            tr("Automix Skip Next"),
+            tr("Skip the next track in the Automix queue"),
             pAutodjMenu);
     addControl("[AutoDJ]",
             "add_random_track",
-            tr("Auto DJ Add Random Track"),
-            tr("Add a random track to the Auto DJ queue"),
+            tr("Automix Add Random Track"),
+            tr("Add a random track to the Automix queue"),
             pAutodjMenu);
     addControl("[AutoDJ]",
             "fade_now",
-            tr("Auto DJ Fade To Next"),
+            tr("Automix Fade To Next"),
             tr("Trigger the transition to the next track"),
             pAutodjMenu);
     addControl("[AutoDJ]",
             "enabled",
-            tr("Auto DJ Toggle"),
-            tr("Toggle Auto DJ On/Off"),
+            tr("Automix Toggle"),
+            tr("Toggle Automix On/Off"),
             pAutodjMenu);
 
     // Skin Controls

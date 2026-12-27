@@ -94,11 +94,11 @@ DlgAutoDJ::DlgAutoDJ(WLibrary* parent,
     setupActionButton(pushButtonAddRandomTrack, &DlgAutoDJ::addRandomTrackButton, tr("Random"));
 
     m_enableBtnTooltip = tr(
-            "Enable Auto DJ\n"
+            "Enable Automix\n"
             "\n"
             "Shortcut: Shift+F12");
     m_disableBtnTooltip = tr(
-            "Disable Auto DJ\n"
+            "Disable Automix\n"
             "\n"
             "Shortcut: Shift+F12");
     QString fadeBtnTooltip = tr(
@@ -106,15 +106,15 @@ DlgAutoDJ::DlgAutoDJ(WLibrary* parent,
             "\n"
             "Shortcut: Shift+F11");
     QString skipBtnTooltip = tr(
-            "Skip the next track in the Auto DJ queue\n"
+            "Skip the next track in the Automix queue\n"
             "\n"
             "Shortcut: Shift+F10");
     QString shuffleBtnTooltip = tr(
-            "Shuffle the content of the Auto DJ queue\n"
+            "Shuffle the content of the Automix queue\n"
             "\n"
             "Shortcut: Shift+F9");
     QString addRandomTrackBtnTooltip = tr(
-            "Adds a random track from track sources (crates) to the Auto DJ queue.\n"
+            "Adds a random track from track sources (crates) to the Automix queue.\n"
             "If no track sources are configured, the track is added from the library instead.");
     QString repeatBtnTooltip = tr(
             "Repeat the playlist");
@@ -124,7 +124,7 @@ DlgAutoDJ::DlgAutoDJ(WLibrary* parent,
             // "sec" as in seconds
             "Seconds");
     QString fadeModeTooltip = tr(
-            "Auto DJ Fade Modes\n"
+            "Automix Fade Modes\n"
             "\n"
             "Full Intro + Outro:\n"
             "Play the full intro and outro. Use the intro or outro length as the\n"
@@ -274,20 +274,20 @@ void DlgAutoDJ::autoDJError(AutoDJProcessor::AutoDJError error) {
     switch (error) {
     case AutoDJProcessor::ADJ_NOT_TWO_DECKS:
         QMessageBox::warning(nullptr,
-                tr("Auto DJ"),
-                tr("Auto DJ requires two decks assigned to opposite sides of the crossfader."),
+                tr("Automix"),
+                tr("Automix requires two decks assigned to opposite sides of the crossfader."),
                 QMessageBox::Ok);
         break;
     case AutoDJProcessor::ADJ_BOTH_DECKS_PLAYING:
         QMessageBox::warning(nullptr,
-                tr("Auto DJ"),
-                tr("One deck must be stopped to enable Auto DJ mode."),
+                tr("Automix"),
+                tr("One deck must be stopped to enable Automix mode."),
                 QMessageBox::Ok);
         break;
     case AutoDJProcessor::ADJ_UNUSED_DECK_PLAYING:
         QMessageBox::warning(nullptr,
-                tr("Auto DJ"),
-                tr("Decks not used for Auto DJ must be stopped to enable Auto DJ mode."),
+                tr("Automix"),
+                tr("Decks not used for Automix must be stopped to enable Automix mode."),
                 QMessageBox::Ok);
         break;
     case AutoDJProcessor::ADJ_OK:

@@ -25,7 +25,7 @@
     </message>
     <message>
         <location filename="../../src/library/autodj/autodjfeature.cpp" line="99"/>
-        <source>Clear Auto DJ Queue</source>
+        <source>Clear Automix Queue</source>
         <translation>清除自动 DJ 队列</translation>
     </message>
     <message>
@@ -35,7 +35,7 @@
     </message>
     <message>
         <location filename="../../src/library/autodj/autodjfeature.cpp" line="128"/>
-        <source>Auto DJ</source>
+        <source>Automix</source>
         <translation>自動 DJ</translation>
     </message>
     <message>
@@ -45,8 +45,8 @@
     </message>
     <message>
         <location filename="../../src/library/autodj/autodjfeature.cpp" line="185"/>
-        <source>Do you really want to remove all tracks from the Auto DJ queue?</source>
-        <translation>您真的要从 Auto DJ 队列中删除所有曲目吗？</translation>
+        <source>Do you really want to remove all tracks from the Automix queue?</source>
+        <translation>您真的要从 Automix 队列中删除所有曲目吗？</translation>
     </message>
     <message>
         <location filename="../../src/library/autodj/autodjfeature.cpp" line="186"/>
@@ -92,17 +92,17 @@
     <name>BaseExternalLibraryFeature</name>
     <message>
         <location filename="../../src/library/baseexternallibraryfeature.cpp" line="27"/>
-        <source>Add to Auto DJ Queue (bottom)</source>
+        <source>Add to Automix Queue (bottom)</source>
         <translation>加到自動 DJ 佇列（底部）</translation>
     </message>
     <message>
         <location filename="../../src/library/baseexternallibraryfeature.cpp" line="33"/>
-        <source>Add to Auto DJ Queue (top)</source>
+        <source>Add to Automix Queue (top)</source>
         <translation>加到自動 DJ 佇列（頂部）</translation>
     </message>
     <message>
         <location filename="../../src/library/baseexternallibraryfeature.cpp" line="39"/>
-        <source>Add to Auto DJ Queue (replace)</source>
+        <source>Add to Automix Queue (replace)</source>
         <translation>加到自動 DJ 佇列（取代）</translation>
     </message>
     <message>
@@ -145,7 +145,7 @@
     </message>
     <message>
         <location filename="../../src/library/trackset/baseplaylistfeature.cpp" line="105"/>
-        <source>Add to Auto DJ Queue (bottom)</source>
+        <source>Add to Automix Queue (bottom)</source>
         <translation>加到自動 DJ 佇列（底部）</translation>
     </message>
     <message>
@@ -156,7 +156,7 @@
     </message>
     <message>
         <location filename="../../src/library/trackset/baseplaylistfeature.cpp" line="110"/>
-        <source>Add to Auto DJ Queue (top)</source>
+        <source>Add to Automix Queue (top)</source>
         <translation>加到自動 DJ 佇列（頂部）</translation>
     </message>
     <message>
@@ -219,7 +219,7 @@
     </message>
     <message>
         <location filename="../../src/library/trackset/baseplaylistfeature.cpp" line="115"/>
-        <source>Add to Auto DJ Queue (replace)</source>
+        <source>Add to Automix Queue (replace)</source>
         <translation>加到自動 DJ 佇列（取代）</translation>
     </message>
     <message>
@@ -788,7 +788,7 @@
     </message>
     <message>
         <location filename="../../src/util/cmdlineargs.cpp" line="187"/>
-        <source>Starts Auto DJ when Candilix DJ is launched.</source>
+        <source>Starts Automix when Candilix DJ is launched.</source>
         <translation>启动Mixxx时自动开始DJ。</translation>
     </message>
     <message>
@@ -1916,22 +1916,22 @@ trace    - Above + Profiling messages</source>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="913"/>
-        <source>Add to Auto DJ Queue (bottom)</source>
+        <source>Add to Automix Queue (bottom)</source>
         <translation>將添加到自動 DJ 佇列 （底部）</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="914"/>
-        <source>Append the selected track to the Auto DJ Queue</source>
+        <source>Append the selected track to the Automix Queue</source>
         <translation>將選定的軌道加到自動 DJ 佇列</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="917"/>
-        <source>Add to Auto DJ Queue (top)</source>
+        <source>Add to Automix Queue (top)</source>
         <translation>將添加到自動 DJ 佇列 （頂部）</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="918"/>
-        <source>Prepend selected track to the Auto DJ Queue</source>
+        <source>Prepend selected track to the Automix Queue</source>
         <translation>將選定的軌道，到汽車 DJ 佇列的開頭</translation>
     </message>
     <message>
@@ -2105,22 +2105,22 @@ trace    - Above + Profiling messages</source>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1378"/>
-        <source>Shuffle the content of the Auto DJ queue</source>
+        <source>Shuffle the content of the Automix queue</source>
         <translation>拖曳自動 DJ 柱列中的內容</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1383"/>
-        <source>Skip the next track in the Auto DJ queue</source>
+        <source>Skip the next track in the Automix queue</source>
         <translation>跳過自動 DJ 柱列中的下一曲目</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1397"/>
-        <source>Auto DJ Toggle</source>
+        <source>Automix Toggle</source>
         <translation>自動 DJ 切換</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1398"/>
-        <source>Toggle Auto DJ On/Off</source>
+        <source>Toggle Automix On/Off</source>
         <translation>切換自動 DJ 開啟/關閉</translation>
     </message>
     <message>
@@ -3056,12 +3056,12 @@ trace    - Above + Profiling messages</source>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="921"/>
-        <source>Add to Auto DJ Queue (replace)</source>
+        <source>Add to Automix Queue (replace)</source>
         <translation>加入自動 DJ 柱列 (取代)</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="922"/>
-        <source>Replace Auto DJ Queue with selected tracks</source>
+        <source>Replace Automix Queue with selected tracks</source>
         <translation>以選擇的曲目取代自動 DJ 柱列</translation>
     </message>
     <message>
@@ -3260,32 +3260,32 @@ trace    - Above + Profiling messages</source>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1374"/>
-        <source>Auto DJ</source>
+        <source>Automix</source>
         <translation>自動DJ</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1377"/>
-        <source>Auto DJ Shuffle</source>
+        <source>Automix Shuffle</source>
         <translation>自動 DJ 拖曳</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1382"/>
-        <source>Auto DJ Skip Next</source>
+        <source>Automix Skip Next</source>
         <translation>自動 DJ 跳過下一個</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1387"/>
-        <source>Auto DJ Add Random Track</source>
+        <source>Automix Add Random Track</source>
         <translation>自動 DJ 新增隨機曲目</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1388"/>
-        <source>Add a random track to the Auto DJ queue</source>
+        <source>Add a random track to the Automix queue</source>
         <translation>將一個隨機曲目添加到自動 DJ 佇列</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1392"/>
-        <source>Auto DJ Fade To Next</source>
+        <source>Automix Fade To Next</source>
         <translation>自動 DJ 淡入至下一個</translation>
     </message>
     <message>
@@ -3677,7 +3677,7 @@ trace    - Above + Profiling messages</source>
     </message>
     <message>
         <location filename="../../src/library/trackset/crate/cratefeature.cpp" line="98"/>
-        <source>Auto DJ Track Source</source>
+        <source>Automix Track Source</source>
         <translation>自動 DJ 音軌來源</translation>
     </message>
     <message>
@@ -4010,7 +4010,7 @@ trace    - Above + Profiling messages</source>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="96"/>
-        <source>Enable Auto DJ
+        <source>Enable Automix
 
 Shortcut: Shift+F12</source>
         <translation>启用自动 DJ
@@ -4019,7 +4019,7 @@ Shortcut: Shift+F12</source>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="100"/>
-        <source>Disable Auto DJ
+        <source>Disable Automix
 
 Shortcut: Shift+F12</source>
         <translation>禁用自动 DJ
@@ -4037,19 +4037,19 @@ Shortcut: Shift+F11</source>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="108"/>
-        <source>Skip the next track in the Auto DJ queue
+        <source>Skip the next track in the Automix queue
 
 Shortcut: Shift+F10</source>
-        <translation>跳过 Auto DJ 队列中的下一首曲目
+        <translation>跳过 Automix 队列中的下一首曲目
 
 快捷键：Shift+F10</translation>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="112"/>
-        <source>Shuffle the content of the Auto DJ queue
+        <source>Shuffle the content of the Automix queue
 
 Shortcut: Shift+F9</source>
-        <translation>对 Auto DJ 队列的内容进行随机排序
+        <translation>对 Automix 队列的内容进行随机排序
 
 快捷键：Shift+F9</translation>
     </message>
@@ -4090,12 +4090,12 @@ Shortcut: Shift+F9</source>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="290"/>
-        <source>Decks not used for Auto DJ must be stopped to enable Auto DJ mode.</source>
+        <source>Decks not used for Automix must be stopped to enable Automix mode.</source>
         <translation>要啟用自動 DJ 模式，未使用於自動 DJ 的甲板必須停止。</translation>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="126"/>
-        <source>Auto DJ Fade Modes
+        <source>Automix Fade Modes
 
 Full Intro + Outro:
 Play the full intro and outro. Use the intro or outro length as the
@@ -4147,12 +4147,12 @@ last sound.</source>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="278"/>
-        <source>Auto DJ requires two decks assigned to opposite sides of the crossfader.</source>
+        <source>Automix requires two decks assigned to opposite sides of the crossfader.</source>
         <translation>自动 DJ 需要在交叉渐变器的相对两侧分配两个甲板。</translation>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="284"/>
-        <source>One deck must be stopped to enable Auto DJ mode.</source>
+        <source>One deck must be stopped to enable Automix mode.</source>
         <translation>要啟用自動 DJ 模式，必須停止一個甲板。</translation>
     </message>
     <message>
@@ -4175,7 +4175,7 @@ last sound.</source>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="277"/>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="283"/>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="289"/>
-        <source>Auto DJ</source>
+        <source>Automix</source>
         <translation>自動DJ</translation>
     </message>
     <message>
@@ -4185,7 +4185,7 @@ last sound.</source>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="116"/>
-        <source>Adds a random track from track sources (crates) to the Auto DJ queue.
+        <source>Adds a random track from track sources (crates) to the Automix queue.
 If no track sources are configured, the track is added from the library instead.</source>
         <translation>從軌道來源(音樂箱)添加隨機軌道新增到自動 DJ 柱列。
 如果軌道來源已被設置，則由音樂庫新增。</translation>
@@ -4582,7 +4582,7 @@ You tried to learn: %1,%2</source>
     <name>DlgPrefAutoDJDlg</name>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefautodjdlg.ui" line="119"/>
-        <source>Duration after which a track is eligible for selection by Auto DJ again</source>
+        <source>Duration after which a track is eligible for selection by Automix again</source>
         <translation>持續時間後，軌道有資格再次選擇汽車 DJ</translation>
     </message>
     <message>
@@ -4597,7 +4597,7 @@ You tried to learn: %1,%2</source>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefautodjdlg.ui" line="14"/>
-        <source>Auto DJ Preferences</source>
+        <source>Automix Preferences</source>
         <translation>汽車 DJ 首選項</translation>
     </message>
     <message>
@@ -6742,13 +6742,13 @@ and allows you to pitch adjust them for harmonic mixing.</source>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgpreflibrarydlg.ui" line="197"/>
-        <source>Add track to Auto DJ queue (bottom)</source>
-        <translation>将轨道添加到 Auto DJ 队列（底部）</translation>
+        <source>Add track to Automix queue (bottom)</source>
+        <translation>将轨道添加到 Automix 队列（底部）</translation>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgpreflibrarydlg.ui" line="204"/>
-        <source>Add track to Auto DJ queue (top)</source>
-        <translation>将轨道添加到 Auto DJ 队列（顶部）</translation>
+        <source>Add track to Automix queue (top)</source>
+        <translation>将轨道添加到 Automix 队列（顶部）</translation>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgpreflibrarydlg.ui" line="211"/>
@@ -7557,8 +7557,8 @@ The loudness target is approximate and assumes track pregain and main output lev
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefsounddlg.ui" line="334"/>
-        <source>Deck and Bus outputs are for external mixers. They are post-fader and include effects and crossfader (for Auto DJ). For external mixing, make sure all Candilix DJ faders and EQ knobs are set to their default position (right- or double-click). </source>
-        <translation>Deck 和总线输出用于外部混音器。它们位于推子后，包含效果及交叉推子（用于 Auto DJ）x。进行外部混音时，请确保所有 Candilix DJ 推子和均衡器旋钮均设置为默认位置（右键单击或双击）。</translation>
+        <source>Deck and Bus outputs are for external mixers. They are post-fader and include effects and crossfader (for Automix). For external mixing, make sure all Candilix DJ faders and EQ knobs are set to their default position (right- or double-click). </source>
+        <translation>Deck 和总线输出用于外部混音器。它们位于推子后，包含效果及交叉推子（用于 Automix）x。进行外部混音时，请确保所有 Candilix DJ 推子和均衡器旋钮均设置为默认位置（右键单击或双击）。</translation>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefsounddlg.ui" line="404"/>
@@ -8083,7 +8083,7 @@ Select from different types of displays for the waveform, which differ primarily
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgpreferences.cpp" line="201"/>
-        <source>Auto DJ</source>
+        <source>Automix</source>
         <translation>自動DJ</translation>
     </message>
     <message>
@@ -13385,8 +13385,8 @@ may introduce a &apos;pumping&apos; effect and/or distortion.</source>
     </message>
     <message>
         <location filename="../../src/skin/legacy/tooltips.cpp" line="726"/>
-        <source>Auto DJ is active</source>
-        <translation>Auto DJ 处于活动状态</translation>
+        <source>Automix is active</source>
+        <translation>Automix 处于活动状态</translation>
     </message>
     <message>
         <location filename="../../src/skin/legacy/tooltips.cpp" line="737"/>
@@ -15920,17 +15920,17 @@ This can not be undone!</source>
     </message>
     <message>
         <location filename="../../src/widget/wtrackmenu.cpp" line="299"/>
-        <source>Add to Auto DJ Queue (bottom)</source>
+        <source>Add to Automix Queue (bottom)</source>
         <translation>將添加到自動 DJ 佇列 （底部）</translation>
     </message>
     <message>
         <location filename="../../src/widget/wtrackmenu.cpp" line="302"/>
-        <source>Add to Auto DJ Queue (top)</source>
+        <source>Add to Automix Queue (top)</source>
         <translation>將添加到自動 DJ 佇列 （頂部）</translation>
     </message>
     <message>
         <location filename="../../src/widget/wtrackmenu.cpp" line="305"/>
-        <source>Add to Auto DJ Queue (replace)</source>
+        <source>Add to Automix Queue (replace)</source>
         <translation>加入自動 DJ 柱列 (取代)</translation>
     </message>
     <message>

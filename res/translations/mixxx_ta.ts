@@ -25,7 +25,7 @@
     </message>
     <message>
         <location filename="../../src/library/autodj/autodjfeature.cpp" line="99"/>
-        <source>Clear Auto DJ Queue</source>
+        <source>Clear Automix Queue</source>
         <translation>ஆட்டோ DJ வரிசையை அழிக்கவும்</translation>
     </message>
     <message>
@@ -35,7 +35,7 @@
     </message>
     <message>
         <location filename="../../src/library/autodj/autodjfeature.cpp" line="128"/>
-        <source>Auto DJ</source>
+        <source>Automix</source>
         <translation>ஆட்டோ டி.சே</translation>
     </message>
     <message>
@@ -45,7 +45,7 @@
     </message>
     <message>
         <location filename="../../src/library/autodj/autodjfeature.cpp" line="185"/>
-        <source>Do you really want to remove all tracks from the Auto DJ queue?</source>
+        <source>Do you really want to remove all tracks from the Automix queue?</source>
         <translation>தானி DJ வரிசையில் இருந்து அனைத்து டிராக்குகளையும் அகற்ற விரும்புகிறீர்களா?</translation>
     </message>
     <message>
@@ -92,17 +92,17 @@
     <name>BaseExternalLibraryFeature</name>
     <message>
         <location filename="../../src/library/baseexternallibraryfeature.cpp" line="27"/>
-        <source>Add to Auto DJ Queue (bottom)</source>
+        <source>Add to Automix Queue (bottom)</source>
         <translation>ஆட்டோ DJ வரிசையில் சேர் (கீழே)</translation>
     </message>
     <message>
         <location filename="../../src/library/baseexternallibraryfeature.cpp" line="33"/>
-        <source>Add to Auto DJ Queue (top)</source>
+        <source>Add to Automix Queue (top)</source>
         <translation>ஆட்டோ DJ வரிசையில் சேர் (மேல்)</translation>
     </message>
     <message>
         <location filename="../../src/library/baseexternallibraryfeature.cpp" line="39"/>
-        <source>Add to Auto DJ Queue (replace)</source>
+        <source>Add to Automix Queue (replace)</source>
         <translation>ஆட்டோ டிசே வரிசையில் சேர் (மாற்று)</translation>
     </message>
     <message>
@@ -145,7 +145,7 @@
     </message>
     <message>
         <location filename="../../src/library/trackset/baseplaylistfeature.cpp" line="105"/>
-        <source>Add to Auto DJ Queue (bottom)</source>
+        <source>Add to Automix Queue (bottom)</source>
         <translation>ஆட்டோ DJ வரிசையில் சேர் (கீழே)</translation>
     </message>
     <message>
@@ -156,7 +156,7 @@
     </message>
     <message>
         <location filename="../../src/library/trackset/baseplaylistfeature.cpp" line="110"/>
-        <source>Add to Auto DJ Queue (top)</source>
+        <source>Add to Automix Queue (top)</source>
         <translation>ஆட்டோ DJ வரிசையில் சேர் (மேல்)</translation>
     </message>
     <message>
@@ -219,7 +219,7 @@
     </message>
     <message>
         <location filename="../../src/library/trackset/baseplaylistfeature.cpp" line="115"/>
-        <source>Add to Auto DJ Queue (replace)</source>
+        <source>Add to Automix Queue (replace)</source>
         <translation>ஆட்டோ டிசே வரிசையில் சேர் (மாற்று)</translation>
     </message>
     <message>
@@ -788,7 +788,7 @@
     </message>
     <message>
         <location filename="../../src/util/cmdlineargs.cpp" line="187"/>
-        <source>Starts Auto DJ when Candilix DJ is launched.</source>
+        <source>Starts Automix when Candilix DJ is launched.</source>
         <translation>Candilix DJ தொடங்கப்படும் போது தானி DJ ஐத் தொடங்குகிறது.</translation>
     </message>
     <message>
@@ -1916,22 +1916,22 @@ trace    - Above + Profiling messages</source>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="913"/>
-        <source>Add to Auto DJ Queue (bottom)</source>
+        <source>Add to Automix Queue (bottom)</source>
         <translation>ஆட்டோ DJ வரிசையில் சேர் (கீழே)</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="914"/>
-        <source>Append the selected track to the Auto DJ Queue</source>
+        <source>Append the selected track to the Automix Queue</source>
         <translation>தேர்ந்தெடுக்கப்பட்ட டிராக்கை ஆட்டோ டிசே வரிசையில் இணைக்கவும்</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="917"/>
-        <source>Add to Auto DJ Queue (top)</source>
+        <source>Add to Automix Queue (top)</source>
         <translation>ஆட்டோ DJ வரிசையில் சேர் (மேல்)</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="918"/>
-        <source>Prepend selected track to the Auto DJ Queue</source>
+        <source>Prepend selected track to the Automix Queue</source>
         <translation>தேர்ந்தெடுக்கப்பட்ட ட்ராக்கை ஆட்டோ டிசே வரிசைக்கு முன்வைக்கவும்</translation>
     </message>
     <message>
@@ -2105,22 +2105,22 @@ trace    - Above + Profiling messages</source>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1378"/>
-        <source>Shuffle the content of the Auto DJ queue</source>
+        <source>Shuffle the content of the Automix queue</source>
         <translation>ஆட்டோ டிசே வரிசையின் உள்ளடக்கத்தை கலக்கவும்</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1383"/>
-        <source>Skip the next track in the Auto DJ queue</source>
+        <source>Skip the next track in the Automix queue</source>
         <translation>ஆட்டோ டிசே வரிசையில் அடுத்த ட்ராக்கைத் தவிர்க்கவும்</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1397"/>
-        <source>Auto DJ Toggle</source>
+        <source>Automix Toggle</source>
         <translation>ஆட்டோ டிசே நிலைமாற்று</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1398"/>
-        <source>Toggle Auto DJ On/Off</source>
+        <source>Toggle Automix On/Off</source>
         <translation>ஆட்டோ DJ ஆன்/ஆஃப்</translation>
     </message>
     <message>
@@ -3056,12 +3056,12 @@ trace    - Above + Profiling messages</source>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="921"/>
-        <source>Add to Auto DJ Queue (replace)</source>
+        <source>Add to Automix Queue (replace)</source>
         <translation>ஆட்டோ டிசே வரிசையில் சேர் (மாற்று)</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="922"/>
-        <source>Replace Auto DJ Queue with selected tracks</source>
+        <source>Replace Automix Queue with selected tracks</source>
         <translation>தேர்ந்தெடுக்கப்பட்ட டிராக்குகளுடன் ஆட்டோ டிசே வரிசையை மாற்றவும்</translation>
     </message>
     <message>
@@ -3260,32 +3260,32 @@ trace    - Above + Profiling messages</source>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1374"/>
-        <source>Auto DJ</source>
+        <source>Automix</source>
         <translation>ஆட்டோ டி.சே</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1377"/>
-        <source>Auto DJ Shuffle</source>
+        <source>Automix Shuffle</source>
         <translation>ஆட்டோ டிசே சஃபிள்</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1382"/>
-        <source>Auto DJ Skip Next</source>
+        <source>Automix Skip Next</source>
         <translation>ஆட்டோ டிசே ச்கிப் நெக்ச்ட்</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1387"/>
-        <source>Auto DJ Add Random Track</source>
+        <source>Automix Add Random Track</source>
         <translation>ஆட்டோ டிசே ரேண்டம் டிராக்கைச் சேர்க்கவும்</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1388"/>
-        <source>Add a random track to the Auto DJ queue</source>
+        <source>Add a random track to the Automix queue</source>
         <translation>ஆட்டோ டிசே வரிசையில் ரேண்டம் டிராக்கைச் சேர்க்கவும்</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1392"/>
-        <source>Auto DJ Fade To Next</source>
+        <source>Automix Fade To Next</source>
         <translation>ஆட்டோ டிசே ஃபேட் டு நெக்ச்ட்</translation>
     </message>
     <message>
@@ -3677,7 +3677,7 @@ trace    - Above + Profiling messages</source>
     </message>
     <message>
         <location filename="../../src/library/trackset/crate/cratefeature.cpp" line="98"/>
-        <source>Auto DJ Track Source</source>
+        <source>Automix Track Source</source>
         <translation>ஆட்டோ டிசே ட்ராக் சான்று</translation>
     </message>
     <message>
@@ -4010,7 +4010,7 @@ trace    - Above + Profiling messages</source>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="96"/>
-        <source>Enable Auto DJ
+        <source>Enable Automix
 
 Shortcut: Shift+F12</source>
         <translation>ஆட்டோ டிசேயை இயக்கு 
@@ -4019,7 +4019,7 @@ Shortcut: Shift+F12</source>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="100"/>
-        <source>Disable Auto DJ
+        <source>Disable Automix
 
 Shortcut: Shift+F12</source>
         <translation>ஆட்டோ டிசேயை முடக்கு 
@@ -4037,7 +4037,7 @@ Shortcut: Shift+F11</source>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="108"/>
-        <source>Skip the next track in the Auto DJ queue
+        <source>Skip the next track in the Automix queue
 
 Shortcut: Shift+F10</source>
         <translation>ஆட்டோ டிசே வரிசையில் அடுத்த ட்ராக்கைத் தவிர்க்கவும் 
@@ -4046,7 +4046,7 @@ Shortcut: Shift+F10</source>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="112"/>
-        <source>Shuffle the content of the Auto DJ queue
+        <source>Shuffle the content of the Automix queue
 
 Shortcut: Shift+F9</source>
         <translation>ஆட்டோ டிசே வரிசையின் உள்ளடக்கத்தை கலக்கவும் 
@@ -4090,12 +4090,12 @@ Shortcut: Shift+F9</source>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="290"/>
-        <source>Decks not used for Auto DJ must be stopped to enable Auto DJ mode.</source>
+        <source>Decks not used for Automix must be stopped to enable Automix mode.</source>
         <translation>ஆட்டோ டிசே பயன்முறையை இயக்க, ஆட்டோ டிசேக்கு பயன்படுத்தப்படாத டெக்குகள் நிறுத்தப்பட வேண்டும்.</translation>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="126"/>
-        <source>Auto DJ Fade Modes
+        <source>Automix Fade Modes
 
 Full Intro + Outro:
 Play the full intro and outro. Use the intro or outro length as the
@@ -4147,12 +4147,12 @@ last sound.</source>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="278"/>
-        <source>Auto DJ requires two decks assigned to opposite sides of the crossfader.</source>
+        <source>Automix requires two decks assigned to opposite sides of the crossfader.</source>
         <translation>ஆட்டோ டிசேக்கு கிராச்ஃபேடரின் எதிர் பக்கங்களில் இரண்டு அடுக்குகள் ஒதுக்கப்பட வேண்டும்.</translation>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="284"/>
-        <source>One deck must be stopped to enable Auto DJ mode.</source>
+        <source>One deck must be stopped to enable Automix mode.</source>
         <translation>ஆட்டோ டிசே பயன்முறையை இயக்க ஒரு டெக் நிறுத்தப்பட வேண்டும்.</translation>
     </message>
     <message>
@@ -4175,7 +4175,7 @@ last sound.</source>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="277"/>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="283"/>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="289"/>
-        <source>Auto DJ</source>
+        <source>Automix</source>
         <translation>ஆட்டோ டி.சே</translation>
     </message>
     <message>
@@ -4185,7 +4185,7 @@ last sound.</source>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="116"/>
-        <source>Adds a random track from track sources (crates) to the Auto DJ queue.
+        <source>Adds a random track from track sources (crates) to the Automix queue.
 If no track sources are configured, the track is added from the library instead.</source>
         <translation>ட்ராக் மூலங்களிலிருந்து (கிரேட்ச்) ஆட்டோ டிசே வரிசையில் ஒரு சீரற்ற டிராக்கைச் சேர்க்கிறது. 
 டிராக் ஆதாரங்கள் எதுவும் கட்டமைக்கப்படவில்லை என்றால், அதற்குப் பதிலாக லைப்ரரியில் இருந்து டிராக் சேர்க்கப்படும்.</translation>
@@ -4584,7 +4584,7 @@ You tried to learn: %1,%2</source>
     <name>DlgPrefAutoDJDlg</name>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefautodjdlg.ui" line="119"/>
-        <source>Duration after which a track is eligible for selection by Auto DJ again</source>
+        <source>Duration after which a track is eligible for selection by Automix again</source>
         <translation>ஆட்டோ டிசே மூலம் மீண்டும் ஒரு ட்ராக் தேர்வு செய்யத் தகுதிபெறும் காலம்</translation>
     </message>
     <message>
@@ -4599,7 +4599,7 @@ You tried to learn: %1,%2</source>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefautodjdlg.ui" line="14"/>
-        <source>Auto DJ Preferences</source>
+        <source>Automix Preferences</source>
         <translation>ஆட்டோ DJ விருப்பத்தேர்வுகள்</translation>
     </message>
     <message>
@@ -6752,12 +6752,12 @@ and allows you to pitch adjust them for harmonic mixing.</source>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgpreflibrarydlg.ui" line="197"/>
-        <source>Add track to Auto DJ queue (bottom)</source>
+        <source>Add track to Automix queue (bottom)</source>
         <translation>ஆட்டோ டிசே வரிசையில் டிராக்கைச் சேர்க்கவும் (கீழே)</translation>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgpreflibrarydlg.ui" line="204"/>
-        <source>Add track to Auto DJ queue (top)</source>
+        <source>Add track to Automix queue (top)</source>
         <translation>ஆட்டோ டிசே வரிசையில் டிராக்கைச் சேர்க்கவும் (மேல்)</translation>
     </message>
     <message>
@@ -7567,7 +7567,7 @@ The loudness target is approximate and assumes track pregain and main output lev
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefsounddlg.ui" line="334"/>
-        <source>Deck and Bus outputs are for external mixers. They are post-fader and include effects and crossfader (for Auto DJ). For external mixing, make sure all Candilix DJ faders and EQ knobs are set to their default position (right- or double-click). </source>
+        <source>Deck and Bus outputs are for external mixers. They are post-fader and include effects and crossfader (for Automix). For external mixing, make sure all Candilix DJ faders and EQ knobs are set to their default position (right- or double-click). </source>
         <translation>டெக் மற்றும் பச் வெளியீடுகள் வெளிப்புற கலவைகளுக்கானது. அவை போச்ட் ஃபேடர் மற்றும் விளைவுகள் மற்றும் கிராச்ஃபேடர் (ஆட்டோ டிசேக்கு) ஆகியவை அடங்கும். வெளிப்புற கலவைக்கு, அனைத்து Candilix DJ ஃபேடர்கள் மற்றும் EQ கைப்பிடிகள் அவற்றின் இயல்பு நிலைக்கு அமைக்கப்பட்டுள்ளதா என்பதை உறுதிப்படுத்தவும் (வலது அல்லது இருமுறை சொடுக்கு செய்யவும்).</translation>
     </message>
     <message>
@@ -8103,7 +8103,7 @@ Select from different types of displays for the waveform, which differ primarily
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgpreferences.cpp" line="201"/>
-        <source>Auto DJ</source>
+        <source>Automix</source>
         <translation>ஆட்டோ டி.சே</translation>
     </message>
     <message>
@@ -13414,7 +13414,7 @@ may introduce a &apos;pumping&apos; effect and/or distortion.</source>
     </message>
     <message>
         <location filename="../../src/skin/legacy/tooltips.cpp" line="726"/>
-        <source>Auto DJ is active</source>
+        <source>Automix is active</source>
         <translation>ஆட்டோ டிசே செயலில் உள்ளது</translation>
     </message>
     <message>
@@ -15949,17 +15949,17 @@ This can not be undone!</source>
     </message>
     <message>
         <location filename="../../src/widget/wtrackmenu.cpp" line="299"/>
-        <source>Add to Auto DJ Queue (bottom)</source>
+        <source>Add to Automix Queue (bottom)</source>
         <translation>ஆட்டோ DJ வரிசையில் சேர் (கீழே)</translation>
     </message>
     <message>
         <location filename="../../src/widget/wtrackmenu.cpp" line="302"/>
-        <source>Add to Auto DJ Queue (top)</source>
+        <source>Add to Automix Queue (top)</source>
         <translation>ஆட்டோ DJ வரிசையில் சேர் (மேல்)</translation>
     </message>
     <message>
         <location filename="../../src/widget/wtrackmenu.cpp" line="305"/>
-        <source>Add to Auto DJ Queue (replace)</source>
+        <source>Add to Automix Queue (replace)</source>
         <translation>ஆட்டோ டிசே வரிசையில் சேர் (மாற்று)</translation>
     </message>
     <message>

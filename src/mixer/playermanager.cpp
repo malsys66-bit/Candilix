@@ -3,6 +3,7 @@
 #include <QRegularExpression>
 
 #include "audio/types.h"
+#include "candilix/karaokefiles.h"
 #include "control/controlobject.h"
 #include "effects/effectsmanager.h"
 #include "engine/channels/enginedeck.h"
@@ -658,7 +659,12 @@ void PlayerManager::slotLoadLocationToPlayer(
         const QString& location, const QString& group, bool play) {
     // The library will get the track and then signal back to us to load the
     // track via slotLoadTrackToPlayer.
-    emit loadLocationToPlayer(location, group, play);
+    const QString audio = candilix::resolveKaraoke(location);
+    if (audio.isEmpty()) {
+        qWarning() << "No karaoke song found in" << location;
+        return;
+    }
+    emit loadLocationToPlayer(audio, group, play);
 }
 
 void PlayerManager::slotLoadLocationToPlayerMaybePlay(

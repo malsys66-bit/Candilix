@@ -1,3 +1,4 @@
+#include "candilix/karaokefiles.h"
 #include "library/dao/trackdao.h"
 
 #include <QChar>
@@ -172,10 +173,27 @@ QList<TrackId> TrackDAO::resolveTrackIds(
         const QList<QUrl>& urls,
         ResolveTrackIdFlags flags) {
     QStringList pathList;
+    QSet<QString> karaokeAdded; // both halves of an MP3+G pair may be dropped
     pathList.reserve(urls.size());
     for (const auto& url : urls) {
-        const QString urlStr = url.isLocalFile() ? url.toLocalFile() : url.toString();
-        pathList << "(" + SqlStringFormatter::format(m_database, urlStr) + ")";
+        QString urlStr = url.isLocalFile() ? url.toLocalFile() : url.toString();
+        if (candilix::isKaraokeContainer(urlStr)) {
+            // A karaoke .zip or .cdg stands for the song that belongs to it
+            urlStr = candilix::resolveKaraoke(urlStr);
+            if (urlStr.isEmpty()) {
+                continue;
+            }
+        }
+        const QString entry = "(" + SqlStringFormatter::format(m_database, urlStr) + ")";
+        if (!karaokeAdded.contains(entry)) {
+            pathList << entry;
+        }
+        if (!candilix::findCdg(urlStr).isEmpty()) {
+            karaokeAdded.insert(entry);
+        }
+    }
+    if (pathList.isEmpty()) {
+        return {};
     }
 
     return resolveTrackIds(pathList, flags);

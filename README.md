@@ -10,11 +10,15 @@ Changed by DJ Candilix, December 2026:
 
 - Name, logo, icons and installer pictures
 - A new default layout, "Candilix", made from the LateNight skin
+- A file explorer with all drives and folders, for dragging files to decks, playlists and Automix
+- A video and karaoke screen that follows the decks and crossfader, with full screen output on a second display
+- MP4 pictures, MP3+G (.cdg) karaoke and karaoke zips
+- Auto DJ is called Automix and has its buttons on the main screen
 - A controller mapping for the Akai APC Key 25, original and mk2
 - Its own settings folder, so it can sit beside a normal Mixxx install
 - A Windows build in `.github/workflows/candilix-windows.yml`
 
-The scripts that make the artwork, skin and renamed text are in `tools/candilix`.
+The new code is in `src/candilix`. The scripts that make the artwork, skin and renamed text are in `tools/candilix`.
 
 ## Licence
 

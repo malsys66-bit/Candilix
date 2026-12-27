@@ -51,3 +51,16 @@ for n in ("waveform.xml", "decks/overview.xml", "samplers/overview.xml"):
     for k, c in (("Low", "#ff8c24"), ("Mid", "#ffe0b0"), ("High", "#6fb1d8")):
         x = x.replace(f"<SignalRGB{k}Color></SignalRGB{k}Color>", f"<SignalRGB{k}Color>{c}</SignalRGB{k}Color>")
     q.write_text(x)
+
+# File explorer, video screen and Automix buttons
+X = pathlib.Path("tools/candilix/skin_extra")
+shutil.copy(X / "library.xml", D / "library.xml")
+q = D / "style_theme.qss"; q.write_text(q.read_text() + (X / "style.qss").read_text())
+q = D / "toolbar.xml"; x = q.read_text(); end = "        </Children>\n        <Connection>\n          <ConfigKey>[Skin],show_maximized_library</ConfigKey>"
+assert x.count(end) == 2
+q.write_text(x.replace(end, (X / "toolbar_buttons.xml").read_text() + end))
+x = p.read_text()
+x = x.replace('config_key="[Skin],show_library_coverart">1<', 'config_key="[Skin],show_library_coverart">0<')
+mark = "    <!-- Library -->\n"; assert mark in x
+x = x.replace(mark, mark + '      <attribute persist="true" config_key="[Skin],show_explorer">1</attribute>\n      <attribute persist="true" config_key="[Skin],show_video">1</attribute>\n', 1)
+p.write_text(x)

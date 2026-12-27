@@ -12,8 +12,9 @@ def brand(s):
     def hold(m): held.append(m.group(0)); return "\0%d\0" % (len(held) - 1)
     s = KEEP.sub(hold, s)
     s = re.sub(r"\bMixxx\b", NAME, s)
+    s = re.sub(r"(?<!\[)\bAuto DJ\b(?!\])", "Automix", s)
     return re.sub("\0(\\d+)\0", lambda m: held[int(m.group(1))], s)
-SKIPFILE = ("upgrade.cpp", "sandbox.cpp", "engineprime", "encoderffmpeg", "main.cpp", "weffectparameternamebase", "versionstore", "defs_urls", "dlgabout.cpp", "/test/", "/qml/", "dlgtrackmetadataexport_never")
+SKIPFILE = ("upgrade.cpp", "sandbox.cpp", "engineprime", "encoderffmpeg", "main.cpp", "weffectparameternamebase", "versionstore", "defs_urls", "dlgabout.cpp", "/test/", "/dao/", "/candilix/", "autodjprocessor", "/qml/", "dlgtrackmetadataexport_never")
 SKIPLINE = re.compile(r"qDebug|qWarning|qInfo|qCritical|kLogger|setAuthor|Timer|kRoot|QML_|^\s*//|mixxxdj/|org\.mixxx")
 LIT = re.compile(r'"(?:[^"\\\n]|\\.)*"')
 n = 0
@@ -34,7 +35,7 @@ for f in glob.glob("res/translations/*.ts"):
     def msg(m):
         b = m[0]; s = SRC.search(b)
         if not s or brand(s[1]) == s[1]: return b
-        return re.sub(r"(<(source|translation|numerusform)[^>]*>)(.*?)(</\2>)", lambda k: k[1] + (brand(k[3]) if k[2] == "source" else re.sub(r"\bMixxx\b", NAME, k[3])) + k[4], b, flags=re.S)
+        return re.sub(r"(<(source|translation|numerusform)[^>]*>)(.*?)(</\2>)", lambda k: k[1] + (brand(k[3]) if k[2] == "source" else re.sub(r"\bAuto[- ]DJ\b", "Automix", re.sub(r"\bMixxx\b", NAME, k[3]))) + k[4], b, flags=re.S)
     new = MSG.sub(msg, t)
     if new != t: p.write_text(new, encoding="utf-8", newline=""); n += 1
 print("translation files changed:", n)

@@ -25,7 +25,7 @@
     </message>
     <message>
         <location filename="../../src/library/autodj/autodjfeature.cpp" line="99"/>
-        <source>Clear Auto DJ Queue</source>
+        <source>Clear Automix Queue</source>
         <translation type="unfinished"/>
     </message>
     <message>
@@ -35,7 +35,7 @@
     </message>
     <message>
         <location filename="../../src/library/autodj/autodjfeature.cpp" line="128"/>
-        <source>Auto DJ</source>
+        <source>Automix</source>
         <translation>Самостални Диџеј</translation>
     </message>
     <message>
@@ -45,7 +45,7 @@
     </message>
     <message>
         <location filename="../../src/library/autodj/autodjfeature.cpp" line="185"/>
-        <source>Do you really want to remove all tracks from the Auto DJ queue?</source>
+        <source>Do you really want to remove all tracks from the Automix queue?</source>
         <translation type="unfinished"/>
     </message>
     <message>
@@ -92,17 +92,17 @@
     <name>BaseExternalLibraryFeature</name>
     <message>
         <location filename="../../src/library/baseexternallibraryfeature.cpp" line="27"/>
-        <source>Add to Auto DJ Queue (bottom)</source>
+        <source>Add to Automix Queue (bottom)</source>
         <translation>Додајте у ред самосталног диџеја (доле)</translation>
     </message>
     <message>
         <location filename="../../src/library/baseexternallibraryfeature.cpp" line="33"/>
-        <source>Add to Auto DJ Queue (top)</source>
+        <source>Add to Automix Queue (top)</source>
         <translation>Додајте у ред самосталног диџеја (горе)</translation>
     </message>
     <message>
         <location filename="../../src/library/baseexternallibraryfeature.cpp" line="39"/>
-        <source>Add to Auto DJ Queue (replace)</source>
+        <source>Add to Automix Queue (replace)</source>
         <translation>Додај на Ауто-Диџеј листу (рокада)</translation>
     </message>
     <message>
@@ -145,7 +145,7 @@
     </message>
     <message>
         <location filename="../../src/library/trackset/baseplaylistfeature.cpp" line="105"/>
-        <source>Add to Auto DJ Queue (bottom)</source>
+        <source>Add to Automix Queue (bottom)</source>
         <translation>Додајте у ред самосталног диџеја (доле)</translation>
     </message>
     <message>
@@ -156,7 +156,7 @@
     </message>
     <message>
         <location filename="../../src/library/trackset/baseplaylistfeature.cpp" line="110"/>
-        <source>Add to Auto DJ Queue (top)</source>
+        <source>Add to Automix Queue (top)</source>
         <translation>Додајте у ред самосталног диџеја (горе)</translation>
     </message>
     <message>
@@ -219,7 +219,7 @@
     </message>
     <message>
         <location filename="../../src/library/trackset/baseplaylistfeature.cpp" line="115"/>
-        <source>Add to Auto DJ Queue (replace)</source>
+        <source>Add to Automix Queue (replace)</source>
         <translation>Додај на Ауто-Диџеј листу (рокада)</translation>
     </message>
     <message>
@@ -791,7 +791,7 @@
     </message>
     <message>
         <location filename="../../src/util/cmdlineargs.cpp" line="187"/>
-        <source>Starts Auto DJ when Candilix DJ is launched.</source>
+        <source>Starts Automix when Candilix DJ is launched.</source>
         <translation type="unfinished"/>
     </message>
     <message>
@@ -1916,23 +1916,23 @@ trace    - Above + Profiling messages</source>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="913"/>
-        <source>Add to Auto DJ Queue (bottom)</source>
+        <source>Add to Automix Queue (bottom)</source>
         <translation>Додајте у ред самосталног диџеја (доле)</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="914"/>
-        <source>Append the selected track to the Auto DJ Queue</source>
+        <source>Append the selected track to the Automix Queue</source>
         <translation>Додај одабир на крај
 Ауто-Диџеј листе</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="917"/>
-        <source>Add to Auto DJ Queue (top)</source>
+        <source>Add to Automix Queue (top)</source>
         <translation>Додајте у ред самосталног диџеја (горе)</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="918"/>
-        <source>Prepend selected track to the Auto DJ Queue</source>
+        <source>Prepend selected track to the Automix Queue</source>
         <translation>Додај одабир на почетак Ауто-Диџеј
 листе</translation>
     </message>
@@ -2111,23 +2111,23 @@ trace    - Above + Profiling messages</source>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1378"/>
-        <source>Shuffle the content of the Auto DJ queue</source>
+        <source>Shuffle the content of the Automix queue</source>
         <translation>Промешај листу Ауто-Диџеј-а</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1383"/>
-        <source>Skip the next track in the Auto DJ queue</source>
+        <source>Skip the next track in the Automix queue</source>
         <translation>Прескочи следећу нумеру у Ауто-Диџеј
 листи</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1397"/>
-        <source>Auto DJ Toggle</source>
+        <source>Automix Toggle</source>
         <translation>Ауто ДиЏеј активан</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1398"/>
-        <source>Toggle Auto DJ On/Off</source>
+        <source>Toggle Automix On/Off</source>
         <translation>Прекидач Ауто-Диџеј-а, укљ./искљ.</translation>
     </message>
     <message>
@@ -3078,12 +3078,12 @@ trace    - Above + Profiling messages</source>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="921"/>
-        <source>Add to Auto DJ Queue (replace)</source>
+        <source>Add to Automix Queue (replace)</source>
         <translation>Додај на Ауто-Диџеј листу (рокада)</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="922"/>
-        <source>Replace Auto DJ Queue with selected tracks</source>
+        <source>Replace Automix Queue with selected tracks</source>
         <translation>Нова Ауто-Диџеј листа од одабраних
 нумера</translation>
     </message>
@@ -3286,32 +3286,32 @@ trace    - Above + Profiling messages</source>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1374"/>
-        <source>Auto DJ</source>
+        <source>Automix</source>
         <translation>Самостални Диџеј</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1377"/>
-        <source>Auto DJ Shuffle</source>
+        <source>Automix Shuffle</source>
         <translation>Ауто-Диџеј &quot;шафл&quot;</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1382"/>
-        <source>Auto DJ Skip Next</source>
+        <source>Automix Skip Next</source>
         <translation>Ауто-Диџеј - прескочи следеће</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1387"/>
-        <source>Auto DJ Add Random Track</source>
+        <source>Automix Add Random Track</source>
         <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1388"/>
-        <source>Add a random track to the Auto DJ queue</source>
+        <source>Add a random track to the Automix queue</source>
         <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1392"/>
-        <source>Auto DJ Fade To Next</source>
+        <source>Automix Fade To Next</source>
         <translation>Ауто-Диџеј - постепено пређи на сл.</translation>
     </message>
     <message>
@@ -3704,7 +3704,7 @@ trace    - Above + Profiling messages</source>
     </message>
     <message>
         <location filename="../../src/library/trackset/crate/cratefeature.cpp" line="98"/>
-        <source>Auto DJ Track Source</source>
+        <source>Automix Track Source</source>
         <translation>Селекција за Ауто-Диџеј-а</translation>
     </message>
     <message>
@@ -4040,14 +4040,14 @@ trace    - Above + Profiling messages</source>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="96"/>
-        <source>Enable Auto DJ
+        <source>Enable Automix
 
 Shortcut: Shift+F12</source>
         <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="100"/>
-        <source>Disable Auto DJ
+        <source>Disable Automix
 
 Shortcut: Shift+F12</source>
         <translation type="unfinished"/>
@@ -4061,14 +4061,14 @@ Shortcut: Shift+F11</source>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="108"/>
-        <source>Skip the next track in the Auto DJ queue
+        <source>Skip the next track in the Automix queue
 
 Shortcut: Shift+F10</source>
         <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="112"/>
-        <source>Shuffle the content of the Auto DJ queue
+        <source>Shuffle the content of the Automix queue
 
 Shortcut: Shift+F9</source>
         <translation type="unfinished"/>
@@ -4110,12 +4110,12 @@ Shortcut: Shift+F9</source>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="290"/>
-        <source>Decks not used for Auto DJ must be stopped to enable Auto DJ mode.</source>
+        <source>Decks not used for Automix must be stopped to enable Automix mode.</source>
         <translation>Декови који се не користе за Ауто-Диџеј морају бити заустављени да би се омогућио рад Ауто-Диџеј-а.</translation>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="126"/>
-        <source>Auto DJ Fade Modes
+        <source>Automix Fade Modes
 
 Full Intro + Outro:
 Play the full intro and outro. Use the intro or outro length as the
@@ -4146,12 +4146,12 @@ last sound.</source>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="278"/>
-        <source>Auto DJ requires two decks assigned to opposite sides of the crossfader.</source>
+        <source>Automix requires two decks assigned to opposite sides of the crossfader.</source>
         <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="284"/>
-        <source>One deck must be stopped to enable Auto DJ mode.</source>
+        <source>One deck must be stopped to enable Automix mode.</source>
         <translation>Један од декова мора бити заустављен
 да би се омогућио рад Ауто-Диџеј-а</translation>
     </message>
@@ -4176,7 +4176,7 @@ last sound.</source>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="277"/>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="283"/>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="289"/>
-        <source>Auto DJ</source>
+        <source>Automix</source>
         <translation>Самостални Диџеј</translation>
     </message>
     <message>
@@ -4186,7 +4186,7 @@ last sound.</source>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="116"/>
-        <source>Adds a random track from track sources (crates) to the Auto DJ queue.
+        <source>Adds a random track from track sources (crates) to the Automix queue.
 If no track sources are configured, the track is added from the library instead.</source>
         <translation>Додаје произвољну нумеру из
 селекције (гајбице) на крај
@@ -4612,7 +4612,7 @@ You tried to learn: %1,%2</source>
     <name>DlgPrefAutoDJDlg</name>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefautodjdlg.ui" line="119"/>
-        <source>Duration after which a track is eligible for selection by Auto DJ again</source>
+        <source>Duration after which a track is eligible for selection by Automix again</source>
         <translation>Обавезни период пре рециклаже нумере
 - Ауто-Диџеј</translation>
     </message>
@@ -4628,7 +4628,7 @@ You tried to learn: %1,%2</source>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefautodjdlg.ui" line="14"/>
-        <source>Auto DJ Preferences</source>
+        <source>Automix Preferences</source>
         <translation>Избори за Ауто-Диџеј-а</translation>
     </message>
     <message>
@@ -6846,12 +6846,12 @@ and allows you to pitch adjust them for harmonic mixing.</source>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgpreflibrarydlg.ui" line="197"/>
-        <source>Add track to Auto DJ queue (bottom)</source>
+        <source>Add track to Automix queue (bottom)</source>
         <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgpreflibrarydlg.ui" line="204"/>
-        <source>Add track to Auto DJ queue (top)</source>
+        <source>Add track to Automix queue (top)</source>
         <translation type="unfinished"/>
     </message>
     <message>
@@ -7692,7 +7692,7 @@ The loudness target is approximate and assumes track pregain and main output lev
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefsounddlg.ui" line="334"/>
-        <source>Deck and Bus outputs are for external mixers. They are post-fader and include effects and crossfader (for Auto DJ). For external mixing, make sure all Candilix DJ faders and EQ knobs are set to their default position (right- or double-click). </source>
+        <source>Deck and Bus outputs are for external mixers. They are post-fader and include effects and crossfader (for Automix). For external mixing, make sure all Candilix DJ faders and EQ knobs are set to their default position (right- or double-click). </source>
         <translation type="unfinished"/>
     </message>
     <message>
@@ -8219,7 +8219,7 @@ Select from different types of displays for the waveform, which differ primarily
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgpreferences.cpp" line="201"/>
-        <source>Auto DJ</source>
+        <source>Automix</source>
         <translation>Самостални Диџеј</translation>
     </message>
     <message>
@@ -13467,7 +13467,7 @@ may introduce a &apos;pumping&apos; effect and/or distortion.</source>
     </message>
     <message>
         <location filename="../../src/skin/legacy/tooltips.cpp" line="726"/>
-        <source>Auto DJ is active</source>
+        <source>Automix is active</source>
         <translation type="unfinished"/>
     </message>
     <message>
@@ -15997,17 +15997,17 @@ This can not be undone!</source>
     </message>
     <message>
         <location filename="../../src/widget/wtrackmenu.cpp" line="299"/>
-        <source>Add to Auto DJ Queue (bottom)</source>
+        <source>Add to Automix Queue (bottom)</source>
         <translation>Додајте у ред самосталног диџеја (доле)</translation>
     </message>
     <message>
         <location filename="../../src/widget/wtrackmenu.cpp" line="302"/>
-        <source>Add to Auto DJ Queue (top)</source>
+        <source>Add to Automix Queue (top)</source>
         <translation>Додајте у ред самосталног диџеја (горе)</translation>
     </message>
     <message>
         <location filename="../../src/widget/wtrackmenu.cpp" line="305"/>
-        <source>Add to Auto DJ Queue (replace)</source>
+        <source>Add to Automix Queue (replace)</source>
         <translation>Додај на Ауто-Диџеј листу (рокада)</translation>
     </message>
     <message>

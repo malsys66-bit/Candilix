@@ -25,8 +25,8 @@
     </message>
     <message>
         <location filename="../../src/library/autodj/autodjfeature.cpp" line="99"/>
-        <source>Clear Auto DJ Queue</source>
-        <translation>Wis de Auto DJ wachtrij</translation>
+        <source>Clear Automix Queue</source>
+        <translation>Wis de Automix wachtrij</translation>
     </message>
     <message>
         <location filename="../../src/library/autodj/autodjfeature.cpp" line="115"/>
@@ -35,8 +35,8 @@
     </message>
     <message>
         <location filename="../../src/library/autodj/autodjfeature.cpp" line="128"/>
-        <source>Auto DJ</source>
-        <translation>Auto-DJ</translation>
+        <source>Automix</source>
+        <translation>Automix</translation>
     </message>
     <message>
         <location filename="../../src/library/autodj/autodjfeature.cpp" line="184"/>
@@ -45,8 +45,8 @@
     </message>
     <message>
         <location filename="../../src/library/autodj/autodjfeature.cpp" line="185"/>
-        <source>Do you really want to remove all tracks from the Auto DJ queue?</source>
-        <translation>Wilt u echt alle tracks uit de Auto DJ wachtrij verwijderen?</translation>
+        <source>Do you really want to remove all tracks from the Automix queue?</source>
+        <translation>Wilt u echt alle tracks uit de Automix wachtrij verwijderen?</translation>
     </message>
     <message>
         <location filename="../../src/library/autodj/autodjfeature.cpp" line="186"/>
@@ -92,18 +92,18 @@
     <name>BaseExternalLibraryFeature</name>
     <message>
         <location filename="../../src/library/baseexternallibraryfeature.cpp" line="27"/>
-        <source>Add to Auto DJ Queue (bottom)</source>
-        <translation>Voeg toe aan Auto-DJ Wachtrij (onderaan)</translation>
+        <source>Add to Automix Queue (bottom)</source>
+        <translation>Voeg toe aan Automix Wachtrij (onderaan)</translation>
     </message>
     <message>
         <location filename="../../src/library/baseexternallibraryfeature.cpp" line="33"/>
-        <source>Add to Auto DJ Queue (top)</source>
-        <translation>Voeg toe aan Auto-DJ Wachtrij (bovenaan)</translation>
+        <source>Add to Automix Queue (top)</source>
+        <translation>Voeg toe aan Automix Wachtrij (bovenaan)</translation>
     </message>
     <message>
         <location filename="../../src/library/baseexternallibraryfeature.cpp" line="39"/>
-        <source>Add to Auto DJ Queue (replace)</source>
-        <translation>Voeg toe aan de Auto-DJ Wachtrij (vervang)</translation>
+        <source>Add to Automix Queue (replace)</source>
+        <translation>Voeg toe aan de Automix Wachtrij (vervang)</translation>
     </message>
     <message>
         <location filename="../../src/library/baseexternallibraryfeature.cpp" line="45"/>
@@ -145,8 +145,8 @@
     </message>
     <message>
         <location filename="../../src/library/trackset/baseplaylistfeature.cpp" line="105"/>
-        <source>Add to Auto DJ Queue (bottom)</source>
-        <translation>Voeg toe aan Auto-DJ Wachtrij (onderaan)</translation>
+        <source>Add to Automix Queue (bottom)</source>
+        <translation>Voeg toe aan Automix Wachtrij (onderaan)</translation>
     </message>
     <message>
         <location filename="../../src/library/trackset/baseplaylistfeature.cpp" line="72"/>
@@ -156,8 +156,8 @@
     </message>
     <message>
         <location filename="../../src/library/trackset/baseplaylistfeature.cpp" line="110"/>
-        <source>Add to Auto DJ Queue (top)</source>
-        <translation>Voeg toe aan Auto-DJ Wachtrij (bovenaan)</translation>
+        <source>Add to Automix Queue (top)</source>
+        <translation>Voeg toe aan Automix Wachtrij (bovenaan)</translation>
     </message>
     <message>
         <location filename="../../src/library/trackset/baseplaylistfeature.cpp" line="89"/>
@@ -219,8 +219,8 @@
     </message>
     <message>
         <location filename="../../src/library/trackset/baseplaylistfeature.cpp" line="115"/>
-        <source>Add to Auto DJ Queue (replace)</source>
-        <translation>Voeg toe aan de Auto-DJ wachtrij (vervang)</translation>
+        <source>Add to Automix Queue (replace)</source>
+        <translation>Voeg toe aan de Automix wachtrij (vervang)</translation>
     </message>
     <message>
         <location filename="../../src/library/trackset/baseplaylistfeature.cpp" line="260"/>
@@ -788,8 +788,8 @@
     </message>
     <message>
         <location filename="../../src/util/cmdlineargs.cpp" line="187"/>
-        <source>Starts Auto DJ when Candilix DJ is launched.</source>
-        <translation>Start Auto DJ wanneer Candilix DJ wordt opgestart.</translation>
+        <source>Starts Automix when Candilix DJ is launched.</source>
+        <translation>Start Automix wanneer Candilix DJ wordt opgestart.</translation>
     </message>
     <message>
         <location filename="../../src/util/cmdlineargs.cpp" line="234"/>
@@ -1916,23 +1916,23 @@ traceren - Boven + Profileringsberichten</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="913"/>
-        <source>Add to Auto DJ Queue (bottom)</source>
-        <translation>Toevoegen aan Auto-DJ Wachtrij (onderaan)</translation>
+        <source>Add to Automix Queue (bottom)</source>
+        <translation>Toevoegen aan Automix Wachtrij (onderaan)</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="914"/>
-        <source>Append the selected track to the Auto DJ Queue</source>
-        <translation>Voeg de geselecteerde Track toe aan de Auto-DJ wachtrij</translation>
+        <source>Append the selected track to the Automix Queue</source>
+        <translation>Voeg de geselecteerde Track toe aan de Automix wachtrij</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="917"/>
-        <source>Add to Auto DJ Queue (top)</source>
-        <translation>Toevoegen aan Auto-DJ Wachtrij (bovenaan)</translation>
+        <source>Add to Automix Queue (top)</source>
+        <translation>Toevoegen aan Automix Wachtrij (bovenaan)</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="918"/>
-        <source>Prepend selected track to the Auto DJ Queue</source>
-        <translation>Voeg de geselecterde Track vooraan toe in de Auto-DJ wachtrij</translation>
+        <source>Prepend selected track to the Automix Queue</source>
+        <translation>Voeg de geselecterde Track vooraan toe in de Automix wachtrij</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="903"/>
@@ -2105,23 +2105,23 @@ traceren - Boven + Profileringsberichten</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1378"/>
-        <source>Shuffle the content of the Auto DJ queue</source>
-        <translation>Schudden van de Auto-DJ-wachtrij</translation>
+        <source>Shuffle the content of the Automix queue</source>
+        <translation>Schudden van de Automix-wachtrij</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1383"/>
-        <source>Skip the next track in the Auto DJ queue</source>
-        <translation>Sla het volgende nummer in de Auto-DJ-wachtrij over</translation>
+        <source>Skip the next track in the Automix queue</source>
+        <translation>Sla het volgende nummer in de Automix-wachtrij over</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1397"/>
-        <source>Auto DJ Toggle</source>
-        <translation>Auto-DJ Aan/Uit-Schakelaar</translation>
+        <source>Automix Toggle</source>
+        <translation>Automix Aan/Uit-Schakelaar</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1398"/>
-        <source>Toggle Auto DJ On/Off</source>
-        <translation>Auto-DJ Aan/Uit-Schakelaar</translation>
+        <source>Toggle Automix On/Off</source>
+        <translation>Automix Aan/Uit-Schakelaar</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1414"/>
@@ -3056,13 +3056,13 @@ traceren - Boven + Profileringsberichten</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="921"/>
-        <source>Add to Auto DJ Queue (replace)</source>
-        <translation>Toevoegen aan de Auto-DJ wachtrij (vervangen)</translation>
+        <source>Add to Automix Queue (replace)</source>
+        <translation>Toevoegen aan de Automix wachtrij (vervangen)</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="922"/>
-        <source>Replace Auto DJ Queue with selected tracks</source>
-        <translation>Vervang de Auto-DJ wachtrij met de geselecteerde Tracks</translation>
+        <source>Replace Automix Queue with selected tracks</source>
+        <translation>Vervang de Automix wachtrij met de geselecteerde Tracks</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="927"/>
@@ -3260,33 +3260,33 @@ traceren - Boven + Profileringsberichten</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1374"/>
-        <source>Auto DJ</source>
-        <translation>Auto-DJ</translation>
+        <source>Automix</source>
+        <translation>Automix</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1377"/>
-        <source>Auto DJ Shuffle</source>
-        <translation>Auto-DJ Schudden</translation>
+        <source>Automix Shuffle</source>
+        <translation>Automix Schudden</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1382"/>
-        <source>Auto DJ Skip Next</source>
-        <translation>Auto-DJ Volgende Overslaan</translation>
+        <source>Automix Skip Next</source>
+        <translation>Automix Volgende Overslaan</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1387"/>
-        <source>Auto DJ Add Random Track</source>
-        <translation>Auto-DJ Willekeurige Track toevoegen</translation>
+        <source>Automix Add Random Track</source>
+        <translation>Automix Willekeurige Track toevoegen</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1388"/>
-        <source>Add a random track to the Auto DJ queue</source>
-        <translation>Voeg een Willekeurige Track toe aan de Auto-DJ wachtrij</translation>
+        <source>Add a random track to the Automix queue</source>
+        <translation>Voeg een Willekeurige Track toe aan de Automix wachtrij</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1392"/>
-        <source>Auto DJ Fade To Next</source>
-        <translation>Auto-DJ naar Volgende Track Faden</translation>
+        <source>Automix Fade To Next</source>
+        <translation>Automix naar Volgende Track Faden</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1393"/>
@@ -3677,8 +3677,8 @@ traceren - Boven + Profileringsberichten</translation>
     </message>
     <message>
         <location filename="../../src/library/trackset/crate/cratefeature.cpp" line="98"/>
-        <source>Auto DJ Track Source</source>
-        <translation>Auto-DJ Track Bron</translation>
+        <source>Automix Track Source</source>
+        <translation>Automix Track Bron</translation>
     </message>
     <message>
         <location filename="../../src/library/trackset/crate/cratefeature.cpp" line="479"/>
@@ -4010,19 +4010,19 @@ traceren - Boven + Profileringsberichten</translation>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="96"/>
-        <source>Enable Auto DJ
+        <source>Enable Automix
 
 Shortcut: Shift+F12</source>
-        <translation>Schakel Auto-DJ in
+        <translation>Schakel Automix in
 
 Sneltoets: Shift+F12</translation>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="100"/>
-        <source>Disable Auto DJ
+        <source>Disable Automix
 
 Shortcut: Shift+F12</source>
-        <translation>schakel Auto DJ uit
+        <translation>schakel Automix uit
 
 Sneltoets: Shift+F12</translation>
     </message>
@@ -4037,19 +4037,19 @@ Sneltoets: Shift + F11</translation>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="108"/>
-        <source>Skip the next track in the Auto DJ queue
+        <source>Skip the next track in the Automix queue
 
 Shortcut: Shift+F10</source>
-        <translation>Sla de volgende Track in de Auto-DJ-wachtrij over
+        <translation>Sla de volgende Track in de Automix-wachtrij over
 
 Sneltoets: Shift + F10</translation>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="112"/>
-        <source>Shuffle the content of the Auto DJ queue
+        <source>Shuffle the content of the Automix queue
 
 Shortcut: Shift+F9</source>
-        <translation>Schud de inhoud van de Auto-DJ-wachtrij
+        <translation>Schud de inhoud van de Automix-wachtrij
 
 Sneltoets: Shift + F9</translation>
     </message>
@@ -4090,12 +4090,12 @@ Sneltoets: Shift + F9</translation>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="290"/>
-        <source>Decks not used for Auto DJ must be stopped to enable Auto DJ mode.</source>
-        <translation>Decks die niet worden gebruikt voor Auto DJ moeten gestopt worden om Auto-DJ Modus in te schakelen.</translation>
+        <source>Decks not used for Automix must be stopped to enable Automix mode.</source>
+        <translation>Decks die niet worden gebruikt voor Automix moeten gestopt worden om Automix Modus in te schakelen.</translation>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="126"/>
-        <source>Auto DJ Fade Modes
+        <source>Automix Fade Modes
 
 Full Intro + Outro:
 Play the full intro and outro. Use the intro or outro length as the
@@ -4117,7 +4117,7 @@ Skip Silence:
 Play the whole track except for silence at the beginning and end.
 Begin crossfading from the selected number of seconds before the
 last sound.</source>
-        <translation>Auto-DJ Fade-modi
+        <translation>Automix Fade-modi
 
 Volledige Intro + Outro:
 Speel de volledige Intro en Outro. Gebruik de Intro- of Outro-lengte als de
@@ -4145,13 +4145,13 @@ laatste geluid.</translation>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="278"/>
-        <source>Auto DJ requires two decks assigned to opposite sides of the crossfader.</source>
-        <translation>Auto-DJ vereist twee decks, één aan weerszijde van de crossfader.</translation>
+        <source>Automix requires two decks assigned to opposite sides of the crossfader.</source>
+        <translation>Automix vereist twee decks, één aan weerszijde van de crossfader.</translation>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="284"/>
-        <source>One deck must be stopped to enable Auto DJ mode.</source>
-        <translation>Eén deck moet gestopt worden om Auto-DJ Modus in te schakelen.</translation>
+        <source>One deck must be stopped to enable Automix mode.</source>
+        <translation>Eén deck moet gestopt worden om Automix Modus in te schakelen.</translation>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="312"/>
@@ -4173,8 +4173,8 @@ laatste geluid.</translation>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="277"/>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="283"/>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="289"/>
-        <source>Auto DJ</source>
-        <translation>Auto-DJ</translation>
+        <source>Automix</source>
+        <translation>Automix</translation>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="93"/>
@@ -4183,9 +4183,9 @@ laatste geluid.</translation>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="116"/>
-        <source>Adds a random track from track sources (crates) to the Auto DJ queue.
+        <source>Adds a random track from track sources (crates) to the Automix queue.
 If no track sources are configured, the track is added from the library instead.</source>
-        <translation>Voegt een willekeurig Track van Trackbronnen (Kratten) toe aan de Auto-DJ-wachtrij.
+        <translation>Voegt een willekeurig Track van Trackbronnen (Kratten) toe aan de Automix-wachtrij.
 Als er geen Trackbronnen zijn geconfigureerd, wordt de Track  toegevoegd vanuit de Bibliotheek.</translation>
     </message>
     <message>
@@ -4582,8 +4582,8 @@ U probeerde aan te leren: %1, %2</translation>
     <name>DlgPrefAutoDJDlg</name>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefautodjdlg.ui" line="119"/>
-        <source>Duration after which a track is eligible for selection by Auto DJ again</source>
-        <translation>Duurtijd waarna een Track opnieuw in aanmerking komt voor selectie door Auto-DJ</translation>
+        <source>Duration after which a track is eligible for selection by Automix again</source>
+        <translation>Duurtijd waarna een Track opnieuw in aanmerking komt voor selectie door Automix</translation>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefautodjdlg.ui" line="122"/>
@@ -4597,8 +4597,8 @@ U probeerde aan te leren: %1, %2</translation>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefautodjdlg.ui" line="14"/>
-        <source>Auto DJ Preferences</source>
-        <translation>Auto-DJ Voorkeuren</translation>
+        <source>Automix Preferences</source>
+        <translation>Automix Voorkeuren</translation>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefautodjdlg.ui" line="21"/>
@@ -6747,13 +6747,13 @@ and allows you to pitch adjust them for harmonic mixing.</source>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgpreflibrarydlg.ui" line="197"/>
-        <source>Add track to Auto DJ queue (bottom)</source>
-        <translation>Track toevoegen aan Auto-DJ wachtrij (onderaan)</translation>
+        <source>Add track to Automix queue (bottom)</source>
+        <translation>Track toevoegen aan Automix wachtrij (onderaan)</translation>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgpreflibrarydlg.ui" line="204"/>
-        <source>Add track to Auto DJ queue (top)</source>
-        <translation>Track toevoegen aan Auto-DJ wachtrij (bovenaan)</translation>
+        <source>Add track to Automix queue (top)</source>
+        <translation>Track toevoegen aan Automix wachtrij (bovenaan)</translation>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgpreflibrarydlg.ui" line="211"/>
@@ -7562,7 +7562,7 @@ Het DoelVolume is bij benadering en veronderstelt dat Track PreGain en Hoofd Out
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefsounddlg.ui" line="334"/>
-        <source>Deck and Bus outputs are for external mixers. They are post-fader and include effects and crossfader (for Auto DJ). For external mixing, make sure all Candilix DJ faders and EQ knobs are set to their default position (right- or double-click). </source>
+        <source>Deck and Bus outputs are for external mixers. They are post-fader and include effects and crossfader (for Automix). For external mixing, make sure all Candilix DJ faders and EQ knobs are set to their default position (right- or double-click). </source>
         <translation type="unfinished"/>
     </message>
     <message>
@@ -8088,8 +8088,8 @@ Kies uit verschillende soorten weergaven voor de waveform, die voornamelijk vers
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgpreferences.cpp" line="201"/>
-        <source>Auto DJ</source>
-        <translation>Auto-DJ</translation>
+        <source>Automix</source>
+        <translation>Automix</translation>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgpreferences.cpp" line="183"/>
@@ -13401,8 +13401,8 @@ release tijd zorgen voor een pompend effect en/of een vervorming.</translation>
     </message>
     <message>
         <location filename="../../src/skin/legacy/tooltips.cpp" line="726"/>
-        <source>Auto DJ is active</source>
-        <translation>Auto-DJ is actief</translation>
+        <source>Automix is active</source>
+        <translation>Automix is actief</translation>
     </message>
     <message>
         <location filename="../../src/skin/legacy/tooltips.cpp" line="737"/>
@@ -15936,18 +15936,18 @@ Dit kan niet ongedaan gemaakt worden!</translation>
     </message>
     <message>
         <location filename="../../src/widget/wtrackmenu.cpp" line="299"/>
-        <source>Add to Auto DJ Queue (bottom)</source>
-        <translation>Toevoegen aan Auto-DJ Wachtrij (onderaan)</translation>
+        <source>Add to Automix Queue (bottom)</source>
+        <translation>Toevoegen aan Automix Wachtrij (onderaan)</translation>
     </message>
     <message>
         <location filename="../../src/widget/wtrackmenu.cpp" line="302"/>
-        <source>Add to Auto DJ Queue (top)</source>
-        <translation>Toevoegen aan Auto-DJ Wachtrij (bovenaan)</translation>
+        <source>Add to Automix Queue (top)</source>
+        <translation>Toevoegen aan Automix Wachtrij (bovenaan)</translation>
     </message>
     <message>
         <location filename="../../src/widget/wtrackmenu.cpp" line="305"/>
-        <source>Add to Auto DJ Queue (replace)</source>
-        <translation>Toevoegen aan de Auto-DJ wachtrij (vervang)</translation>
+        <source>Add to Automix Queue (replace)</source>
+        <translation>Toevoegen aan de Automix wachtrij (vervang)</translation>
     </message>
     <message>
         <location filename="../../src/widget/wtrackmenu.cpp" line="310"/>

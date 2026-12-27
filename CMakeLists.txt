@@ -1323,6 +1323,12 @@ add_library(mixxx-lib STATIC EXCLUDE_FROM_ALL
   src/widget/wknob.cpp
   src/widget/wknobcomposed.cpp
   src/widget/wlabel.cpp
+  src/candilix/cdgdecoder.cpp
+  src/candilix/karaokefiles.cpp
+  src/candilix/videoengine.cpp
+  src/candilix/videooutputwindow.cpp
+  src/candilix/wfileexplorer.cpp
+  src/candilix/wvideoscreen.cpp
   src/widget/wlibrary.cpp
   src/widget/wlibrarysidebar.cpp
   src/widget/wlibrarytableview.cpp
@@ -3874,6 +3880,21 @@ if(MEDIAFOUNDATION)
     Version.lib
   )
 endif()
+
+# Candilix DJ: pictures of MP4 videos, and karaoke zips
+if(WIN32)
+  if(NOT MEDIAFOUNDATION)
+    message(FATAL_ERROR "The Candilix DJ video screen needs MEDIAFOUNDATION on Windows")
+  endif()
+  target_sources(mixxx-lib PRIVATE src/candilix/videodecoder_mf.cpp)
+else()
+  target_sources(mixxx-lib PRIVATE src/candilix/videodecoder_ffmpeg.cpp)
+  find_package(PkgConfig REQUIRED)
+  pkg_check_modules(CANDILIX_FFMPEG REQUIRED IMPORTED_TARGET libavcodec libavformat libavutil libswscale)
+  target_link_libraries(mixxx-lib PRIVATE PkgConfig::CANDILIX_FFMPEG)
+endif()
+find_package(ZLIB REQUIRED)
+target_link_libraries(mixxx-lib PRIVATE ZLIB::ZLIB)
 
 # Modplug support
 find_package(Modplug)

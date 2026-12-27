@@ -25,7 +25,7 @@
     </message>
     <message>
         <location filename="../../src/library/autodj/autodjfeature.cpp" line="99"/>
-        <source>Clear Auto DJ Queue</source>
+        <source>Clear Automix Queue</source>
         <translation>Vyprázdnit řadu automatického diskžokeje</translation>
     </message>
     <message>
@@ -35,7 +35,7 @@
     </message>
     <message>
         <location filename="../../src/library/autodj/autodjfeature.cpp" line="128"/>
-        <source>Auto DJ</source>
+        <source>Automix</source>
         <translation>Automatický diskžokej</translation>
     </message>
     <message>
@@ -45,8 +45,8 @@
     </message>
     <message>
         <location filename="../../src/library/autodj/autodjfeature.cpp" line="185"/>
-        <source>Do you really want to remove all tracks from the Auto DJ queue?</source>
-        <translation>Opravdu chcete odstranit všechny skladby z fronty Auto DJ?</translation>
+        <source>Do you really want to remove all tracks from the Automix queue?</source>
+        <translation>Opravdu chcete odstranit všechny skladby z fronty Automix?</translation>
     </message>
     <message>
         <location filename="../../src/library/autodj/autodjfeature.cpp" line="186"/>
@@ -92,17 +92,17 @@
     <name>BaseExternalLibraryFeature</name>
     <message>
         <location filename="../../src/library/baseexternallibraryfeature.cpp" line="27"/>
-        <source>Add to Auto DJ Queue (bottom)</source>
+        <source>Add to Automix Queue (bottom)</source>
         <translation>Přidat do řady automatického diskžokeje (dolů)</translation>
     </message>
     <message>
         <location filename="../../src/library/baseexternallibraryfeature.cpp" line="33"/>
-        <source>Add to Auto DJ Queue (top)</source>
+        <source>Add to Automix Queue (top)</source>
         <translation>Přidat do řady automatického diskžokeje (nahoru)</translation>
     </message>
     <message>
         <location filename="../../src/library/baseexternallibraryfeature.cpp" line="39"/>
-        <source>Add to Auto DJ Queue (replace)</source>
+        <source>Add to Automix Queue (replace)</source>
         <translation>Přidat do řady skladeb automatického diskžokeje (nahradit)</translation>
     </message>
     <message>
@@ -145,7 +145,7 @@
     </message>
     <message>
         <location filename="../../src/library/trackset/baseplaylistfeature.cpp" line="105"/>
-        <source>Add to Auto DJ Queue (bottom)</source>
+        <source>Add to Automix Queue (bottom)</source>
         <translation>Přidat do řady automatického diskžokeje (dolů)</translation>
     </message>
     <message>
@@ -156,7 +156,7 @@
     </message>
     <message>
         <location filename="../../src/library/trackset/baseplaylistfeature.cpp" line="110"/>
-        <source>Add to Auto DJ Queue (top)</source>
+        <source>Add to Automix Queue (top)</source>
         <translation>Přidat do řady automatického diskžokeje (nahoru)</translation>
     </message>
     <message>
@@ -219,7 +219,7 @@
     </message>
     <message>
         <location filename="../../src/library/trackset/baseplaylistfeature.cpp" line="115"/>
-        <source>Add to Auto DJ Queue (replace)</source>
+        <source>Add to Automix Queue (replace)</source>
         <translation>Přidat do řady skladeb automatického diskžokeje (nahradit)</translation>
     </message>
     <message>
@@ -790,8 +790,8 @@
     </message>
     <message>
         <location filename="../../src/util/cmdlineargs.cpp" line="187"/>
-        <source>Starts Auto DJ when Candilix DJ is launched.</source>
-        <translation>Spustí Auto DJ při spuštění Candilix DJ.</translation>
+        <source>Starts Automix when Candilix DJ is launched.</source>
+        <translation>Spustí Automix při spuštění Candilix DJ.</translation>
     </message>
     <message>
         <location filename="../../src/util/cmdlineargs.cpp" line="234"/>
@@ -1918,22 +1918,22 @@ trace    - Výše + Profilování zpráv</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="913"/>
-        <source>Add to Auto DJ Queue (bottom)</source>
+        <source>Add to Automix Queue (bottom)</source>
         <translation>Přidat do řady automatického diskžokeje (dolů)</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="914"/>
-        <source>Append the selected track to the Auto DJ Queue</source>
+        <source>Append the selected track to the Automix Queue</source>
         <translation>Přidat vybranou skladbu na konec řady automatického diskžokeje</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="917"/>
-        <source>Add to Auto DJ Queue (top)</source>
+        <source>Add to Automix Queue (top)</source>
         <translation>Přidat do řady automatického diskžokeje (nahoru)</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="918"/>
-        <source>Prepend selected track to the Auto DJ Queue</source>
+        <source>Prepend selected track to the Automix Queue</source>
         <translation>Přidat vybranou skladbu na začátek řady automatického diskžokeje</translation>
     </message>
     <message>
@@ -2107,22 +2107,22 @@ trace    - Výše + Profilování zpráv</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1378"/>
-        <source>Shuffle the content of the Auto DJ queue</source>
+        <source>Shuffle the content of the Automix queue</source>
         <translation>Zamíchat pořadím v řadě skladeb automatického diskžokeje</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1383"/>
-        <source>Skip the next track in the Auto DJ queue</source>
+        <source>Skip the next track in the Automix queue</source>
         <translation>Přeskočit další skladbu v řadě skladeb automatického diskžokeje</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1397"/>
-        <source>Auto DJ Toggle</source>
+        <source>Automix Toggle</source>
         <translation>Zapínač/Vypínač automatického diskžokeje</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1398"/>
-        <source>Toggle Auto DJ On/Off</source>
+        <source>Toggle Automix On/Off</source>
         <translation>Zapnout/Vypnout automatického diskžokeje</translation>
     </message>
     <message>
@@ -3058,12 +3058,12 @@ trace    - Výše + Profilování zpráv</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="921"/>
-        <source>Add to Auto DJ Queue (replace)</source>
+        <source>Add to Automix Queue (replace)</source>
         <translation>Přidat do řady skladeb automatického diskžokeje (nahradit)</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="922"/>
-        <source>Replace Auto DJ Queue with selected tracks</source>
+        <source>Replace Automix Queue with selected tracks</source>
         <translation>Nahradit řadu skladeb automatického diskžokeje vybranými skladbami</translation>
     </message>
     <message>
@@ -3262,32 +3262,32 @@ trace    - Výše + Profilování zpráv</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1374"/>
-        <source>Auto DJ</source>
+        <source>Automix</source>
         <translation>Diskžokej</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1377"/>
-        <source>Auto DJ Shuffle</source>
+        <source>Automix Shuffle</source>
         <translation>Automatický diskžokej Zamíchat</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1382"/>
-        <source>Auto DJ Skip Next</source>
+        <source>Automix Skip Next</source>
         <translation>Automatický diskžokej Přeskočit další</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1387"/>
-        <source>Auto DJ Add Random Track</source>
+        <source>Automix Add Random Track</source>
         <translation>Automatický diskžokej Přidat náhodnou skladbu</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1388"/>
-        <source>Add a random track to the Auto DJ queue</source>
+        <source>Add a random track to the Automix queue</source>
         <translation>Přidat náhodnou skladbu do řady automatického diskžokeje</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1392"/>
-        <source>Auto DJ Fade To Next</source>
+        <source>Automix Fade To Next</source>
         <translation>Automatický diskžokej Prolínat k další skladbě</translation>
     </message>
     <message>
@@ -3679,7 +3679,7 @@ trace    - Výše + Profilování zpráv</translation>
     </message>
     <message>
         <location filename="../../src/library/trackset/crate/cratefeature.cpp" line="98"/>
-        <source>Auto DJ Track Source</source>
+        <source>Automix Track Source</source>
         <translation>Zdroj skladeb pro automatického diskžokeje</translation>
     </message>
     <message>
@@ -4012,7 +4012,7 @@ trace    - Výše + Profilování zpráv</translation>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="96"/>
-        <source>Enable Auto DJ
+        <source>Enable Automix
 
 Shortcut: Shift+F12</source>
         <translation>Povolit automatického diskžokeje
@@ -4021,7 +4021,7 @@ Klávesová zkratka: Shift+F12</translation>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="100"/>
-        <source>Disable Auto DJ
+        <source>Disable Automix
 
 Shortcut: Shift+F12</source>
         <translation>Zakázat automatického diskžokeje
@@ -4039,7 +4039,7 @@ Zkratka: Shift+F11</translation>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="108"/>
-        <source>Skip the next track in the Auto DJ queue
+        <source>Skip the next track in the Automix queue
 
 Shortcut: Shift+F10</source>
         <translation>Preskočit další skladbu v řadě skladeb automatického diskžokeje
@@ -4048,7 +4048,7 @@ Zkratka: Shift+F10</translation>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="112"/>
-        <source>Shuffle the content of the Auto DJ queue
+        <source>Shuffle the content of the Automix queue
 
 Shortcut: Shift+F9</source>
         <translation>Zamíchat pořadím v řadě skladeb automatického diskžokeje
@@ -4092,12 +4092,12 @@ Zkratka: Shift+F9</translation>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="290"/>
-        <source>Decks not used for Auto DJ must be stopped to enable Auto DJ mode.</source>
+        <source>Decks not used for Automix must be stopped to enable Automix mode.</source>
         <translation>Přehrávače nepoužívané pro režim automatického diskžokeje musí být zastaveny pro povolení režimu automatického diskžokeje.</translation>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="126"/>
-        <source>Auto DJ Fade Modes
+        <source>Automix Fade Modes
 
 Full Intro + Outro:
 Play the full intro and outro. Use the intro or outro length as the
@@ -4149,12 +4149,12 @@ posledním zvukem.</translation>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="278"/>
-        <source>Auto DJ requires two decks assigned to opposite sides of the crossfader.</source>
+        <source>Automix requires two decks assigned to opposite sides of the crossfader.</source>
         <translation>Automatický diskžokej vyžaduje dva přehrávače na opačných stranách prolínače.</translation>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="284"/>
-        <source>One deck must be stopped to enable Auto DJ mode.</source>
+        <source>One deck must be stopped to enable Automix mode.</source>
         <translation>Jeden přehrávač musí být zastaven, aby bylo možné spustit režim automatického diskžokeje.</translation>
     </message>
     <message>
@@ -4177,7 +4177,7 @@ posledním zvukem.</translation>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="277"/>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="283"/>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="289"/>
-        <source>Auto DJ</source>
+        <source>Automix</source>
         <translation>Diskžokej</translation>
     </message>
     <message>
@@ -4187,7 +4187,7 @@ posledním zvukem.</translation>
     </message>
     <message>
         <location filename="../../src/library/autodj/dlgautodj.cpp" line="116"/>
-        <source>Adds a random track from track sources (crates) to the Auto DJ queue.
+        <source>Adds a random track from track sources (crates) to the Automix queue.
 If no track sources are configured, the track is added from the library instead.</source>
         <translation>Přidá do řady skladeb automatického diskžokeje náhodnou skladbu ze zdrojů skladeb (přepravky na desky). Pokud nejsou nastaveny žádné zdroje skladeb, skladba je místo toho přidána z knihovny.</translation>
     </message>
@@ -4585,7 +4585,7 @@ Pokusili jste se naučit: %1,%2</translation>
     <name>DlgPrefAutoDJDlg</name>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefautodjdlg.ui" line="119"/>
-        <source>Duration after which a track is eligible for selection by Auto DJ again</source>
+        <source>Duration after which a track is eligible for selection by Automix again</source>
         <translation>Doba trvání, po které je skladba automatickým diskžokejem ve výběru opět zohledněna</translation>
     </message>
     <message>
@@ -4600,7 +4600,7 @@ Pokusili jste se naučit: %1,%2</translation>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefautodjdlg.ui" line="14"/>
-        <source>Auto DJ Preferences</source>
+        <source>Automix Preferences</source>
         <translation>Nastavení automatického diskžokeje</translation>
     </message>
     <message>
@@ -6753,12 +6753,12 @@ a umožní vám upravit tóninu pro libozvučné míchání.</translation>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgpreflibrarydlg.ui" line="197"/>
-        <source>Add track to Auto DJ queue (bottom)</source>
+        <source>Add track to Automix queue (bottom)</source>
         <translation>Přidat skladbu do řady automatického diskžokeje (dole)</translation>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgpreflibrarydlg.ui" line="204"/>
-        <source>Add track to Auto DJ queue (top)</source>
+        <source>Add track to Automix queue (top)</source>
         <translation>Přidat skladbu do řady automatického diskžokeje (nahoře)</translation>
     </message>
     <message>
@@ -7570,8 +7570,8 @@ Kompenzace pro přizpůsobení načasování mikrofonu.</translation>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefsounddlg.ui" line="334"/>
-        <source>Deck and Bus outputs are for external mixers. They are post-fader and include effects and crossfader (for Auto DJ). For external mixing, make sure all Candilix DJ faders and EQ knobs are set to their default position (right- or double-click). </source>
-        <translation>Výstupy Deck a Bus jsou určeny pro externí mixážní pulty. Jsou umístěny za faderem a zahrnují efekty a crossfader (pro Auto DJ). Pro externí mixáž se ujistěte, že všechny fadery a knoflíky EQ na Candilix DJ jsou nastaveny do výchozí polohy (pravé tlačítko myši nebo dvojité kliknutí).</translation>
+        <source>Deck and Bus outputs are for external mixers. They are post-fader and include effects and crossfader (for Automix). For external mixing, make sure all Candilix DJ faders and EQ knobs are set to their default position (right- or double-click). </source>
+        <translation>Výstupy Deck a Bus jsou určeny pro externí mixážní pulty. Jsou umístěny za faderem a zahrnují efekty a crossfader (pro Automix). Pro externí mixáž se ujistěte, že všechny fadery a knoflíky EQ na Candilix DJ jsou nastaveny do výchozí polohy (pravé tlačítko myši nebo dvojité kliknutí).</translation>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefsounddlg.ui" line="404"/>
@@ -8096,7 +8096,7 @@ Vyberte z různých druhů zobrazení průběhových křivek, které se v prvé 
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgpreferences.cpp" line="201"/>
-        <source>Auto DJ</source>
+        <source>Automix</source>
         <translation>Diskžokej</translation>
     </message>
     <message>
@@ -13408,8 +13408,8 @@ uvolnění způsobit „pumpovací“ efekt a/nebo zkreslení.</translation>
     </message>
     <message>
         <location filename="../../src/skin/legacy/tooltips.cpp" line="726"/>
-        <source>Auto DJ is active</source>
-        <translation>Auto DJ je zapnutý</translation>
+        <source>Automix is active</source>
+        <translation>Automix je zapnutý</translation>
     </message>
     <message>
         <location filename="../../src/skin/legacy/tooltips.cpp" line="737"/>
@@ -15943,17 +15943,17 @@ Tento krok nelze vrátit zpět!</translation>
     </message>
     <message>
         <location filename="../../src/widget/wtrackmenu.cpp" line="299"/>
-        <source>Add to Auto DJ Queue (bottom)</source>
+        <source>Add to Automix Queue (bottom)</source>
         <translation>Přidat do řady automatického diskžokeje (dolů)</translation>
     </message>
     <message>
         <location filename="../../src/widget/wtrackmenu.cpp" line="302"/>
-        <source>Add to Auto DJ Queue (top)</source>
+        <source>Add to Automix Queue (top)</source>
         <translation>Přidat do řady automatického diskžokeje (nahoru)</translation>
     </message>
     <message>
         <location filename="../../src/widget/wtrackmenu.cpp" line="305"/>
-        <source>Add to Auto DJ Queue (replace)</source>
+        <source>Add to Automix Queue (replace)</source>
         <translation>Přidat do řady skladeb automatického diskžokeje (nahradit)</translation>
     </message>
     <message>

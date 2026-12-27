@@ -185,7 +185,7 @@ bool CmdlineArgs::parse(const QStringList& arguments, CmdlineArgs::ParseMode mod
 
     const QCommandLineOption startAutoDJ(QStringLiteral("start-autodj"),
             forUserFeedback ? QCoreApplication::translate("CmdlineArgs",
-                                      "Starts Auto DJ when Candilix DJ is launched.")
+                                      "Starts Automix when Candilix DJ is launched.")
                             : QString());
     parser.addOption(startAutoDJ);
 

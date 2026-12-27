@@ -14,6 +14,9 @@ class DlgDeveloperTools;
 class DlgPreferences;
 class DlgKeywheel;
 class GuiTick;
+namespace candilix {
+class VideoEngine;
+}
 class LaunchImage;
 class VisualsManager;
 class WMainMenuBar;
@@ -122,6 +125,7 @@ class MixxxMainWindow : public QMainWindow {
     QDialog::DialogCode noOutputDlg(bool* continueClicked);
 
     std::shared_ptr<mixxx::CoreServices> m_pCoreServices;
+    std::unique_ptr<candilix::VideoEngine> m_pVideoEngine;
 
     QWidget* m_pCentralWidget;
     LaunchImage* m_pLaunchImage;

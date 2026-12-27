@@ -1,0 +1,16 @@
+          <Template src="skins:Candilix/controls/button_2state_persist.xml">
+            <SetVariable name="ObjectName">GuiToggleButton</SetVariable>
+            <SetVariable name="Size">46f,20f</SetVariable>
+            <SetVariable name="state_0_text">FILES</SetVariable>
+            <SetVariable name="state_1_text">FILES</SetVariable>
+            <SetVariable name="ConfigKey">[Skin],show_explorer</SetVariable>
+          </Template>
+
+          <Template src="skins:Candilix/controls/button_2state_persist.xml">
+            <SetVariable name="ObjectName">GuiToggleButton</SetVariable>
+            <SetVariable name="Size">46f,20f</SetVariable>
+            <SetVariable name="state_0_text">VIDEO</SetVariable>
+            <SetVariable name="state_1_text">VIDEO</SetVariable>
+            <SetVariable name="ConfigKey">[Skin],show_video</SetVariable>
+          </Template>
+

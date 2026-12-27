@@ -23,7 +23,7 @@
 
 namespace {
 
-const QString kViewName = QStringLiteral("Auto DJ");
+const QString kViewName = QStringLiteral("Automix");
 
 } // namespace
 
@@ -96,7 +96,7 @@ AutoDJFeature::AutoDJFeature(Library* pLibrary,
             this,
             &AutoDJFeature::slotCrateChanged);
 
-    m_pClearQueueAction = make_parented<QAction>(tr("Clear Auto DJ Queue"), this);
+    m_pClearQueueAction = make_parented<QAction>(tr("Clear Automix Queue"), this);
     const auto removeKeySequence =
             // TODO(XXX): Qt6 replace enum | with QKeyCombination
             QKeySequence(static_cast<int>(kHideRemoveShortcutModifier) |
@@ -125,7 +125,7 @@ AutoDJFeature::~AutoDJFeature() {
 }
 
 QVariant AutoDJFeature::title() {
-    return tr("Auto DJ");
+    return tr("Automix");
 }
 
 void AutoDJFeature::bindLibraryWidget(
@@ -182,7 +182,7 @@ void AutoDJFeature::activate() {
 void AutoDJFeature::clear() {
     QMessageBox::StandardButton btn = QMessageBox::question(nullptr,
             tr("Confirmation Clear"),
-            tr("Do you really want to remove all tracks from the Auto DJ queue?") +
+            tr("Do you really want to remove all tracks from the Automix queue?") +
                     tr("This can not be undone."),
             QMessageBox::Yes | QMessageBox::No,
             QMessageBox::No);

@@ -9,6 +9,8 @@
 #include <QtDebug>
 #include <QtGlobal>
 
+#include "candilix/wfileexplorer.h"
+#include "candilix/wvideoscreen.h"
 #include "control/controlobject.h"
 #include "controllers/controllerlearningeventfilter.h"
 #include "controllers/controllermanager.h"
@@ -613,6 +615,19 @@ QList<QWidget*> LegacySkinParser::parseNode(const QDomElement& node) {
         result = wrapWidget(parseRecordingDuration(node));
     } else if (nodeName == "Splitter") {
         result = wrapWidget(parseSplitter(node));
+    } else if (nodeName == "FileExplorer") {
+        auto* pExplorer = new WFileExplorer(m_pParent, m_pConfig, m_pLibrary, m_pPlayerManager);
+        pExplorer->installKeyboardFilter(m_pKeyboard);
+        commonWidgetSetup(node, pExplorer, false);
+        result = wrapWidget(pExplorer);
+    } else if (nodeName == "VideoScreen") {
+        auto* pScreen = new WVideoScreen(m_pParent);
+        commonWidgetSetup(node, pScreen, false);
+        result = wrapWidget(pScreen);
+    } else if (nodeName == "VideoDisplayMenu") {
+        auto* pDisplayMenu = new WVideoDisplayMenu(m_pParent);
+        commonWidgetSetup(node, pDisplayMenu, false);
+        result = wrapWidget(pDisplayMenu);
     } else if (nodeName == "LibrarySidebar") {
         result = wrapWidget(parseLibrarySidebar(node));
     } else if (nodeName == "Library") {
