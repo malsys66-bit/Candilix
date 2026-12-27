@@ -28,7 +28,7 @@ show_menubar_hint 0
 explorer_path $($media -replace '\\','/')
 "@ | Set-Content "$settings/mixxx.cfg"
 
-$p = Start-Process portable/CandilixDJ.exe -PassThru -ArgumentList "--settings-path","`"$settings`"","`"$media\karaoke.zip`"","`"$media\video.mp4`""
+$p = Start-Process portable/CandilixDJ.exe -PassThru -ArgumentList "--log-flush-level","debug","--settings-path","`"$settings`"","`"$media\karaoke.zip`"","`"$media\video.mp4`""
 $log = "$settings/mixxx.log"
 $last = ""
 for ($i = 0; $i -lt 45; $i++) {

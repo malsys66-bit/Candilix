@@ -3376,3 +3376,15 @@ WNextSong QComboBox QAbstractItemView {
 #NextSongBox {
   padding: 2px;
 }
+/* Windows draws unstyled splitter handles in white */
+#ExplorerSplitter,
+#ExplorerSplitter::handle,
+WFileExplorer QSplitter,
+WFileExplorer QSplitter::handle {
+  background-color: #14151b;
+  border: 0px;
+}
+#ExplorerSplitter::handle:hover,
+WFileExplorer QSplitter::handle:hover {
+  background-color: #ff8c24;
+}

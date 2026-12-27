@@ -10,6 +10,7 @@
 #ifdef __BROADCAST__
 #include "broadcast/broadcastmanager.h"
 #endif
+#include "candilix/karaokefiles.h"
 #include "control/controlindicatortimer.h"
 #include "controllers/controllermanager.h"
 #include "controllers/keyboard/keyboardeventfilter.h"
@@ -671,7 +672,8 @@ void CoreServices::initialize(QApplication* pApp) {
     const int numTracks = std::min(m_pPlayerManager->numberOfDecks(),
             static_cast<int>(musicFiles.count()));
     for (int i = 0; i < numTracks; ++i) {
-        if (SoundSourceProxy::isFileNameSupported(musicFiles.at(i))) {
+        if (candilix::isKaraokeContainer(musicFiles.at(i)) ||
+                SoundSourceProxy::isFileNameSupported(musicFiles.at(i))) {
             m_pPlayerManager->slotLoadToDeck(musicFiles.at(i), i + 1);
         }
     }
