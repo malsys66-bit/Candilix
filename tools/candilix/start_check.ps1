@@ -13,6 +13,8 @@ public class Win {
 "@
 function Title { $b = New-Object Text.StringBuilder 300; [void][Win]::GetWindowText([Win]::GetForegroundWindow(), $b, 300); $b.ToString() }
 
+try { Set-DisplayResolution -Width 1920 -Height 1080 -Force } catch { Write-Output "Screen size stays: $_" }
+
 $settings = Join-Path $env:RUNNER_TEMP "settings"
 New-Item -ItemType Directory $settings | Out-Null
 $media = (Resolve-Path "tools/candilix/test").Path
@@ -35,7 +37,8 @@ for ($i = 0; $i -lt 45; $i++) {
     $title = Title
     if ($title -ne $last) { Write-Output "Window: $title"; $last = $title }
     if ($title -match "library directory|Browse|Select Folder") { [Windows.Forms.SendKeys]::SendWait("{ESC}") }
-    elseif ($title -match "Sound|Output Devices") { [Windows.Forms.SendKeys]::SendWait("{ENTER}") }
+    # Build machines have no sound card and no graphics card
+    elseif ($title -match "Sound|Output Devices|OpenGL|Direct Rendering") { [Windows.Forms.SendKeys]::SendWait("{ENTER}") }
     if ((Test-Path $log) -and (Select-String -Path $log -Pattern "shows video from" -Quiet)) { break }
 }
 Start-Sleep 12
@@ -48,6 +51,7 @@ $graphics = [Drawing.Graphics]::FromImage($bitmap)
 $graphics.CopyFromScreen($area.Location, [Drawing.Point]::Empty, $area.Size)
 $jpeg = New-Object IO.MemoryStream
 $bitmap.Save($jpeg, [Drawing.Imaging.ImageFormat]::Jpeg)
+Write-Output "Window at the end: $(Title)"
 Write-Output "Screen $($area.Width)x$($area.Height)"
 $text = [Convert]::ToBase64String($jpeg.ToArray())
 for ($i = 0; $i -lt $text.Length; $i += 4000) { Write-Output ("PICTURE:" + $text.Substring($i, [Math]::Min(4000, $text.Length - $i))) }
