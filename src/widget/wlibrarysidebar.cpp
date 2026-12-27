@@ -4,6 +4,7 @@
 #include <QUrl>
 #include <QtDebug>
 
+#include "candilix/wfileexplorer.h"
 #include "library/sidebarmodel.h"
 #include "moc_wlibrarysidebar.cpp"
 #include "util/defs.h"
@@ -162,7 +163,12 @@ void WLibrarySidebar::dropEvent(QDropEvent * event) {
                 // event->source() will return NULL if something is dropped from
                 // a different application
                 const QList<QUrl> urls = event->mimeData()->urls();
-                if (sidebarModel->dropAccept(destIndex, urls, event->source())) {
+                // Files from the file explorer may be new to the library, just
+                // like files that are dropped from outside.
+                QObject* pSource = qobject_cast<FileTreeView*>(event->source())
+                        ? nullptr
+                        : event->source();
+                if (sidebarModel->dropAccept(destIndex, urls, pSource)) {
                     event->acceptProposedAction();
                 } else {
                     event->ignore();

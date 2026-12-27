@@ -1325,9 +1325,11 @@ add_library(mixxx-lib STATIC EXCLUDE_FROM_ALL
   src/widget/wlabel.cpp
   src/candilix/cdgdecoder.cpp
   src/candilix/karaokefiles.cpp
+  src/candilix/nextsong.cpp
   src/candilix/videoengine.cpp
   src/candilix/videooutputwindow.cpp
   src/candilix/wfileexplorer.cpp
+  src/candilix/wnextsong.cpp
   src/candilix/wvideoscreen.cpp
   src/widget/wlibrary.cpp
   src/widget/wlibrarysidebar.cpp
@@ -2261,6 +2263,7 @@ if(BUILD_TESTING)
     #src/test/metaknob_link_test.cpp
     src/test/midicontrollertest.cpp
     src/test/mixxxtest.cpp
+    src/test/nextsong_test.cpp
     src/test/mock_networkaccessmanager.cpp
     src/test/musicbrainzrecordingstasktest.cpp
     src/test/performancetimer_test.cpp

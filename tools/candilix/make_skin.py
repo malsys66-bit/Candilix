@@ -62,5 +62,5 @@ q.write_text(x.replace(end, (X / "toolbar_buttons.xml").read_text() + end))
 x = p.read_text()
 x = x.replace('config_key="[Skin],show_library_coverart">1<', 'config_key="[Skin],show_library_coverart">0<')
 mark = "    <!-- Library -->\n"; assert mark in x
-x = x.replace(mark, mark + '      <attribute persist="true" config_key="[Skin],show_explorer">1</attribute>\n      <attribute persist="true" config_key="[Skin],show_video">1</attribute>\n', 1)
+x = x.replace(mark, mark + '      <attribute persist="true" config_key="[Skin],show_explorer">1</attribute>\n      <attribute persist="true" config_key="[Skin],show_video">1</attribute>\n      <attribute persist="true" config_key="[Skin],show_next_song">1</attribute>\n', 1)
 p.write_text(x)

@@ -5,6 +5,7 @@
 #include <QRegularExpression>
 #include <QStandardPaths>
 
+#include "candilix/karaokefiles.h"
 #include "sources/audiosourcetrackproxy.h"
 
 #ifdef __MAD__
@@ -285,7 +286,9 @@ bool SoundSourceProxy::registerProviders() {
 
 // static
 bool SoundSourceProxy::isUrlSupported(const QUrl& url) {
-    return isFileSupported(mixxx::FileInfo::fromQUrl(url));
+    // Karaoke zips are unpacked when they are dropped
+    return candilix::isKaraokeContainer(url.toLocalFile()) ||
+            isFileSupported(mixxx::FileInfo::fromQUrl(url));
 }
 
 // static

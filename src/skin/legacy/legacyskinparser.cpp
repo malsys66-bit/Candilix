@@ -10,6 +10,7 @@
 #include <QtGlobal>
 
 #include "candilix/wfileexplorer.h"
+#include "candilix/wnextsong.h"
 #include "candilix/wvideoscreen.h"
 #include "control/controlobject.h"
 #include "controllers/controllerlearningeventfilter.h"
@@ -620,6 +621,11 @@ QList<QWidget*> LegacySkinParser::parseNode(const QDomElement& node) {
         pExplorer->installKeyboardFilter(m_pKeyboard);
         commonWidgetSetup(node, pExplorer, false);
         result = wrapWidget(pExplorer);
+    } else if (nodeName == "NextSong") {
+        auto* pNextSong = new WNextSong(m_pParent, m_pConfig, m_pLibrary, m_pPlayerManager);
+        pNextSong->installKeyboardFilter(m_pKeyboard);
+        commonWidgetSetup(node, pNextSong, false);
+        result = wrapWidget(pNextSong);
     } else if (nodeName == "VideoScreen") {
         auto* pScreen = new WVideoScreen(m_pParent);
         commonWidgetSetup(node, pScreen, false);

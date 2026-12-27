@@ -185,11 +185,30 @@
                 </Connection>
               </WidgetGroup><!-- VideoPanel -->
 
+              <WidgetGroup><!-- Suggested next song above the track table -->
+                <ObjectName>TracksBox</ObjectName>
+                <Layout>vertical</Layout>
+                <SizePolicy>me,me</SizePolicy>
+                <Children>
+                  <WidgetGroup>
+                    <ObjectName>NextSongBox</ObjectName>
+                    <Layout>vertical</Layout>
+                    <SizePolicy>me,max</SizePolicy>
+                    <Children>
+                      <NextSong></NextSong>
+                    </Children>
+                    <Connection>
+                      <ConfigKey persist="true">[Skin],show_next_song</ConfigKey>
+                      <BindProperty>visible</BindProperty>
+                    </Connection>
+                  </WidgetGroup>
               <!-- Library Table-->
               <Library>
                 <ShowButtonText>false</ShowButtonText>
                 <TrackTableBackgroundColorOpacity>0.175</TrackTableBackgroundColorOpacity>
               </Library>
+                </Children>
+              </WidgetGroup><!-- TracksBox -->
 
             </Children>
           </Splitter><!-- LibrarySplitter -->
