@@ -1,0 +1,88 @@
+name: Candilix DJ for Windows
+
+on:
+  push:
+    branches: [candilix]
+    tags: ["candilix-*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    name: Windows installer
+    runs-on: windows-2022
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - uses: jwlawson/actions-setup-cmake@v2.2
+        with:
+          cmake-version: "3.21.x"
+
+      - uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Get build environment name
+        run: tools/windows_buildenv.bat name
+
+      - name: Set up build environment
+        shell: cmd
+        run: tools\windows_buildenv.bat setup
+        env:
+          BUILDENV_BASEPATH: C:\buildenv
+          BUILDENV_RELEASE: TRUE
+
+      - name: Configure
+        shell: cmd
+        run: >-
+          cmake -S . -B build %CMAKE_ARGS_EXTRA%
+          -DCMAKE_BUILD_TYPE=RelWithDebInfo
+          -DCMAKE_PREFIX_PATH="%CMAKE_PREFIX_PATH%"
+          -DVCPKG_TARGET_TRIPLET=x64-windows-release
+          -DQT6=ON -DBULK=ON -DFFMPEG=OFF -DHSS1394=ON -DLOCALECOMPARE=ON -DMAD=ON
+          -DMEDIAFOUNDATION=ON -DMODPLUG=ON -DWAVPACK=ON -DBATTERY=ON -DBROADCAST=ON
+          -DDOWNLOAD_MANUAL=ON -DHID=ON -DKEYFINDER=ON -DLILV=ON -DOPUS=ON
+          -DQTKEYCHAIN=ON -DVINYLCONTROL=ON -DBUILD_TESTING=OFF -DBUILD_BENCH=OFF
+        env:
+          CC: cl
+          CXX: cl
+
+      - name: Build
+        run: cmake --build build --config RelWithDebInfo
+
+      - name: Make installer
+        working-directory: build
+        run: cpack -G WIX -V
+
+      - name: Start check
+        # Fails if the finished program is missing a DLL or its skin
+        shell: pwsh
+        run: |
+          cmake --install build --prefix portable
+          $s = Join-Path $env:RUNNER_TEMP "settings"
+          New-Item -ItemType Directory $s | Out-Null
+          $p = Start-Process portable/CandilixDJ.exe -ArgumentList "--settings-path","$s" -PassThru
+          Start-Sleep 30
+          if ($p.HasExited) { throw "Candilix DJ closed by itself, code $($p.ExitCode)" }
+          Stop-Process $p
+          Get-Content "$s/mixxx.log" | Select-Object -First 40
+
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: Candilix DJ 1.0 installer
+          path: build/*.msi
+
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: Candilix DJ 1.0 no-install version
+          path: portable
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        run: gh release create "$GITHUB_REF_NAME" build/*.msi --title "Candilix DJ 1.0" --notes "Based on Mixxx 2.5.7. GNU GPL; the source is this repository."
+        env:
+          GH_TOKEN: ${{ github.token }}

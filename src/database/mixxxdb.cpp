@@ -91,7 +91,7 @@ bool MixxxDb::initDatabaseSchema(
                 upgradeFailed,
                 upgradeToVersionFailed + "\n" +
                         tr("Your mixxxdb.sqlite file may be corrupt.") +
-                        "\n" + tr("Try renaming it and restarting Mixxx.") +
+                        "\n" + tr("Try renaming it and restarting Candilix DJ.") +
                         "\n" + helpContact + "\n\n" + okToExit,
                 QMessageBox::Ok);
         return false; // abort
@@ -100,7 +100,7 @@ bool MixxxDb::initDatabaseSchema(
                 upgradeFailed,
                 upgradeToVersionFailed + "\n" +
                         tr("Your mixxxdb.sqlite file was created by a newer "
-                           "version of Mixxx and is incompatible.") +
+                           "version of Candilix DJ and is incompatible.") +
                         "\n\n" + okToExit,
                 QMessageBox::Ok);
         return false; // abort

@@ -62,7 +62,7 @@ constexpr const char* kStreamPublic = "StreamPublic";
 constexpr const char* kStreamWebsite = "StreamWebsite";
 
 #ifdef __QTKEYCHAIN__
-constexpr const char* kKeychainPrefix = "Mixxx - ";
+constexpr const char* kKeychainPrefix = "Candilix DJ - ";
 #endif
 
 constexpr int kDefaultBitrate = 128;
@@ -77,7 +77,7 @@ constexpr bool kDefaultNoDelayFirstReconnect = true;
 constexpr bool kDefaultOggDynamicupdate = false;
 constexpr double kDefaultReconnectFirstDelay = 0.0;
 constexpr double kDefaultReconnectPeriod = 5.0;
-const QString kDefaultStreamName = QStringLiteral("Mixxx");
+const QString kDefaultStreamName = QStringLiteral("Candilix DJ");
 const QString kDefaultStreamDesc =
         QObject::tr("This stream is online for testing purposes!");
 const QString kDefaultStreamGenre = QObject::tr("Live Mix");

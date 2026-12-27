@@ -704,13 +704,13 @@
     </message>
     <message>
         <location filename="../../src/library/browse/browsetablemodel.cpp" line="225"/>
-        <source>Mixxx Library</source>
-        <translation>Bibliothèque Mixxx</translation>
+        <source>Candilix DJ Library</source>
+        <translation>Bibliothèque Candilix DJ</translation>
     </message>
     <message>
         <location filename="../../src/library/browse/browsetablemodel.cpp" line="226"/>
-        <source>Could not load the following file because it is in use by Mixxx or another application.</source>
-        <translation>Impossible de charger le fichier suivant car il est utilisé par Mixxx ou une autre application.</translation>
+        <source>Could not load the following file because it is in use by Candilix DJ or another application.</source>
+        <translation>Impossible de charger le fichier suivant car il est utilisé par Candilix DJ ou une autre application.</translation>
     </message>
 </context>
 <context>
@@ -743,13 +743,13 @@
     <name>CmdlineArgs</name>
     <message>
         <location filename="../../src/util/cmdlineargs.cpp" line="162"/>
-        <source>Mixxx is an open source DJ software. For more information, see: </source>
-        <translation>Mixxx est un logiciel DJ open source. Pour plus d&apos;informations, voir : </translation>
+        <source>Candilix DJ is an open source DJ software. For more information, see: </source>
+        <translation>Candilix DJ est un logiciel DJ open source. Pour plus d&apos;informations, voir : </translation>
     </message>
     <message>
         <location filename="../../src/util/cmdlineargs.cpp" line="170"/>
-        <source>Starts Mixxx in full-screen mode</source>
-        <translation>Démarre Mixxx en mode plein écran</translation>
+        <source>Starts Candilix DJ in full-screen mode</source>
+        <translation>Démarre Candilix DJ en mode plein écran</translation>
     </message>
     <message>
         <location filename="../../src/util/cmdlineargs.cpp" line="179"/>
@@ -758,8 +758,8 @@
     </message>
     <message>
         <location filename="../../src/util/cmdlineargs.cpp" line="208"/>
-        <source>Top-level directory where Mixxx should look for its resource files such as MIDI mappings, overriding the default installation location.</source>
-        <translation>Répertoire de niveau supérieur dans lequel Mixxx doit rechercher ses fichiers de ressources, tels que les mappages MIDI, en remplaçant l&apos;emplacement d&apos;installation par défaut.</translation>
+        <source>Top-level directory where Candilix DJ should look for its resource files such as MIDI mappings, overriding the default installation location.</source>
+        <translation>Répertoire de niveau supérieur dans lequel Candilix DJ doit rechercher ses fichiers de ressources, tels que les mappages MIDI, en remplaçant l&apos;emplacement d&apos;installation par défaut.</translation>
     </message>
     <message>
         <location filename="../../src/util/cmdlineargs.cpp" line="222"/>
@@ -768,8 +768,8 @@
     </message>
     <message>
         <location filename="../../src/util/cmdlineargs.cpp" line="246"/>
-        <source>Causes Mixxx to display/log all of the controller data it receives and script functions it loads</source>
-        <translation>Permet à Mixxx d&apos;afficher/journaliser toutes les données du contrôleur qu&apos;il reçoit et les fonctions de script qu&apos;il charge</translation>
+        <source>Causes Candilix DJ to display/log all of the controller data it receives and script functions it loads</source>
+        <translation>Permet à Candilix DJ d&apos;afficher/journaliser toutes les données du contrôleur qu&apos;il reçoit et les fonctions de script qu&apos;il charge</translation>
     </message>
     <message>
         <location filename="../../src/util/cmdlineargs.cpp" line="259"/>
@@ -783,14 +783,14 @@
     </message>
     <message>
         <location filename="../../src/util/cmdlineargs.cpp" line="194"/>
-        <source>Top-level directory where Mixxx should look for settings. Default is: </source>
-        <translation>Répertoire racine où Mixxx doit chercher les paramètres.
+        <source>Top-level directory where Candilix DJ should look for settings. Default is: </source>
+        <translation>Répertoire racine où Candilix DJ doit chercher les paramètres.
 La valeur par défaut est :</translation>
     </message>
     <message>
         <location filename="../../src/util/cmdlineargs.cpp" line="187"/>
-        <source>Starts Auto DJ when Mixxx is launched.</source>
-        <translation>Démarre Auto DJ au lancement de Mixxx.</translation>
+        <source>Starts Auto DJ when Candilix DJ is launched.</source>
+        <translation>Démarre Auto DJ au lancement de Candilix DJ.</translation>
     </message>
     <message>
         <location filename="../../src/util/cmdlineargs.cpp" line="234"/>
@@ -809,8 +809,8 @@ La valeur par défaut est :</translation>
     </message>
     <message>
         <location filename="../../src/util/cmdlineargs.cpp" line="283"/>
-        <source>Enables safe-mode. Disables OpenGL waveforms, and spinning vinyl widgets. Try this option if Mixxx is crashing on startup.</source>
-        <translation>Active le mode sans échec. Désactive les formes d&apos;onde OpenGL et les widgets de vinyle en rotation. Essayez cette option si Mixxx plante au démarrage.</translation>
+        <source>Enables safe-mode. Disables OpenGL waveforms, and spinning vinyl widgets. Try this option if Candilix DJ is crashing on startup.</source>
+        <translation>Active le mode sans échec. Désactive les formes d&apos;onde OpenGL et les widgets de vinyle en rotation. Essayez cette option si Candilix DJ plante au démarrage.</translation>
     </message>
     <message>
         <location filename="../../src/util/cmdlineargs.cpp" line="294"/>
@@ -844,8 +844,8 @@ trace : ci-dessus + messages de profilage</translation>
     </message>
     <message>
         <location filename="../../src/util/cmdlineargs.cpp" line="344"/>
-        <source>Breaks (SIGINT) Mixxx, if a DEBUG_ASSERT evaluates to false. Under a debugger you can continue afterwards.</source>
-        <translation>Interrompt Mixxx (SIGINT), si un DEBUG_ASSERT est évalué à false. Sous un débogueur vous pouvez continuer ensuite.</translation>
+        <source>Breaks (SIGINT) Candilix DJ, if a DEBUG_ASSERT evaluates to false. Under a debugger you can continue afterwards.</source>
+        <translation>Interrompt Candilix DJ (SIGINT), si un DEBUG_ASSERT est évalué à false. Sous un débogueur vous pouvez continuer ensuite.</translation>
     </message>
     <message>
         <location filename="../../src/util/cmdlineargs.cpp" line="356"/>
@@ -3885,8 +3885,8 @@ trace : ci-dessus + messages de profilage</translation>
     <name>DlgAboutDlg</name>
     <message>
         <location filename="../../src/dialog/dlgaboutdlg.ui" line="26"/>
-        <source>About Mixxx</source>
-        <translation>À propos de Mixxx</translation>
+        <source>About Candilix DJ</source>
+        <translation>À propos de Candilix DJ</translation>
     </message>
     <message>
         <location filename="../../src/dialog/dlgaboutdlg.ui" line="103"/>
@@ -4216,7 +4216,7 @@ Si aucune source de piste n&apos;est configurée, la piste est ajoutée à parti
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefbeatsdlg.ui" line="20"/>
-        <source>When beat detection is enabled, Mixxx detects the beats per minute and beats of your tracks,
+        <source>When beat detection is enabled, Candilix DJ detects the beats per minute and beats of your tracks,
 automatically shows a beat-grid for them, and allows you to synchronize tracks using their beat information.</source>
         <translation>Quand la détection rythmique est engagée, Mixx détecte le nombre de &quot;battements&quot; par minute et les &quot;battements&quot; de votre piste, 
 Affiche automatiquement une grille de battements, et vous permet de synchroniser les pistes en utilisant leurs informations rythmiques.</translation>
@@ -4224,7 +4224,7 @@ Affiche automatiquement une grille de battements, et vous permet de synchroniser
     <message>
         <location filename="../../src/preferences/dialog/dlgprefbeatsdlg.ui" line="62"/>
         <source>Enable fast beat detection.
-If activated Mixxx only analyzes the first minute of a track for beat information.
+If activated Candilix DJ only analyzes the first minute of a track for beat information.
 This can speed up beat detection on slower computers but may result in lower quality beatgrids.</source>
         <translation>Activer la détection rythmique rapide.
 Si engagée, Mixx analyse seulement la première minute de la piste pour les informations rythmiques.
@@ -4371,13 +4371,13 @@ Résulte souvent en de meilleures grilles rythmiques, mais ne marchera pas bien 
     </message>
     <message>
         <location filename="../../src/controllers/dlgcontrollerlearning.cpp" line="32"/>
-        <source>Click anywhere in Mixxx or choose a control to learn</source>
-        <translation>Cliquer n&apos;importe où dans Mixxx ou choisir un contrôle à apprendre</translation>
+        <source>Click anywhere in Candilix DJ or choose a control to learn</source>
+        <translation>Cliquer n&apos;importe où dans Candilix DJ ou choisir un contrôle à apprendre</translation>
     </message>
     <message>
         <location filename="../../src/controllers/dlgcontrollerlearning.cpp" line="33"/>
-        <source>You can click on any button, slider, or knob in Mixxx to teach it that control.  You can also type in the box to search for a control by name, or click the Choose Control button to select from a list.</source>
-        <translation>Vous pouvez cliquer sur n&apos;importe quel bouton, curseur ou potentiomètre dans Mixxx pour lui assigner ce contrôle. Vous pouvez également faire une recherche par nom de contrôle ou cliquer sur Choix du contrôle pour en sélectionner un à partir de la liste.</translation>
+        <source>You can click on any button, slider, or knob in Candilix DJ to teach it that control.  You can also type in the box to search for a control by name, or click the Choose Control button to select from a list.</source>
+        <translation>Vous pouvez cliquer sur n&apos;importe quel bouton, curseur ou potentiomètre dans Candilix DJ pour lui assigner ce contrôle. Vous pouvez également faire une recherche par nom de contrôle ou cliquer sur Choix du contrôle pour en sélectionner un à partir de la liste.</translation>
     </message>
     <message>
         <location filename="../../src/controllers/dlgcontrollerlearning.cpp" line="44"/>
@@ -4386,8 +4386,8 @@ Résulte souvent en de meilleures grilles rythmiques, mais ne marchera pas bien 
     </message>
     <message>
         <location filename="../../src/controllers/dlgcontrollerlearning.cpp" line="45"/>
-        <source>If you manipulate the control, you should see the Mixxx user interface respond the way you expect.</source>
-        <translation>Si vous manipulez le contrôle, vous devriez voir répondre l&apos;interface de Mixxx.</translation>
+        <source>If you manipulate the control, you should see the Candilix DJ user interface respond the way you expect.</source>
+        <translation>Si vous manipulez le contrôle, vous devriez voir répondre l&apos;interface de Candilix DJ.</translation>
     </message>
     <message>
         <location filename="../../src/controllers/dlgcontrollerlearning.cpp" line="48"/>
@@ -4426,16 +4426,16 @@ Résulte souvent en de meilleures grilles rythmiques, mais ne marchera pas bien 
     </message>
     <message>
         <location filename="../../src/controllers/dlgcontrollerlearning.cpp" line="499"/>
-        <source>The selected control does not exist.&lt;br&gt;This likely a bug. Please report it on the Mixxx bug tracker.&lt;br&gt;&lt;a href=&apos;https://github.com/mixxxdj/mixxx/issues&apos;&gt;https://github.com/mixxxdj/mixxx/issues&lt;/a&gt;&lt;br&gt;&lt;br&gt;You tried to learn: %1,%2</source>
-        <translation>Le contrôle sélectionné n&apos;existe pas.&lt;br&gt;Il s&apos;agit probablement d&apos;un bug. Veuillez le signaler sur le bug tracker de Mixxx. &lt;br&gt;&lt;a href=&apos;https://github.com/mixxxdj/mixxx/issues&apos;&gt;https://github.com/mixxxdj/mixxx/issues&lt;/a&gt;&lt;br&gt;&lt;br&gt;Vous avez essayé d&apos;apprendre : %1,%2</translation>
+        <source>The selected control does not exist.&lt;br&gt;This likely a bug. Please report it on the Candilix DJ bug tracker.&lt;br&gt;&lt;a href=&apos;https://github.com/mixxxdj/mixxx/issues&apos;&gt;https://github.com/mixxxdj/mixxx/issues&lt;/a&gt;&lt;br&gt;&lt;br&gt;You tried to learn: %1,%2</source>
+        <translation>Le contrôle sélectionné n&apos;existe pas.&lt;br&gt;Il s&apos;agit probablement d&apos;un bug. Veuillez le signaler sur le bug tracker de Candilix DJ. &lt;br&gt;&lt;a href=&apos;https://github.com/mixxxdj/mixxx/issues&apos;&gt;https://github.com/mixxxdj/mixxx/issues&lt;/a&gt;&lt;br&gt;&lt;br&gt;Vous avez essayé d&apos;apprendre : %1,%2</translation>
     </message>
     <message>
         <location filename="../../src/controllers/dlgcontrollerlearning.cpp" line="525"/>
-        <source>The control you clicked in Mixxx is not learnable.
+        <source>The control you clicked in Candilix DJ is not learnable.
 This could be because you are either using an old skin and this control is no longer supported, or you clicked a control that provides visual feedback and can only be mapped to outputs like LEDs via scripts.
 
 You tried to learn: %1,%2</source>
-        <translation>Le contrôle sur lequel vous avez cliqué dans Mixxx n&apos;est pas assignable.
+        <translation>Le contrôle sur lequel vous avez cliqué dans Candilix DJ n&apos;est pas assignable.
 La raison peut être que vous utilisé un thème d&apos;interface ancien et que ce contrôle n&apos;est plus pris en charge, ou que vous avez cliqué un contrôle utilisant un retour visuel  tels que des LEDs via des scripts.
 
 Vous avez tenté d&apos;assigner : %1,%2</translation>
@@ -4812,8 +4812,8 @@ Deux de source de connexions vers le même serveur, ayant le même point de mont
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefbroadcastdlg.ui" line="506"/>
-        <source>Mixxx Icecast Testing</source>
-        <translation>Test Icecast avec Mixxx</translation>
+        <source>Candilix DJ Icecast Testing</source>
+        <translation>Test Icecast avec Candilix DJ</translation>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefbroadcastdlg.ui" line="636"/>
@@ -5227,8 +5227,8 @@ Appliquer les paramètres et continuer ?</translation>
     </message>
     <message>
         <location filename="../../src/controllers/dlgprefcontroller.cpp" line="79"/>
-        <source>&lt;font color=&apos;#BB0000&apos;&gt;&lt;b&gt;If you use this mapping your controller may not work correctly. Please select another mapping or disable the controller.&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;br&gt;This mapping was designed for a newer Mixxx Controller Engine and cannot be used on your current Mixxx installation.&lt;br&gt;Your Mixxx installation has Controller Engine version %1. This mapping requires a Controller Engine version &gt;= %2.&lt;br&gt;&lt;br&gt;For more information visit the wiki page on &lt;a href=&apos;https://mixxx.org/wiki/doku.php/controller_engine_versions&apos;&gt;Controller Engine Versions&lt;/a&gt;.</source>
-        <translation>&lt;font color=&apos;#BB0000&apos;&gt;&lt;b&gt;Si vous utilisez ce mappage, votre contrôleur risque de ne pas fonctionner correctement. Veuillez sélectionner un autre mappage ou désactiver le contrôleur.&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;br&gt;Ce mappage a été conçu pour un moteur de contrôleur Mixxx plus récent et ne peut pas être utilisé sur votre installation de Mixxx actuelle.&lt;br&gt;Votre installation de Mixxx a la version Controller Engine %1. Ce mappage nécessite une version de Controller Engine &gt;= %2.&lt;br&gt;&lt;br&gt;Pour plus d&apos;informations, visitez la page wiki sur&lt;a href=&apos;https://mixxx.org/wiki/doku.php/controller_engine_versions&apos;&gt;Versions de Controller Engine&lt;/a&gt;.</translation>
+        <source>&lt;font color=&apos;#BB0000&apos;&gt;&lt;b&gt;If you use this mapping your controller may not work correctly. Please select another mapping or disable the controller.&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;br&gt;This mapping was designed for a newer Mixxx Controller Engine and cannot be used on your current Candilix DJ installation.&lt;br&gt;Your Candilix DJ installation has Controller Engine version %1. This mapping requires a Controller Engine version &gt;= %2.&lt;br&gt;&lt;br&gt;For more information visit the wiki page on &lt;a href=&apos;https://mixxx.org/wiki/doku.php/controller_engine_versions&apos;&gt;Controller Engine Versions&lt;/a&gt;.</source>
+        <translation>&lt;font color=&apos;#BB0000&apos;&gt;&lt;b&gt;Si vous utilisez ce mappage, votre contrôleur risque de ne pas fonctionner correctement. Veuillez sélectionner un autre mappage ou désactiver le contrôleur.&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;br&gt;Ce mappage a été conçu pour un moteur de contrôleur Candilix DJ plus récent et ne peut pas être utilisé sur votre installation de Candilix DJ actuelle.&lt;br&gt;Votre installation de Candilix DJ a la version Controller Engine %1. Ce mappage nécessite une version de Controller Engine &gt;= %2.&lt;br&gt;&lt;br&gt;Pour plus d&apos;informations, visitez la page wiki sur&lt;a href=&apos;https://mixxx.org/wiki/doku.php/controller_engine_versions&apos;&gt;Versions de Controller Engine&lt;/a&gt;.</translation>
     </message>
     <message>
         <location filename="../../src/controllers/dlgprefcontroller.cpp" line="731"/>
@@ -5377,8 +5377,8 @@ Appliquer les paramètres et continuer ?</translation>
     <name>DlgPrefControllers</name>
     <message>
         <location filename="../../src/controllers/dlgprefcontrollers.cpp" line="49"/>
-        <source>Mixxx uses &quot;mappings&quot; to connect messages from your controller to controls in Mixxx. If you do not see a mapping for your controller in the &quot;Load Mapping&quot; menu when you click on your controller on the left sidebar, you may be able to download one online from the %1. Place the XML (.xml) and Javascript (.js) file(s) in the &quot;User Mapping Folder&quot; then restart Mixxx. If you download a mapping in a ZIP file, extract the XML and Javascript file(s) from the ZIP file to your &quot;User Mapping Folder&quot; then restart Mixxx.</source>
-        <translation>Mixxx utilise des «mappages» pour connecter les messages de votre contrôleur aux commandes de Mixxx. Si vous ne voyez pas de mappage pour votre contrôleur dans le menu &quot;Load Mapping&quot; lorsque vous cliquez sur votre contrôleur dans la barre latérale gauche, vous pourrez peut-être en télécharger un en ligne à partir de %1. Placer le(s) fichier(s) XML (.xml) et Javascript (.js) dans &quot;User Mapping Folder&quot; puis redémarrer Mixxx. Si vous téléchargez un mappage dans un fichier ZIP, extrayez le(s) fichier(s) XML et Javascript du fichier ZIP vers  &quot;User Mapping Folder&quot; puis redémarrer Mixxx. </translation>
+        <source>Candilix DJ uses &quot;mappings&quot; to connect messages from your controller to controls in Candilix DJ. If you do not see a mapping for your controller in the &quot;Load Mapping&quot; menu when you click on your controller on the left sidebar, you may be able to download one online from the %1. Place the XML (.xml) and Javascript (.js) file(s) in the &quot;User Mapping Folder&quot; then restart Candilix DJ. If you download a mapping in a ZIP file, extract the XML and Javascript file(s) from the ZIP file to your &quot;User Mapping Folder&quot; then restart Candilix DJ.</source>
+        <translation>Candilix DJ utilise des «mappages» pour connecter les messages de votre contrôleur aux commandes de Candilix DJ. Si vous ne voyez pas de mappage pour votre contrôleur dans le menu &quot;Load Mapping&quot; lorsque vous cliquez sur votre contrôleur dans la barre latérale gauche, vous pourrez peut-être en télécharger un en ligne à partir de %1. Placer le(s) fichier(s) XML (.xml) et Javascript (.js) dans &quot;User Mapping Folder&quot; puis redémarrer Candilix DJ. Si vous téléchargez un mappage dans un fichier ZIP, extrayez le(s) fichier(s) XML et Javascript du fichier ZIP vers  &quot;User Mapping Folder&quot; puis redémarrer Candilix DJ. </translation>
     </message>
     <message>
         <location filename="../../src/controllers/dlgprefcontrollers.cpp" line="65"/>
@@ -5410,8 +5410,8 @@ Appliquer les paramètres et continuer ?</translation>
     </message>
     <message>
         <location filename="../../src/controllers/dlgprefcontrollersdlg.ui" line="65"/>
-        <source>Mixxx did not detect any controllers. If you connected the controller while Mixxx was running you must restart Mixxx first.</source>
-        <translation>Mixxx n&apos;a détecté aucun contrôleur. Si vous avez connecté un contrôleur alors que Mixxx était en cours d&apos;éxécution, veuillez redémarrer Mixxx.</translation>
+        <source>Candilix DJ did not detect any controllers. If you connected the controller while Candilix DJ was running you must restart Candilix DJ first.</source>
+        <translation>Candilix DJ n&apos;a détecté aucun contrôleur. Si vous avez connecté un contrôleur alors que Candilix DJ était en cours d&apos;éxécution, veuillez redémarrer Candilix DJ.</translation>
     </message>
     <message>
         <location filename="../../src/controllers/dlgprefcontrollersdlg.ui" line="78"/>
@@ -5430,8 +5430,8 @@ Appliquer les paramètres et continuer ?</translation>
     </message>
     <message>
         <location filename="../../src/controllers/dlgprefcontrollersdlg.ui" line="30"/>
-        <source>Controllers are physical devices that send MIDI or HID signals to your computer over a USB connection. These allow you to control Mixxx in a more hands-on way than a keyboard and mouse. Attached controllers that Mixxx recognizes are shown in the &quot;Controllers&quot; section in the sidebar.</source>
-        <translation>Les contrôleurs sont des périphériques physiques qui envoient des signaux MIDI ou HID à votre ordinateur via une connexion USB. Ils vous permettent de contrôler Mixxx d&apos;une manière plus conviviale qu&apos;un clavier et une souris. Les contrôleurs connectés que Mixxx reconnaît sont affichés dans la section &quot;Contrôleurs&quot; de la barre latérale.</translation>
+        <source>Controllers are physical devices that send MIDI or HID signals to your computer over a USB connection. These allow you to control Candilix DJ in a more hands-on way than a keyboard and mouse. Attached controllers that Candilix DJ recognizes are shown in the &quot;Controllers&quot; section in the sidebar.</source>
+        <translation>Les contrôleurs sont des périphériques physiques qui envoient des signaux MIDI ou HID à votre ordinateur via une connexion USB. Ils vous permettent de contrôler Candilix DJ d&apos;une manière plus conviviale qu&apos;un clavier et une souris. Les contrôleurs connectés que Candilix DJ reconnaît sont affichés dans la section &quot;Contrôleurs&quot; de la barre latérale.</translation>
     </message>
     <message>
         <location filename="../../src/controllers/dlgprefcontrollersdlg.ui" line="119"/>
@@ -5546,13 +5546,13 @@ Appliquer les paramètres et continuer ?</translation>
     <name>DlgPrefDeck</name>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefdeck.cpp" line="64"/>
-        <source>Mixxx mode</source>
-        <translation>mode Mixxx</translation>
+        <source>Candilix DJ mode</source>
+        <translation>mode Candilix DJ</translation>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefdeck.cpp" line="65"/>
-        <source>Mixxx mode (no blinking)</source>
-        <translation>mode Mixxx (sans clignotement)</translation>
+        <source>Candilix DJ mode (no blinking)</source>
+        <translation>mode Candilix DJ (sans clignotement)</translation>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefdeck.cpp" line="66"/>
@@ -5699,14 +5699,14 @@ Appliquer les paramètres et continuer ?</translation>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefdeckdlg.ui" line="79"/>
-        <source>Mixxx mode:
+        <source>Candilix DJ mode:
 - Cue button while pause at cue point = preview
 - Cue button while pause not at cue point = set cue point
 - Cue button while playing = pause at cue point
-Mixxx mode (no blinking):
-- Same as Mixxx mode but with no blinking indicators
+Candilix DJ mode (no blinking):
+- Same as Candilix DJ mode but with no blinking indicators
 Pioneer mode:
-- Same as Mixxx mode with a flashing play button
+- Same as Candilix DJ mode with a flashing play button
 Denon mode:
 - Cue button at cue point = preview
 - Cue button not at cue point = pause at cue point
@@ -5718,14 +5718,14 @@ CUP mode:
 - Cue button while pause not at cue point = set cue point and play after release
 - Cue button while playing = go to cue point and play after release
 </source>
-        <translation>Mode Mixxx :
+        <translation>Mode Candilix DJ :
 - Bouton repère pendant pause au point de repère = prévisualiser 
 - Bouton repère pendant pause hors point de repère = placer un point de repère 
 - Bouton repère pendant lecture = pause au repère 
-Mode Mixxx (sans clignotement) :
-- Identique au mode Mixxx mais sans indicateurs clignotants
+Mode Candilix DJ (sans clignotement) :
+- Identique au mode Candilix DJ mais sans indicateurs clignotants
 Mode Pioneer :
-- Identique au mode Mixxx avec un bouton lecture clignotant 
+- Identique au mode Candilix DJ avec un bouton lecture clignotant 
 Mode Denon :
 - Bouton repère au point de repère = prévisualiser 
 - Bouton repère hors point de repère = pause au repère 
@@ -5772,12 +5772,12 @@ Mode CUP :
         <location filename="../../src/preferences/dialog/dlgprefdeckdlg.ui" line="55"/>
         <source>When the analyzer places the intro start point automatically,
 it will place it at the main cue point if the main cue point has been set previously.
-This may be helpful for upgrading to Mixxx 2.3 from earlier versions.
+This may be helpful for upgrading to Candilix DJ 2.3 from earlier versions.
 
 If this option is disabled, the intro start point is automatically placed at the first sound.</source>
         <translation>Lorsque l&apos;analyseur place automatiquement le point de départ de l&apos;Intro,
 il le placera au point de repère principal si le point de repère principal a été défini précédemment.
-Cela peut être utile pour mettre à niveau vers Mixxx 2.3 à partir de versions antérieures.
+Cela peut être utile pour mettre à niveau vers Candilix DJ 2.3 à partir de versions antérieures.
 
 Si cette option est désactivée, le point de départ de l&apos;Intro est automatiquement placé au premier son.</translation>
     </message>
@@ -5978,8 +5978,8 @@ Vous pouvez toujours glisser-déposer des pistes sur l&apos;écran pour cloner u
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefdeckdlg.ui" line="618"/>
-        <source>The tempo of a previous soft leader track at the beginning of the transition is kept steady. After the transition, the follower track will maintain this original tempo. This technique serves as a workaround to avoid dynamic tempo changes, as seen during the outro of rubato-style tracks. For instance, it prevents the follower track from continuing with a slowed-down tempo of the soft leader. This corresponds to the behavior before Mixxx 2.4. Changes from explicit selected leaders are always applied.</source>
-        <translation>Le tempo d&apos;une piste leader douce précédente au début de la transition reste stable. Après la transition, la piste suivante conservera ce tempo original. Cette technique sert de solution de contournement pour éviter les changements de tempo dynamiques, comme on le voit lors de la sortie des morceaux de style rubato. Par exemple, cela empêche la piste suiveuse de continuer avec un tempo ralenti du leader doux. Cela correspond au comportement avant Mixxx 2.4. Les modifications apportées aux leaders explicitement sélectionnés sont toujours appliquées.</translation>
+        <source>The tempo of a previous soft leader track at the beginning of the transition is kept steady. After the transition, the follower track will maintain this original tempo. This technique serves as a workaround to avoid dynamic tempo changes, as seen during the outro of rubato-style tracks. For instance, it prevents the follower track from continuing with a slowed-down tempo of the soft leader. This corresponds to the behavior before Candilix DJ 2.4. Changes from explicit selected leaders are always applied.</source>
+        <translation>Le tempo d&apos;une piste leader douce précédente au début de la transition reste stable. Après la transition, la piste suivante conservera ce tempo original. Cette technique sert de solution de contournement pour éviter les changements de tempo dynamiques, comme on le voit lors de la sortie des morceaux de style rubato. Par exemple, cela empêche la piste suiveuse de continuer avec un tempo ralenti du leader doux. Cela correspond au comportement avant Candilix DJ 2.4. Les modifications apportées aux leaders explicitement sélectionnés sont toujours appliquées.</translation>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefdeckdlg.ui" line="621"/>
@@ -6186,8 +6186,8 @@ Vous pouvez toujours glisser-déposer des pistes sur l&apos;écran pour cloner u
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefinterface.cpp" line="397"/>
-        <source>Mixxx must be restarted before the new locale, scaling or multi-sampling settings will take effect.</source>
-        <translation>Mixxx doit être redémarré avant que les nouveaux paramètres régionaux, de mise à l&apos;échelle ou de multi-échantillonnage ne prennent effet.</translation>
+        <source>Candilix DJ must be restarted before the new locale, scaling or multi-sampling settings will take effect.</source>
+        <translation>Candilix DJ doit être redémarré avant que les nouveaux paramètres régionaux, de mise à l&apos;échelle ou de multi-échantillonnage ne prennent effet.</translation>
     </message>
 </context>
 <context>
@@ -6199,9 +6199,9 @@ Vous pouvez toujours glisser-déposer des pistes sur l&apos;écran pour cloner u
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefkeydlg.ui" line="21"/>
-        <source>When key detection is enabled, Mixxx detects the musical key of your tracks
+        <source>When key detection is enabled, Candilix DJ detects the musical key of your tracks
 and allows you to pitch adjust them for harmonic mixing.</source>
-        <translation>Lorsque la détection de tonalité est activée, Mixxx détecte le tonalité de vos pistes.
+        <translation>Lorsque la détection de tonalité est activée, Candilix DJ détecte le tonalité de vos pistes.
 vous permettant ainsi d&apos;ajuster la tonalité afin de produire une mixage harmonique.</translation>
     </message>
     <message>
@@ -6429,13 +6429,13 @@ vous permettant ainsi d&apos;ajuster la tonalité afin de produire une mixage ha
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgpreflibrary.cpp" line="418"/>
-        <source>Mixxx will no longer watch this directory for new tracks. What would you like to do with the tracks from this directory and subdirectories?&lt;ul&gt;&lt;li&gt;Hide all tracks from this directory and subdirectories.&lt;/li&gt;&lt;li&gt;Delete all metadata for these tracks from Mixxx permanently.&lt;/li&gt;&lt;li&gt;Leave the tracks unchanged in your library.&lt;/li&gt;&lt;/ul&gt;Hiding tracks saves their metadata in case you re-add them in the future.</source>
-        <translation>Mixxx ne cherchera plus de nouvelles pistes dans ce répertoire. Que voulez-vous faire des pistes de ce répertoire et ses sous-répertoires&lt;&amp;nbsp&gt;?&lt;ul&gt;&lt;li&gt;Masquer toutes les pistes de ce répertoire et ses sous-répertoires.&lt;/li&gt;&lt;li&gt;Supprimer définitivement de Mixxx toutes les métadonnées de ces pistes.&lt;/li&gt;&lt;li&gt;Laisser ces pistes inchangées dans votre bibliothèque.&lt;/li&gt;&lt;/ul&gt;Masquer des pistes enregistre leurs métadonnées au cas où vous les ajouteriez à nouveau dans le futur.</translation>
+        <source>Candilix DJ will no longer watch this directory for new tracks. What would you like to do with the tracks from this directory and subdirectories?&lt;ul&gt;&lt;li&gt;Hide all tracks from this directory and subdirectories.&lt;/li&gt;&lt;li&gt;Delete all metadata for these tracks from Candilix DJ permanently.&lt;/li&gt;&lt;li&gt;Leave the tracks unchanged in your library.&lt;/li&gt;&lt;/ul&gt;Hiding tracks saves their metadata in case you re-add them in the future.</source>
+        <translation>Candilix DJ ne cherchera plus de nouvelles pistes dans ce répertoire. Que voulez-vous faire des pistes de ce répertoire et ses sous-répertoires&lt;&amp;nbsp&gt;?&lt;ul&gt;&lt;li&gt;Masquer toutes les pistes de ce répertoire et ses sous-répertoires.&lt;/li&gt;&lt;li&gt;Supprimer définitivement de Candilix DJ toutes les métadonnées de ces pistes.&lt;/li&gt;&lt;li&gt;Laisser ces pistes inchangées dans votre bibliothèque.&lt;/li&gt;&lt;/ul&gt;Masquer des pistes enregistre leurs métadonnées au cas où vous les ajouteriez à nouveau dans le futur.</translation>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgpreflibrary.cpp" line="429"/>
-        <source>Metadata means all track details (artist, title, playcount, etc.) as well as beatgrids, hotcues, and loops. This choice only affects the Mixxx library. No files on disk will be changed or deleted.</source>
-        <translation>Les métadonnées regroupent tous les détails de la piste (artiste, titre, nombre de lectures, etc...) ainsi que les grilles rythmiques, les repères rapides et les boucles. Ce choix n&apos;affecte que la bibliothèque de Mixxx. Aucun fichier sur le disque ne sera modifié ou supprimé.</translation>
+        <source>Metadata means all track details (artist, title, playcount, etc.) as well as beatgrids, hotcues, and loops. This choice only affects the Candilix DJ library. No files on disk will be changed or deleted.</source>
+        <translation>Les métadonnées regroupent tous les détails de la piste (artiste, titre, nombre de lectures, etc...) ainsi que les grilles rythmiques, les repères rapides et les boucles. Ce choix n&apos;affecte que la bibliothèque de Candilix DJ. Aucun fichier sur le disque ne sera modifié ou supprimé.</translation>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgpreflibrary.cpp" line="437"/>
@@ -6497,8 +6497,8 @@ vous permettant ainsi d&apos;ajuster la tonalité afin de produire une mixage ha
     <name>DlgPrefLibraryDlg</name>
     <message>
         <location filename="../../src/preferences/dialog/dlgpreflibrarydlg.ui" line="73"/>
-        <source>If removed, Mixxx will no longer watch this directory and its subdirectories for new tracks.</source>
-        <translation>En cas de suppression, Mixxx ne cherchera plus de nouvelles pistes dans ce répertoire et ses sous-répertoires.</translation>
+        <source>If removed, Candilix DJ will no longer watch this directory and its subdirectories for new tracks.</source>
+        <translation>En cas de suppression, Candilix DJ ne cherchera plus de nouvelles pistes dans ce répertoire et ses sous-répertoires.</translation>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgpreflibrarydlg.ui" line="76"/>
@@ -6507,8 +6507,8 @@ vous permettant ainsi d&apos;ajuster la tonalité afin de produire une mixage ha
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgpreflibrarydlg.ui" line="48"/>
-        <source>Add a directory where your music is stored. Mixxx will watch this directory and its subdirectories for new tracks.</source>
-        <translation>Ajouter un répertoire contenant votre musique. Mixxx cherchera de nouvelles pistes dans ce répertoire et ses sous-répertoires.</translation>
+        <source>Add a directory where your music is stored. Candilix DJ will watch this directory and its subdirectories for new tracks.</source>
+        <translation>Ajouter un répertoire contenant votre musique. Candilix DJ cherchera de nouvelles pistes dans ce répertoire et ses sous-répertoires.</translation>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgpreflibrarydlg.ui" line="21"/>
@@ -6522,8 +6522,8 @@ vous permettant ainsi d&apos;ajuster la tonalité afin de produire une mixage ha
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgpreflibrarydlg.ui" line="59"/>
-        <source>If an existing music directory is moved, Mixxx doesn&apos;t know where to find the audio files in it. Choose Relink to select the music directory in its new location. &lt;br/&gt; This will re-establish the links to the audio files in the Mixxx library.</source>
-        <translation>Si un répertoire de musique est déplacé, Mixxx ne sait plus où trouver les fichiers audio qu&apos;ils contenait. Choisissez &quot;Rattacher&quot; pour sélectionner le nouvel emplacement de votre répertoire de musique. &lt;br/&gt; Ceci ré-établira les liens vers les fichiers audio dans la bibliothèque Mixxx.</translation>
+        <source>If an existing music directory is moved, Candilix DJ doesn&apos;t know where to find the audio files in it. Choose Relink to select the music directory in its new location. &lt;br/&gt; This will re-establish the links to the audio files in the Candilix DJ library.</source>
+        <translation>Si un répertoire de musique est déplacé, Candilix DJ ne sait plus où trouver les fichiers audio qu&apos;ils contenait. Choisissez &quot;Rattacher&quot; pour sélectionner le nouvel emplacement de votre répertoire de musique. &lt;br/&gt; Ceci ré-établira les liens vers les fichiers audio dans la bibliothèque Candilix DJ.</translation>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgpreflibrarydlg.ui" line="62"/>
@@ -6573,8 +6573,8 @@ vous permettant ainsi d&apos;ajuster la tonalité afin de produire une mixage ha
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgpreflibrarydlg.ui" line="406"/>
-        <source>History playlist with less than N tracks will be deleted&lt;br/&gt;&lt;br/&gt;Note: the cleanup will be performed during startup and shutdown of Mixxx.</source>
-        <translation>La liste de lecture de l&apos;historique avec moins de N pistes sera supprimée&lt;br/&gt;&lt;br/&gt;Remarque : le nettoyage sera effectué au démarrage et à l&apos;arrêt de Mixxx.</translation>
+        <source>History playlist with less than N tracks will be deleted&lt;br/&gt;&lt;br/&gt;Note: the cleanup will be performed during startup and shutdown of Candilix DJ.</source>
+        <translation>La liste de lecture de l&apos;historique avec moins de N pistes sera supprimée&lt;br/&gt;&lt;br/&gt;Remarque : le nettoyage sera effectué au démarrage et à l&apos;arrêt de Candilix DJ.</translation>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgpreflibrarydlg.ui" line="409"/>
@@ -6658,18 +6658,18 @@ vous permettant ainsi d&apos;ajuster la tonalité afin de produire une mixage ha
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgpreflibrarydlg.ui" line="606"/>
-        <source>The Mixxx settings directory contains the library database, various configuration files, log files, track analysis data, as well as custom controller mappings.</source>
-        <translation> Le répertoire des paramètres Mixxx contient la base de données de la bibliothèque, divers fichiers de configuration, fichiers de journalisation, données d&apos;analyse de piste, ainsi que des mappages de contrôleurs personnalisés.</translation>
+        <source>The Candilix DJ settings directory contains the library database, various configuration files, log files, track analysis data, as well as custom controller mappings.</source>
+        <translation> Le répertoire des paramètres Candilix DJ contient la base de données de la bibliothèque, divers fichiers de configuration, fichiers de journalisation, données d&apos;analyse de piste, ainsi que des mappages de contrôleurs personnalisés.</translation>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgpreflibrarydlg.ui" line="629"/>
-        <source>Edit those files only if you know what you are doing and only while Mixxx is not running.</source>
-        <translation>Modifier ces fichiers uniquement si vous savez ce que vous faites et uniquement lorsque Mixxx n&apos;est pas en cours d&apos;exécution. </translation>
+        <source>Edit those files only if you know what you are doing and only while Candilix DJ is not running.</source>
+        <translation>Modifier ces fichiers uniquement si vous savez ce que vous faites et uniquement lorsque Candilix DJ n&apos;est pas en cours d&apos;exécution. </translation>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgpreflibrarydlg.ui" line="645"/>
-        <source>Open Mixxx Settings Folder</source>
-        <translation>Ouvrir le répertoire de paramètres Mixxx </translation>
+        <source>Open Candilix DJ Settings Folder</source>
+        <translation>Ouvrir le répertoire de paramètres Candilix DJ </translation>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgpreflibrarydlg.ui" line="219"/>
@@ -6708,8 +6708,8 @@ vous permettant ainsi d&apos;ajuster la tonalité afin de produire une mixage ha
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgpreflibrarydlg.ui" line="139"/>
-        <source>Keeps track color, beat grid, bpm lock, cue points, and loops synchronized with SERATO_MARKERS/MARKERS2 file tags.&lt;br/&gt;&lt;br/&gt;WARNING: Enabling this option also enables the reimport of Serato metadata after files have been modified outside of Mixxx. On reimport existing metadata in Mixxx is replaced with the metadata found in file tags. Custom metadata not included in file tags like loop colors is lost.</source>
-        <translation>Conserve la couleur de la piste, la grille rythmique, le verrouillage du BPM, les points de repère et les boucles synchronisés avec les tags de fichier SERATO_MARKERS/MARKERS2.&lt;br/&gt;&lt;br/&gt;AVERTISSEMENT : l&apos;activation de cette option active également la réimportation des métadonnées Serato après que les fichiers aient été modifiés en dehors de Mixxx. Lors de la réimportation, les métadonnées existantes dans Mixxx sont remplacées par les métadonnées trouvées dans les tags de fichier. Les métadonnées personnalisées non incluses dans les tags de fichier, comme les couleurs des boucles, sont perdues.</translation>
+        <source>Keeps track color, beat grid, bpm lock, cue points, and loops synchronized with SERATO_MARKERS/MARKERS2 file tags.&lt;br/&gt;&lt;br/&gt;WARNING: Enabling this option also enables the reimport of Serato metadata after files have been modified outside of Candilix DJ. On reimport existing metadata in Candilix DJ is replaced with the metadata found in file tags. Custom metadata not included in file tags like loop colors is lost.</source>
+        <translation>Conserve la couleur de la piste, la grille rythmique, le verrouillage du BPM, les points de repère et les boucles synchronisés avec les tags de fichier SERATO_MARKERS/MARKERS2.&lt;br/&gt;&lt;br/&gt;AVERTISSEMENT : l&apos;activation de cette option active également la réimportation des métadonnées Serato après que les fichiers aient été modifiés en dehors de Candilix DJ. Lors de la réimportation, les métadonnées existantes dans Candilix DJ sont remplacées par les métadonnées trouvées dans les tags de fichier. Les métadonnées personnalisées non incluses dans les tags de fichier, comme les couleurs des boucles, sont perdues.</translation>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgpreflibrarydlg.ui" line="168"/>
@@ -6738,8 +6738,8 @@ vous permettant ainsi d&apos;ajuster la tonalité afin de produire une mixage ha
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgpreflibrarydlg.ui" line="516"/>
-        <source>You will need to restart Mixxx for these settings to take effect.</source>
-        <translation>Vous devez redémarrer Mixxx pour que ces paramètres prennent effet.</translation>
+        <source>You will need to restart Candilix DJ for these settings to take effect.</source>
+        <translation>Vous devez redémarrer Candilix DJ pour que ces paramètres prennent effet.</translation>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgpreflibrarydlg.ui" line="443"/>
@@ -7075,8 +7075,8 @@ vous permettant ainsi d&apos;ajuster la tonalité afin de produire une mixage ha
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefmodplugdlg.ui" line="393"/>
-        <source>Module files are decoded at once and kept in RAM to allow for seeking and smooth operation in Mixxx. About 10MB of RAM are required for 1 minute of audio.</source>
-        <translation>Les fichiers de module sont décodés une seule fois et conservés en RAM pour permettre les recherches et des opérations fluides dans Mixxx. Environ 10Mo de RAM sont nécessaires pour 1 minute d&apos;audio.</translation>
+        <source>Module files are decoded at once and kept in RAM to allow for seeking and smooth operation in Candilix DJ. About 10MB of RAM are required for 1 minute of audio.</source>
+        <translation>Les fichiers de module sont décodés une seule fois et conservés en RAM pour permettre les recherches et des opérations fluides dans Candilix DJ. Environ 10Mo de RAM sont nécessaires pour 1 minute d&apos;audio.</translation>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefmodplugdlg.ui" line="422"/>
@@ -7299,10 +7299,10 @@ vous permettant ainsi d&apos;ajuster la tonalité afin de produire une mixage ha
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefreplaygaindlg.ui" line="278"/>
-        <source>ReplayGain targets a reference loudness of -18 LUFS (Loudness Units relative to Full Scale). You may increase it if you find Mixxx is too quiet or reduce it if you find that your tracks are clipping. You may also want to decrease the volume of unanalyzed tracks if you find they are often louder than ReplayGained tracks. For podcasting a loudness of -16 LUFS is recommended.
+        <source>ReplayGain targets a reference loudness of -18 LUFS (Loudness Units relative to Full Scale). You may increase it if you find Candilix DJ is too quiet or reduce it if you find that your tracks are clipping. You may also want to decrease the volume of unanalyzed tracks if you find they are often louder than ReplayGained tracks. For podcasting a loudness of -16 LUFS is recommended.
 
 The loudness target is approximate and assumes track pregain and main output level are unchanged.</source>
-        <translation>ReplayGain vise une intensité sonore de référence de -18 LUFS (Loudness Units relative to Full Scale). Vous pouvez l&apos;augmenter si vous trouvez Mixxx trop silencieux ou le réduire si vos pistes sont écrêtées. Vous pouvez également vouloir baisser le volume des pistes non-analysées si vous avez l&apos;impression qu&apos;elles sont souvent plus intenses que les pistes ReplayGain. Pour le podcasting, une intensité sonore de -16 LUFS est recommandée.
+        <translation>ReplayGain vise une intensité sonore de référence de -18 LUFS (Loudness Units relative to Full Scale). Vous pouvez l&apos;augmenter si vous trouvez Candilix DJ trop silencieux ou le réduire si vos pistes sont écrêtées. Vous pouvez également vouloir baisser le volume des pistes non-analysées si vous avez l&apos;impression qu&apos;elles sont souvent plus intenses que les pistes ReplayGain. Pour le podcasting, une intensité sonore de -16 LUFS est recommandée.
 
 L&apos;intensité sonore visée est approximatif et suppose que les gains d&apos;entrée et le niveau de sortie principale sont inchangés.</translation>
     </message>
@@ -7348,8 +7348,8 @@ L&apos;intensité sonore visée est approximatif et suppose que les gains d&apos
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefreplaygaindlg.ui" line="293"/>
-        <source>When an unanalyzed track is playing, Mixxx will avoid an abrupt volume change by not applying a newly calculated ReplayGain value.</source>
-        <translation>Quand une piste non analysée est cours de lecture, Mixxx évite un changement de volume trop brusque en n&apos;appliquant pas la nouvelle valeur ReplayGain calculée.</translation>
+        <source>When an unanalyzed track is playing, Candilix DJ will avoid an abrupt volume change by not applying a newly calculated ReplayGain value.</source>
+        <translation>Quand une piste non analysée est cours de lecture, Candilix DJ évite un changement de volume trop brusque en n&apos;appliquant pas la nouvelle valeur ReplayGain calculée.</translation>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefreplaygaindlg.ui" line="214"/>
@@ -7426,8 +7426,8 @@ L&apos;intensité sonore visée est approximatif et suppose que les gains d&apos
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefsound.cpp" line="281"/>
-        <source>The %1 lists sound cards and controllers you may want to consider for using Mixxx.</source>
-        <translation>Le %1 répertorie les cartes son et les contrôleurs que vous pouvez envisager d&apos;utiliser avec Mixxx.</translation>
+        <source>The %1 lists sound cards and controllers you may want to consider for using Candilix DJ.</source>
+        <translation>Le %1 répertorie les cartes son et les contrôleurs que vous pouvez envisager d&apos;utiliser avec Candilix DJ.</translation>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefsound.cpp" line="285"/>
@@ -7568,8 +7568,8 @@ L&apos;intensité sonore visée est approximatif et suppose que les gains d&apos
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefsounddlg.ui" line="334"/>
-        <source>Deck and Bus outputs are for external mixers. They are post-fader and include effects and crossfader (for Auto DJ). For external mixing, make sure all Mixxx faders and EQ knobs are set to their default position (right- or double-click). </source>
-        <translation>Les sorties Platine et Bus sont pour des tables de mixage externes. Elles sont post-fader et incluent effets et curseur de mixage (pour l&apos;Auto DJ). Pour du mixage externe, assurez-vous que tous les curseurs et potentiomètres d&apos;EQ de Mixxx sont mis à leur position par défaut (clic droit ou double-clic).</translation>
+        <source>Deck and Bus outputs are for external mixers. They are post-fader and include effects and crossfader (for Auto DJ). For external mixing, make sure all Candilix DJ faders and EQ knobs are set to their default position (right- or double-click). </source>
+        <translation>Les sorties Platine et Bus sont pour des tables de mixage externes. Elles sont post-fader et incluent effets et curseur de mixage (pour l&apos;Auto DJ). Pour du mixage externe, assurez-vous que tous les curseurs et potentiomètres d&apos;EQ de Candilix DJ sont mis à leur position par défaut (clic droit ou double-clic).</translation>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefsounddlg.ui" line="404"/>
@@ -7638,8 +7638,8 @@ L&apos;intensité sonore visée est approximatif et suppose que les gains d&apos
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefsounddlg.ui" line="357"/>
-        <source>Downsize your audio buffer to improve Mixxx&apos;s responsiveness.</source>
-        <translation>Diminuez le tampon audio pour améliorer la réactivité de Mixxx.</translation>
+        <source>Downsize your audio buffer to improve Candilix DJ&apos;s responsiveness.</source>
+        <translation>Diminuez le tampon audio pour améliorer la réactivité de Candilix DJ.</translation>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefsounddlg.ui" line="247"/>
@@ -8016,8 +8016,8 @@ Sélectionner depuis les différents types d&apos;affichage de la forme d&apos;o
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefwaveformdlg.ui" line="585"/>
-        <source>Mixxx caches the waveforms of your tracks on disk the first time you load a track. This reduces CPU usage when you are playing live but requires extra disk space.</source>
-        <translation>Mixxx met en cache les formes d&apos;onde de vos pistes sur le disque la première fois que vous chargez une piste. Cela réduit l&apos;utilisation du CPU lorsque vous êtes en cours de lecture en direct, mais requiert plus d&apos;espace disque.</translation>
+        <source>Candilix DJ caches the waveforms of your tracks on disk the first time you load a track. This reduces CPU usage when you are playing live but requires extra disk space.</source>
+        <translation>Candilix DJ met en cache les formes d&apos;onde de vos pistes sur le disque la première fois que vous chargez une piste. Cela réduit l&apos;utilisation du CPU lorsque vous êtes en cours de lecture en direct, mais requiert plus d&apos;espace disque.</translation>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefwaveformdlg.ui" line="611"/>
@@ -8988,8 +8988,8 @@ Résulte souvent en de meilleures grilles rythmiques, mais ne marchera pas bien 
     <message>
         <location filename="../../src/effects/presets/effectchainpresetmanager.cpp" line="114"/>
         <location filename="../../src/effects/presets/effectchainpresetmanager.cpp" line="216"/>
-        <source>Mixxx Effect Chain Presets</source>
-        <translation>Préréglages de chaîne d’effets Mixxx</translation>
+        <source>Candilix DJ Effect Chain Presets</source>
+        <translation>Préréglages de chaîne d’effets Candilix DJ</translation>
     </message>
     <message>
         <location filename="../../src/effects/presets/effectchainpresetmanager.cpp" line="118"/>
@@ -9610,8 +9610,8 @@ Voulez-vous vraiment l&apos;écraser ?</translation>
     </message>
     <message>
         <location filename="../../src/library/scanner/libraryscannerdlg.cpp" line="19"/>
-        <source>It&apos;s taking Mixxx a minute to scan your music library, please wait...</source>
-        <translation>Veuillez patienter quelques instants le temps que Mixxx analyse votre bibliothèque musicale...</translation>
+        <source>It&apos;s taking Candilix DJ a minute to scan your music library, please wait...</source>
+        <translation>Veuillez patienter quelques instants le temps que Candilix DJ analyse votre bibliothèque musicale...</translation>
     </message>
     <message>
         <location filename="../../src/library/scanner/libraryscannerdlg.cpp" line="22"/>
@@ -9709,13 +9709,13 @@ Voulez-vous vraiment l&apos;écraser ?</translation>
     </message>
     <message>
         <location filename="../../src/database/mixxxdb.cpp" line="94"/>
-        <source>Try renaming it and restarting Mixxx.</source>
-        <translation>Essayez de le renommer et redémarrez Mixxx.</translation>
+        <source>Try renaming it and restarting Candilix DJ.</source>
+        <translation>Essayez de le renommer et redémarrez Candilix DJ.</translation>
     </message>
     <message>
         <location filename="../../src/database/mixxxdb.cpp" line="102"/>
-        <source>Your mixxxdb.sqlite file was created by a newer version of Mixxx and is incompatible.</source>
-        <translation>Votre fichier mixxxdb.sqlite a été créé par une version plus récente de Mixxx et est incompatible.</translation>
+        <source>Your mixxxdb.sqlite file was created by a newer version of Candilix DJ and is incompatible.</source>
+        <translation>Votre fichier mixxxdb.sqlite a été créé par une version plus récente de Candilix DJ et est incompatible.</translation>
     </message>
     <message>
         <location filename="../../src/database/mixxxdb.cpp" line="111"/>
@@ -9762,8 +9762,8 @@ Voulez-vous vraiment l&apos;écraser ?</translation>
         <location filename="../../src/mixxxmainwindow.cpp" line="667"/>
         <location filename="../../src/mixxxmainwindow.cpp" line="694"/>
         <location filename="../../src/mixxxmainwindow.cpp" line="718"/>
-        <source>&lt;b&gt;Reconfigure&lt;/b&gt; Mixxx&apos;s sound device settings.</source>
-        <translation>&lt;b&gt;Reconfigurer&lt;/b&gt; les options audio de Mixxx.</translation>
+        <source>&lt;b&gt;Reconfigure&lt;/b&gt; Candilix DJ&apos;s sound device settings.</source>
+        <translation>&lt;b&gt;Reconfigurer&lt;/b&gt; les options audio de Candilix DJ.</translation>
     </message>
     <message>
         <location filename="../../src/mixxxmainwindow.cpp" line="670"/>
@@ -9775,8 +9775,8 @@ Voulez-vous vraiment l&apos;écraser ?</translation>
         <location filename="../../src/mixxxmainwindow.cpp" line="673"/>
         <location filename="../../src/mixxxmainwindow.cpp" line="700"/>
         <location filename="../../src/mixxxmainwindow.cpp" line="721"/>
-        <source>&lt;b&gt;Exit&lt;/b&gt; Mixxx.</source>
-        <translation>&lt;b&gt;Quitter&lt;/b&gt; Mixxx.</translation>
+        <source>&lt;b&gt;Exit&lt;/b&gt; Candilix DJ.</source>
+        <translation>&lt;b&gt;Quitter&lt;/b&gt; Candilix DJ.</translation>
     </message>
     <message>
         <location filename="../../src/mixxxmainwindow.cpp" line="614"/>
@@ -9790,8 +9790,8 @@ Voulez-vous vraiment l&apos;écraser ?</translation>
     </message>
     <message>
         <location filename="../../src/mixxxmainwindow.cpp" line="567"/>
-        <source>Allow Mixxx to hide the menu bar?</source>
-        <translation>Autoriser Mixxx à masquer la barre de menu ?</translation>
+        <source>Allow Candilix DJ to hide the menu bar?</source>
+        <translation>Autoriser Candilix DJ à masquer la barre de menu ?</translation>
     </message>
     <message>
         <location filename="../../src/mixxxmainwindow.cpp" line="569"/>
@@ -9806,9 +9806,9 @@ Voulez-vous vraiment l&apos;écraser ?</translation>
     </message>
     <message>
         <location filename="../../src/mixxxmainwindow.cpp" line="573"/>
-        <source>The Mixxx menu bar is hidden and can be toggled with a single press of the &lt;b&gt;Alt&lt;/b&gt; key.&lt;br&gt;&lt;br&gt;Click &lt;b&gt;%1&lt;/b&gt; to agree.&lt;br&gt;&lt;br&gt;Click &lt;b&gt;%2&lt;/b&gt; to disable that, for example if you don&apos;t use Mixxx with a keyboard.&lt;br&gt;&lt;br&gt;You can change this setting any time in Preferences -&gt; Interface.&lt;br&gt;</source>
+        <source>The Candilix DJ menu bar is hidden and can be toggled with a single press of the &lt;b&gt;Alt&lt;/b&gt; key.&lt;br&gt;&lt;br&gt;Click &lt;b&gt;%1&lt;/b&gt; to agree.&lt;br&gt;&lt;br&gt;Click &lt;b&gt;%2&lt;/b&gt; to disable that, for example if you don&apos;t use Candilix DJ with a keyboard.&lt;br&gt;&lt;br&gt;You can change this setting any time in Preferences -&gt; Interface.&lt;br&gt;</source>
         <extracomment>Keep formatting tags &lt;b&gt; (bold text) and &lt;br&gt; (linebreak). %1 is the placeholder for the 'Always show' button label</extracomment>
-        <translation>La barre de menu Mixxx est masquée et peut être basculée d&apos;une simple pression sur le bouton &lt;b&gt;Alt&lt;/b&gt;.&lt;br&gt;&lt;br&gt;Clic &lt;b&gt;%1&lt;/b&gt; pour accepter.&lt;br&gt;&lt;br&gt;Clic &lt;b&gt;%2&lt;/b&gt; pour désactiver, par exemple si vous n&apos;utilisez pas Mixxx avec un clavier.&lt;br&gt;&lt;br&gt;Vous pouvez modifier ce paramètre à tout moment dans Préférences --&gt; Interface.&lt;br&gt;</translation>
+        <translation>La barre de menu Candilix DJ est masquée et peut être basculée d&apos;une simple pression sur le bouton &lt;b&gt;Alt&lt;/b&gt;.&lt;br&gt;&lt;br&gt;Clic &lt;b&gt;%1&lt;/b&gt; pour accepter.&lt;br&gt;&lt;br&gt;Clic &lt;b&gt;%2&lt;/b&gt; pour désactiver, par exemple si vous n&apos;utilisez pas Candilix DJ avec un clavier.&lt;br&gt;&lt;br&gt;Vous pouvez modifier ce paramètre à tout moment dans Préférences --&gt; Interface.&lt;br&gt;</translation>
     </message>
     <message>
         <location filename="../../src/mixxxmainwindow.cpp" line="588"/>
@@ -9835,8 +9835,8 @@ Voulez-vous vraiment l&apos;écraser ?</translation>
     <message>
         <location filename="../../src/mixxxmainwindow.cpp" line="657"/>
         <location filename="../../src/mixxxmainwindow.cpp" line="683"/>
-        <source>Mixxx was unable to open all the configured sound devices.</source>
-        <translation>Mixxx n&apos;est pas parvenu à ouvrir tous les périphériques de son configurés.</translation>
+        <source>Candilix DJ was unable to open all the configured sound devices.</source>
+        <translation>Candilix DJ n&apos;est pas parvenu à ouvrir tous les périphériques de son configurés.</translation>
     </message>
     <message>
         <location filename="../../src/mixxxmainwindow.cpp" line="681"/>
@@ -9855,8 +9855,8 @@ Voulez-vous vraiment l&apos;écraser ?</translation>
     </message>
     <message>
         <location filename="../../src/mixxxmainwindow.cpp" line="711"/>
-        <source>Mixxx was configured without any output sound devices. Audio processing will be disabled without a configured output device.</source>
-        <translation>Mixxx a été configuré sans aucun périphérique de sortie audio. Sans périphérique de sortie configuré, le traitement du son sera désactivé .</translation>
+        <source>Candilix DJ was configured without any output sound devices. Audio processing will be disabled without a configured output device.</source>
+        <translation>Candilix DJ a été configuré sans aucun périphérique de sortie audio. Sans périphérique de sortie configuré, le traitement du son sera désactivé .</translation>
     </message>
     <message>
         <location filename="../../src/mixxxmainwindow.cpp" line="715"/>
@@ -9928,8 +9928,8 @@ Voulez-vous sélectionner un périphérique d&apos;entrée ?</translation>
     </message>
     <message>
         <location filename="../../src/mixxxmainwindow.cpp" line="1434"/>
-        <source>Direct rendering is not enabled on your machine.&lt;br&gt;&lt;br&gt;This means that the waveform displays will be very&lt;br&gt;&lt;b&gt;slow and may tax your CPU heavily&lt;/b&gt;. Either update your&lt;br&gt;configuration to enable direct rendering, or disable&lt;br&gt;the waveform displays in the Mixxx preferences by selecting&lt;br&gt;&quot;Empty&quot; as the waveform display in the &apos;Interface&apos; section.</source>
-        <translation>Le rendu direct n&apos;est pas activé sur votre machine.&lt;br&gt;&lt;br&gt; Cela signifie que l&apos;affichage de la forme d&apos;onde sera très&lt;br&gt;&lt;b&gt;lent et risque de surcharger votre processeur&lt;/b&gt;. Mettez à jour votre&lt;br&gt;configuration pour activer le rendu direct ou désactivez&lt;br&gt;les affichages de forme d&apos;onde dans les préférences de Mixxx en sélectionnant&lt;br&gt;&quot;Vide&quot; comme affichage de forme d&apos;onde dans la section &quot;Interface&quot;.</translation>
+        <source>Direct rendering is not enabled on your machine.&lt;br&gt;&lt;br&gt;This means that the waveform displays will be very&lt;br&gt;&lt;b&gt;slow and may tax your CPU heavily&lt;/b&gt;. Either update your&lt;br&gt;configuration to enable direct rendering, or disable&lt;br&gt;the waveform displays in the Candilix DJ preferences by selecting&lt;br&gt;&quot;Empty&quot; as the waveform display in the &apos;Interface&apos; section.</source>
+        <translation>Le rendu direct n&apos;est pas activé sur votre machine.&lt;br&gt;&lt;br&gt; Cela signifie que l&apos;affichage de la forme d&apos;onde sera très&lt;br&gt;&lt;b&gt;lent et risque de surcharger votre processeur&lt;/b&gt;. Mettez à jour votre&lt;br&gt;configuration pour activer le rendu direct ou désactivez&lt;br&gt;les affichages de forme d&apos;onde dans les préférences de Candilix DJ en sélectionnant&lt;br&gt;&quot;Vide&quot; comme affichage de forme d&apos;onde dans la section &quot;Interface&quot;.</translation>
     </message>
     <message>
         <location filename="../../src/mixxxmainwindow.cpp" line="1469"/>
@@ -9940,13 +9940,13 @@ Voulez-vous sélectionner un périphérique d&apos;entrée ?</translation>
     </message>
     <message>
         <location filename="../../src/mixxxmainwindow.cpp" line="1470"/>
-        <source>A deck is currently playing. Exit Mixxx?</source>
-        <translation>Une platine est en cours de lecture. Quitter Mixxx ?</translation>
+        <source>A deck is currently playing. Exit Candilix DJ?</source>
+        <translation>Une platine est en cours de lecture. Quitter Candilix DJ ?</translation>
     </message>
     <message>
         <location filename="../../src/mixxxmainwindow.cpp" line="1478"/>
-        <source>A sampler is currently playing. Exit Mixxx?</source>
-        <translation>Un échantillonneur est en cours de lecture. Quitter Mixxx ?</translation>
+        <source>A sampler is currently playing. Exit Candilix DJ?</source>
+        <translation>Un échantillonneur est en cours de lecture. Quitter Candilix DJ ?</translation>
     </message>
     <message>
         <location filename="../../src/mixxxmainwindow.cpp" line="1487"/>
@@ -9955,8 +9955,8 @@ Voulez-vous sélectionner un périphérique d&apos;entrée ?</translation>
     </message>
     <message>
         <location filename="../../src/mixxxmainwindow.cpp" line="1488"/>
-        <source>Discard any changes and exit Mixxx?</source>
-        <translation>Abandonner toutes les modifications et quitter Mixxx ?</translation>
+        <source>Discard any changes and exit Candilix DJ?</source>
+        <translation>Abandonner toutes les modifications et quitter Candilix DJ ?</translation>
     </message>
 </context>
 <context>
@@ -10020,8 +10020,8 @@ Voulez-vous sélectionner un périphérique d&apos;entrée ?</translation>
     <name>QMessageBox</name>
     <message>
         <location filename="../../src/preferences/upgrade.cpp" line="567"/>
-        <source>Upgrading Mixxx</source>
-        <translation>Mise à jour de Mixxx</translation>
+        <source>Upgrading Candilix DJ</source>
+        <translation>Mise à jour de Candilix DJ</translation>
     </message>
     <message>
         <location filename="../../src/preferences/upgrade.cpp" line="568"/>
@@ -10052,8 +10052,8 @@ Désirez-vous rechercher maintenant les pochettes dans votre bibliothèque?</tra
     </message>
     <message>
         <location filename="../../src/preferences/upgrade.cpp" line="584"/>
-        <source>When you load tracks, Mixxx can re-analyze them and generate new, more accurate beatgrids. This will make automatic beatsync and looping more reliable.</source>
-        <translation>Quand vous chargez des pistes, Mixxx peut les ré-analyser et générer de nouvelles grilles rythmiques, plus précises. Ceci rendra la synchronisation automatique et les boucles plus fiables.</translation>
+        <source>When you load tracks, Candilix DJ can re-analyze them and generate new, more accurate beatgrids. This will make automatic beatsync and looping more reliable.</source>
+        <translation>Quand vous chargez des pistes, Candilix DJ peut les ré-analyser et générer de nouvelles grilles rythmiques, plus précises. Ceci rendra la synchronisation automatique et les boucles plus fiables.</translation>
     </message>
     <message>
         <location filename="../../src/preferences/upgrade.cpp" line="588"/>
@@ -10062,8 +10062,8 @@ Désirez-vous rechercher maintenant les pochettes dans votre bibliothèque?</tra
     </message>
     <message>
         <location filename="../../src/preferences/upgrade.cpp" line="590"/>
-        <source>If you do not want Mixxx to re-analyze your tracks, choose &quot;Keep Current Beatgrids&quot;. You can change this setting at any time from the &quot;Beat Detection&quot; section of the Preferences.</source>
-        <translation>Si vous ne voulez pas que Mixxx ré-analyse vos pistes, choisissez &quot;Garder les Grilles Rythmiques actuelles&quot;. Vous pouvez changer ce réglages n&apos;importe quand depuis la section &quot;Détection Rythmique&quot; des Préférences.</translation>
+        <source>If you do not want Candilix DJ to re-analyze your tracks, choose &quot;Keep Current Beatgrids&quot;. You can change this setting at any time from the &quot;Beat Detection&quot; section of the Preferences.</source>
+        <translation>Si vous ne voulez pas que Candilix DJ ré-analyse vos pistes, choisissez &quot;Garder les Grilles Rythmiques actuelles&quot;. Vous pouvez changer ce réglages n&apos;importe quand depuis la section &quot;Détection Rythmique&quot; des Préférences.</translation>
     </message>
     <message>
         <location filename="../../src/preferences/upgrade.cpp" line="594"/>
@@ -10275,8 +10275,8 @@ Désirez-vous rechercher maintenant les pochettes dans votre bibliothèque?</tra
     </message>
     <message>
         <location filename="../../src/util/sandbox.cpp" line="122"/>
-        <source>Mixxx Needs Access to: %1</source>
-        <translation>Mixxx nécessite l&apos;accès à : %1</translation>
+        <source>Candilix DJ Needs Access to: %1</source>
+        <translation>Candilix DJ nécessite l&apos;accès à : %1</translation>
     </message>
     <message>
         <location filename="../../src/util/sandbox.cpp" line="125"/>
@@ -10284,35 +10284,35 @@ Désirez-vous rechercher maintenant les pochettes dans votre bibliothèque?</tra
 
 %1
 
-After clicking OK, you will see a file picker. Please select &apos;%2&apos; to proceed or click Cancel if you don&apos;t want to grant Mixxx access and abort this action.</source>
+After clicking OK, you will see a file picker. Please select &apos;%2&apos; to proceed or click Cancel if you don&apos;t want to grant Candilix DJ access and abort this action.</source>
         <translation>Votre autorisation est requise pour accéder à l&apos;emplacement suivant :
 
 %1
 
-Après avoir cliqué sur OK, vous verrez un sélecteur de fichiers. Veuillez sélectionner &apos;%2&apos; pour continuer ou cliquer sur Annuler si vous ne souhaitez pas accorder l&apos;accès à Mixxx et abandonner cette action.</translation>
+Après avoir cliqué sur OK, vous verrez un sélecteur de fichiers. Veuillez sélectionner &apos;%2&apos; pour continuer ou cliquer sur Annuler si vous ne souhaitez pas accorder l&apos;accès à Candilix DJ et abandonner cette action.</translation>
     </message>
     <message>
         <location filename="../../src/util/sandbox.cpp" line="163"/>
-        <source>You selected the wrong file. To grant Mixxx access, please select the file &apos;%1&apos;. If you do not want to continue, press Cancel.</source>
-        <translation>Vous avez sélectionné le mauvais fichier. Pour permettre l&apos;accès à Mixxx, veuillez sélectionner le fichier &apos;%1&apos;. Si vous désirez ne pas continuer, appuyez sur Annuler.</translation>
+        <source>You selected the wrong file. To grant Candilix DJ access, please select the file &apos;%1&apos;. If you do not want to continue, press Cancel.</source>
+        <translation>Vous avez sélectionné le mauvais fichier. Pour permettre l&apos;accès à Candilix DJ, veuillez sélectionner le fichier &apos;%1&apos;. Si vous désirez ne pas continuer, appuyez sur Annuler.</translation>
     </message>
     <message>
         <location filename="../../src/util/sandbox.cpp" line="465"/>
-        <source>Upgrading old Mixxx settings</source>
-        <translation>Mise à niveau des anciens paramètres de Mixxx</translation>
+        <source>Upgrading old Candilix DJ settings</source>
+        <translation>Mise à niveau des anciens paramètres de Candilix DJ</translation>
     </message>
     <message>
         <location filename="../../src/util/sandbox.cpp" line="468"/>
-        <source>Due to macOS sandboxing, Mixxx needs your permission to access your music library and settings from Mixxx versions before 2.3.0. After clicking OK, you will see a file selection dialog. 
+        <source>Due to macOS sandboxing, Candilix DJ needs your permission to access your music library and settings from Mixxx versions before 2.3.0. After clicking OK, you will see a file selection dialog. 
 
-To allow Mixxx to use your old library and settings, click the Open button in the file selection dialog. Mixxx will then move your old settings into the sandbox. This only needs to be done once.
+To allow Candilix DJ to use your old library and settings, click the Open button in the file selection dialog. Candilix DJ will then move your old settings into the sandbox. This only needs to be done once.
 
-If you do not want to grant Mixxx access, click Cancel on the file picker. Mixxx will create a new music library and use default settings.</source>
-        <translation>A cause du bac à sable macOS, Mixxx a besoin de votre autorisation pour accéder à votre bibliothèque musicale et aux paramètres des versions de Mixxx antérieures à la 2.3.0. Après avoir cliqué sur OK, vous verrez une boîte de dialogue de sélection de fichier. 
+If you do not want to grant Candilix DJ access, click Cancel on the file picker. Candilix DJ will create a new music library and use default settings.</source>
+        <translation>A cause du bac à sable macOS, Candilix DJ a besoin de votre autorisation pour accéder à votre bibliothèque musicale et aux paramètres des versions de Candilix DJ antérieures à la 2.3.0. Après avoir cliqué sur OK, vous verrez une boîte de dialogue de sélection de fichier. 
 
-Pour permettre à Mixxx d&apos;utiliser votre ancienne bibliothèque et vos anciens paramètres, cliquer sur le bouton Ouvrir dans la boîte de dialogue de sélection de fichiers. Mixxx déplacera ensuite vos anciens paramètres dans le bac à sable. Cela a seulement besoin d&apos;être fait une fois..
+Pour permettre à Candilix DJ d&apos;utiliser votre ancienne bibliothèque et vos anciens paramètres, cliquer sur le bouton Ouvrir dans la boîte de dialogue de sélection de fichiers. Candilix DJ déplacera ensuite vos anciens paramètres dans le bac à sable. Cela a seulement besoin d&apos;être fait une fois..
 
-Si vous ne souhaitez pas accorder l&apos;accès à Mixxx, cliquez sur Annuler dans le sélecteur de fichiers. Mixxx créera une nouvelle bibliothèque musicale et utilisera les paramètres par défaut. </translation>
+Si vous ne souhaitez pas accorder l&apos;accès à Candilix DJ, cliquez sur Annuler dans le sélecteur de fichiers. Candilix DJ créera une nouvelle bibliothèque musicale et utilisera les paramètres par défaut. </translation>
     </message>
     <message>
         <location filename="../../src/effects/backends/builtin/bitcrushereffect.cpp" line="26"/>
@@ -11412,8 +11412,8 @@ Complètement à droite : fin de la période d&apos;effet</translation>
     </message>
     <message>
         <location filename="../../src/encoder/encoderfdkaac.cpp" line="258"/>
-        <source>&lt;html&gt;Mixxx cannot record or stream in AAC or HE-AAC without the FDK-AAC encoder. In order to record or stream in AAC or AAC+, you need to download &lt;b&gt;libfdk-aac&lt;/b&gt; and install it on your system.</source>
-        <translation>&lt;html&gt;Mixxx ne peut pas enregistrer ou publier en streaming en AAC ou HE-AAC sans l&apos;encodeur FDK-AAC. Pour enregistrer ou publier en streaming en AAC ou AAC +, vous devez télécharger &lt;b&gt;libfdk-aac&lt;/b&gt; et l&apos;installer sur votre système.</translation>
+        <source>&lt;html&gt;Candilix DJ cannot record or stream in AAC or HE-AAC without the FDK-AAC encoder. In order to record or stream in AAC or AAC+, you need to download &lt;b&gt;libfdk-aac&lt;/b&gt; and install it on your system.</source>
+        <translation>&lt;html&gt;Candilix DJ ne peut pas enregistrer ou publier en streaming en AAC ou HE-AAC sans l&apos;encodeur FDK-AAC. Pour enregistrer ou publier en streaming en AAC ou AAC +, vous devez télécharger &lt;b&gt;libfdk-aac&lt;/b&gt; et l&apos;installer sur votre système.</translation>
     </message>
     <message>
         <location filename="../../src/encoder/encoderfdkaac.cpp" line="271"/>
@@ -11867,8 +11867,8 @@ du signal d&apos;entrée, des temps de relâchement courts peuvent introduire un
     </message>
     <message>
         <location filename="../../src/library/rekordbox/rekordboxfeature.cpp" line="1454"/>
-        <source>Reads databases exported for Pioneer CDJ / XDJ players using the Rekordbox Export mode.&lt;br/&gt;Rekordbox can only export to USB or SD devices with a FAT or HFS file system.&lt;br/&gt;Mixxx can read a database from any device that contains the database folders (&lt;tt&gt;PIONEER&lt;/tt&gt; and &lt;tt&gt;Contents&lt;/tt&gt;).&lt;br/&gt;Not supported are Rekordbox databases that have been moved to an external device via&lt;br/&gt;&lt;i&gt;Preferences &gt; Advanced &gt; Database management&lt;/i&gt;.&lt;br/&gt;&lt;br/&gt;The following data is read:</source>
-        <translation>Lit les bases de données exportées pour les lecteurs Pioneer CDJ / XDJ en utilisant le mode d&apos;exportation Rekordbox.&lt;br/&gt;Rekordbox peut uniquement exporter vers des périphériques USB ou SD avec un système de fichiers FAT ou HFS.&lt;br/&gt;Mixxx peut lire une base de données à partir de n&apos;importe quel périphérique contenant des dossiers de base de données (&lt;tt&gt;PIONEER&lt;/tt&gt; et &lt;tt&gt;contenu&lt;/tt&gt;).&lt;br/&gt;Ne sont pas prises en charge les bases de données Rekordbox qui ont été déplacées vers un périphérique externe via&lt;br/&gt;&lt;i&gt;Préférences&gt; Avancé&gt; Gestion de la base de données&lt;/i&gt;.&lt;br/&gt;&lt;br/&gt;Les données suivantes sont lues :</translation>
+        <source>Reads databases exported for Pioneer CDJ / XDJ players using the Rekordbox Export mode.&lt;br/&gt;Rekordbox can only export to USB or SD devices with a FAT or HFS file system.&lt;br/&gt;Candilix DJ can read a database from any device that contains the database folders (&lt;tt&gt;PIONEER&lt;/tt&gt; and &lt;tt&gt;Contents&lt;/tt&gt;).&lt;br/&gt;Not supported are Rekordbox databases that have been moved to an external device via&lt;br/&gt;&lt;i&gt;Preferences &gt; Advanced &gt; Database management&lt;/i&gt;.&lt;br/&gt;&lt;br/&gt;The following data is read:</source>
+        <translation>Lit les bases de données exportées pour les lecteurs Pioneer CDJ / XDJ en utilisant le mode d&apos;exportation Rekordbox.&lt;br/&gt;Rekordbox peut uniquement exporter vers des périphériques USB ou SD avec un système de fichiers FAT ou HFS.&lt;br/&gt;Candilix DJ peut lire une base de données à partir de n&apos;importe quel périphérique contenant des dossiers de base de données (&lt;tt&gt;PIONEER&lt;/tt&gt; et &lt;tt&gt;contenu&lt;/tt&gt;).&lt;br/&gt;Ne sont pas prises en charge les bases de données Rekordbox qui ont été déplacées vers un périphérique externe via&lt;br/&gt;&lt;i&gt;Préférences&gt; Avancé&gt; Gestion de la base de données&lt;/i&gt;.&lt;br/&gt;&lt;br/&gt;Les données suivantes sont lues :</translation>
     </message>
     <message>
         <location filename="../../src/library/rekordbox/rekordboxfeature.cpp" line="1473"/>
@@ -11877,8 +11877,8 @@ du signal d&apos;entrée, des temps de relâchement courts peuvent introduire un
     </message>
     <message>
         <location filename="../../src/library/rekordbox/rekordboxfeature.cpp" line="1475"/>
-        <source>Loops (only the first loop is currently usable in Mixxx)</source>
-        <translation>Boucles (actuellement, seule la première boucle est disponible dans Mixxx)</translation>
+        <source>Loops (only the first loop is currently usable in Candilix DJ)</source>
+        <translation>Boucles (actuellement, seule la première boucle est disponible dans Candilix DJ)</translation>
     </message>
     <message>
         <location filename="../../src/library/rekordbox/rekordboxfeature.cpp" line="1478"/>
@@ -11914,8 +11914,8 @@ du signal d&apos;entrée, des temps de relâchement courts peuvent introduire un
     <name>SamplerBank</name>
     <message>
         <location filename="../../src/mixer/samplerbank.cpp" line="21"/>
-        <source>Mixxx Sampler Banks (*.xml)</source>
-        <translation>Banques d&apos;échantillon Mixxx (*.xml)</translation>
+        <source>Candilix DJ Sampler Banks (*.xml)</source>
+        <translation>Banques d&apos;échantillon Candilix DJ (*.xml)</translation>
     </message>
     <message>
         <location filename="../../src/mixer/samplerbank.cpp" line="64"/>
@@ -12054,8 +12054,8 @@ du signal d&apos;entrée, des temps de relâchement courts peuvent introduire un
     <message>
         <location filename="../../src/engine/sidechain/shoutconnection.cpp" line="88"/>
         <location filename="../../src/engine/sidechain/shoutconnection.cpp" line="93"/>
-        <source>Mixxx encountered a problem</source>
-        <translation>Mixxx a rencontré un problème</translation>
+        <source>Candilix DJ encountered a problem</source>
+        <translation>Candilix DJ a rencontré un problème</translation>
     </message>
     <message>
         <location filename="../../src/engine/sidechain/shoutconnection.cpp" line="89"/>
@@ -12949,8 +12949,8 @@ du signal d&apos;entrée, des temps de relâchement courts peuvent introduire un
     </message>
     <message>
         <location filename="../../src/skin/legacy/tooltips.cpp" line="542"/>
-        <source>Set cue point (Pioneer/Mixxx/Numark mode), set cue point and play after release (CUP mode) OR preview from it (Denon mode).</source>
-        <translation>Définit le point de repère (Mode Pioneer/Mixxx/Numark), lance aussi la lecture lorsque le bouton est relâché (mode CUP) OU pré-écoute depuis ce point (mode Denon)</translation>
+        <source>Set cue point (Pioneer/Candilix DJ/Numark mode), set cue point and play after release (CUP mode) OR preview from it (Denon mode).</source>
+        <translation>Définit le point de repère (Mode Pioneer/Candilix DJ/Numark), lance aussi la lecture lorsque le bouton est relâché (mode CUP) OU pré-écoute depuis ce point (mode Denon)</translation>
     </message>
     <message>
         <location filename="../../src/skin/legacy/tooltips.cpp" line="545"/>
@@ -14131,8 +14131,8 @@ Utiliser ceci pour modifier uniquement le signal affecté (traité) avec l&apos;
     </message>
     <message>
         <location filename="../../src/skin/legacy/tooltips.cpp" line="740"/>
-        <source>When disabled, the track is controlled by Mixxx playback controls.</source>
-        <translation>Si désactivé, la piste est contrôlée par les contrôles de lecture de Mixxx.</translation>
+        <source>When disabled, the track is controlled by Candilix DJ playback controls.</source>
+        <translation>Si désactivé, la piste est contrôlée par les contrôles de lecture de Candilix DJ.</translation>
     </message>
     <message>
         <location filename="../../src/skin/legacy/tooltips.cpp" line="742"/>
@@ -15212,8 +15212,8 @@ Cette opération est irréversible !</translation>
     </message>
     <message>
         <location filename="../../src/widget/wmainmenubar.cpp" line="124"/>
-        <source>Quits Mixxx</source>
-        <translation>Quitte Mixxx</translation>
+        <source>Quits Candilix DJ</source>
+        <translation>Quitte Candilix DJ</translation>
     </message>
     <message>
         <location filename="../../src/widget/wmainmenubar.cpp" line="128"/>
@@ -15314,8 +15314,8 @@ Cette opération est irréversible !</translation>
     </message>
     <message>
         <location filename="../../src/widget/wmainmenubar.cpp" line="257"/>
-        <source>Show the microphone section of the Mixxx interface.</source>
-        <translation>Afficher la section microphone de l&apos;interface Mixxx.</translation>
+        <source>Show the microphone section of the Candilix DJ interface.</source>
+        <translation>Afficher la section microphone de l&apos;interface Candilix DJ.</translation>
     </message>
     <message>
         <location filename="../../src/widget/wmainmenubar.cpp" line="264"/>
@@ -15330,8 +15330,8 @@ Cette opération est irréversible !</translation>
     </message>
     <message>
         <location filename="../../src/widget/wmainmenubar.cpp" line="273"/>
-        <source>Show the vinyl control section of the Mixxx interface.</source>
-        <translation>Afficher la section de contrôle des vinyles de l&apos;interface Mixxx.</translation>
+        <source>Show the vinyl control section of the Candilix DJ interface.</source>
+        <translation>Afficher la section de contrôle des vinyles de l&apos;interface Candilix DJ.</translation>
     </message>
     <message>
         <location filename="../../src/widget/wmainmenubar.cpp" line="280"/>
@@ -15346,8 +15346,8 @@ Cette opération est irréversible !</translation>
     </message>
     <message>
         <location filename="../../src/widget/wmainmenubar.cpp" line="289"/>
-        <source>Show the preview deck in the Mixxx interface.</source>
-        <translation>Afficher la platine de pré-écoute dans l&apos;interface de Mixxx.</translation>
+        <source>Show the preview deck in the Candilix DJ interface.</source>
+        <translation>Afficher la platine de pré-écoute dans l&apos;interface de Candilix DJ.</translation>
     </message>
     <message>
         <location filename="../../src/widget/wmainmenubar.cpp" line="296"/>
@@ -15362,8 +15362,8 @@ Cette opération est irréversible !</translation>
     </message>
     <message>
         <location filename="../../src/widget/wmainmenubar.cpp" line="305"/>
-        <source>Show cover art in the Mixxx interface.</source>
-        <translation>Afficher la pochette d&apos;album dans l&apos;interface Mixxx.</translation>
+        <source>Show cover art in the Candilix DJ interface.</source>
+        <translation>Afficher la pochette d&apos;album dans l&apos;interface Candilix DJ.</translation>
     </message>
     <message>
         <location filename="../../src/widget/wmainmenubar.cpp" line="312"/>
@@ -15394,8 +15394,8 @@ Cette opération est irréversible !</translation>
     </message>
     <message>
         <location filename="../../src/widget/wmainmenubar.cpp" line="353"/>
-        <source>Display Mixxx using the full screen</source>
-        <translation>Afficher Mixxx en plein écran</translation>
+        <source>Display Candilix DJ using the full screen</source>
+        <translation>Afficher Candilix DJ en plein écran</translation>
     </message>
     <message>
         <location filename="../../src/widget/wmainmenubar.cpp" line="389"/>
@@ -15409,8 +15409,8 @@ Cette opération est irréversible !</translation>
     </message>
     <message>
         <location filename="../../src/widget/wmainmenubar.cpp" line="396"/>
-        <source>Use timecoded vinyls on external turntables to control Mixxx</source>
-        <translation>Utiliser des disques vinyles avec timecode sur un tourne-disque externe pour contrôler Mixxx</translation>
+        <source>Use timecoded vinyls on external turntables to control Candilix DJ</source>
+        <translation>Utiliser des disques vinyles avec timecode sur un tourne-disque externe pour contrôler Candilix DJ</translation>
     </message>
     <message>
         <location filename="../../src/widget/wmainmenubar.cpp" line="400"/>
@@ -15469,8 +15469,8 @@ Cette opération est irréversible !</translation>
     </message>
     <message>
         <location filename="../../src/widget/wmainmenubar.cpp" line="494"/>
-        <source>Change Mixxx settings (e.g. playback, MIDI, controls)</source>
-        <translation>Modifier les paramètres de Mixxx (par ex. lecture, MIDI, contrôleurs)</translation>
+        <source>Change Candilix DJ settings (e.g. playback, MIDI, controls)</source>
+        <translation>Modifier les paramètres de Candilix DJ (par ex. lecture, MIDI, contrôleurs)</translation>
     </message>
     <message>
         <location filename="../../src/widget/wmainmenubar.cpp" line="511"/>
@@ -15593,8 +15593,8 @@ Cette opération est irréversible !</translation>
     </message>
     <message>
         <location filename="../../src/widget/wmainmenubar.cpp" line="630"/>
-        <source>Get help with Mixxx</source>
-        <translation>Obtenir de l&apos;aide sur Mixxx</translation>
+        <source>Get help with Candilix DJ</source>
+        <translation>Obtenir de l&apos;aide sur Candilix DJ</translation>
     </message>
     <message>
         <location filename="../../src/widget/wmainmenubar.cpp" line="645"/>
@@ -15623,8 +15623,8 @@ Cette opération est irréversible !</translation>
     </message>
     <message>
         <location filename="../../src/widget/wmainmenubar.cpp" line="678"/>
-        <source>Open the Mixxx user settings directory.</source>
-        <translation>Ouvrez le répertoire des paramètres utilisateur Mixxx.</translation>
+        <source>Open the Candilix DJ user settings directory.</source>
+        <translation>Ouvrez le répertoire des paramètres utilisateur Candilix DJ.</translation>
     </message>
     <message>
         <location filename="../../src/widget/wmainmenubar.cpp" line="689"/>
@@ -15722,8 +15722,8 @@ Cette opération est irréversible !</translation>
     </message>
     <message>
         <location filename="../../src/widget/wsearchlineedit.cpp" line="228"/>
-        <source>For more information see User Manual &gt; Mixxx Library</source>
-        <translation>Pour plus d&apos;informations, voir Manuel de l&apos;utilisateur&gt; Bibliothèque Mixxx</translation>
+        <source>For more information see User Manual &gt; Candilix DJ Library</source>
+        <translation>Pour plus d&apos;informations, voir Manuel de l&apos;utilisateur&gt; Bibliothèque Candilix DJ</translation>
     </message>
     <message>
         <location filename="../../src/widget/wsearchlineedit.cpp" line="222"/>
@@ -16358,13 +16358,13 @@ Cette opération est irréversible !</translation>
     </message>
     <message>
         <location filename="../../src/widget/wtrackmenu.cpp" line="2489"/>
-        <source>%1 track files were moved to trash and purged from the Mixxx database.</source>
-        <translation>%1 fichiers de piste ont été déplacés vers la corbeille et supprimés de la base de données Mixxx.</translation>
+        <source>%1 track files were moved to trash and purged from the Candilix DJ database.</source>
+        <translation>%1 fichiers de piste ont été déplacés vers la corbeille et supprimés de la base de données Candilix DJ.</translation>
     </message>
     <message>
         <location filename="../../src/widget/wtrackmenu.cpp" line="2492"/>
-        <source>%1 track files were deleted from disk and purged from the Mixxx database.</source>
-        <translation>%1 fichiers de piste ont été supprimés du disque et supprimés de la base de données Mixxx.</translation>
+        <source>%1 track files were deleted from disk and purged from the Candilix DJ database.</source>
+        <translation>%1 fichiers de piste ont été supprimés du disque et supprimés de la base de données Candilix DJ.</translation>
     </message>
     <message>
         <location filename="../../src/widget/wtrackmenu.cpp" line="2506"/>
@@ -16373,8 +16373,8 @@ Cette opération est irréversible !</translation>
     </message>
     <message>
         <location filename="../../src/widget/wtrackmenu.cpp" line="2507"/>
-        <source>Track file was deleted from disk and purged from the Mixxx database.</source>
-        <translation>Fichier de piste supprimé du disque et de la base de données Mixxx.</translation>
+        <source>Track file was deleted from disk and purged from the Candilix DJ database.</source>
+        <translation>Fichier de piste supprimé du disque et de la base de données Candilix DJ.</translation>
     </message>
     <message>
         <location filename="../../src/widget/wtrackmenu.cpp" line="2538"/>
@@ -16454,8 +16454,8 @@ Cette opération est irréversible !</translation>
     </message>
     <message>
         <location filename="../../src/widget/wtrackmenu.cpp" line="2502"/>
-        <source>Track file was moved to trash and purged from the Mixxx database.</source>
-        <translation>Fichier de piste déplacé vers la corbeille et supprimé de la base de données Mixxx.</translation>
+        <source>Track file was moved to trash and purged from the Candilix DJ database.</source>
+        <translation>Fichier de piste déplacé vers la corbeille et supprimé de la base de données Candilix DJ.</translation>
     </message>
     <message>
         <location filename="../../src/widget/wtrackmenu.cpp" line="2536"/>
@@ -16662,11 +16662,11 @@ Cette opération est irréversible !</translation>
     <message>
         <location filename="../../src/coreservices.cpp" line="750"/>
         <source>Unable to establish a database connection.
-Mixxx requires QT with SQLite support. Please read the Qt SQL driver documentation for information on how to build it.
+Candilix DJ requires QT with SQLite support. Please read the Qt SQL driver documentation for information on how to build it.
 
 Click OK to exit.</source>
         <translation>Impossible d&apos;établir une connexion de base de données.
-Mixxx exige QT avec l&apos;assistance de SQLITE. S&apos;il vous plaît, lisez la documentation de Qt pilote SQL pour plus d&apos;informations sur la façon de le construire.
+Candilix DJ exige QT avec l&apos;assistance de SQLITE. S&apos;il vous plaît, lisez la documentation de Qt pilote SQL pour plus d&apos;informations sur la façon de le construire.
 Cliquez sur OK pour sortir.</translation>
     </message>
 </context>
@@ -16748,8 +16748,8 @@ Cliquez sur OK pour sortir.</translation>
     </message>
     <message>
         <location filename="../../src/library/dlgtrackmetadataexport.cpp" line="17"/>
-        <source>Mixxx may wait to modify files until they are not loaded to any decks or samplers. If you do not see changed metadata in other programs immediately, eject the track from all decks and samplers or shutdown Mixxx.</source>
-        <translation>Mixxx peut attendre pour modifier les fichiers jusqu&apos;à ce qu&apos;ils ne soient plus chargés sur aucune platine ou échantillonneur. Si vous ne voyez pas immédiatement les changements des métadonnées dans d&apos;autres programmes, éjectez la piste de tous les échantillonneurs et platines ou fermer Mixxx.</translation>
+        <source>Candilix DJ may wait to modify files until they are not loaded to any decks or samplers. If you do not see changed metadata in other programs immediately, eject the track from all decks and samplers or shutdown Candilix DJ.</source>
+        <translation>Candilix DJ peut attendre pour modifier les fichiers jusqu&apos;à ce qu&apos;ils ne soient plus chargés sur aucune platine ou échantillonneur. Si vous ne voyez pas immédiatement les changements des métadonnées dans d&apos;autres programmes, éjectez la piste de tous les échantillonneurs et platines ou fermer Candilix DJ.</translation>
     </message>
 </context>
 <context>

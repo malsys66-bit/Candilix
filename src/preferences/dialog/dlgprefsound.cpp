@@ -279,7 +279,7 @@ DlgPrefSound::DlgPrefSound(QWidget* pParent,
 
     hardwareGuide->setText(
             tr("The %1 lists sound cards and controllers you may want to "
-               "consider for using Mixxx.")
+               "consider for using Candilix DJ.")
                     .arg(coloredLinkString(
                             m_pLinkColor,
                             tr("Mixxx DJ Hardware Guide"),

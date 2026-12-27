@@ -539,7 +539,7 @@ void Tooltips::addStandardTooltips() {
     QString whilePreviewing = tr("(while previewing)");
     QString cueSet = tr("Places a cue point at the current position on the waveform.");
     QString cueWhilePlaying = tr("Stops track at cue point, OR go to cue point and play after release (CUP mode).");
-    QString cueWhileStopped = tr("Set cue point (Pioneer/Mixxx/Numark mode), set cue point and play after release (CUP mode) "
+    QString cueWhileStopped = tr("Set cue point (Pioneer/Candilix DJ/Numark mode), set cue point and play after release (CUP mode) "
             "OR preview from it (Denon mode).");
     QString cueHint = tr("Hint: Change the default cue mode in Preferences -> Interface.");
     QString latchingPlay = tr("Is latching the playing state.");
@@ -737,7 +737,7 @@ void Tooltips::addStandardTooltips() {
              << tr("Red for when needle skip has been detected.");
     QStringList vcEnabled;
     vcEnabled << tr("Enable Vinyl Control")
-              << tr("When disabled, the track is controlled by Mixxx playback "
+              << tr("When disabled, the track is controlled by Candilix DJ playback "
                     "controls.")
               << tr("When enabled, the track responds to external vinyl "
                     "control.");

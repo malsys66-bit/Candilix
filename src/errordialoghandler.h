@@ -21,7 +21,7 @@ typedef enum {
 
 class ErrorDialogProperties {
   public:
-    /** Set the window title. ("Mixxx" is always prepended.) */
+    /** Set the window title. ("Candilix DJ" is always prepended.) */
     void setTitle(const QString& title);
 
     /** Set a key to prevent multiple dialogs until the first is closed */

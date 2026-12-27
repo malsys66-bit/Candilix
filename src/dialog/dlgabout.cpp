@@ -33,11 +33,18 @@ DlgAbout::DlgAbout()
     setupUi(this);
     setWindowIcon(QIcon(MIXXX_ICON_PATH));
 
-    mixxx_icon->load(QString(MIXXX_ICON_PATH));
+    mixxx_icon->hide(); // the Candilix logo already includes the icon
     mixxx_logo->load(QString(MIXXX_LOGO_PATH));
 
     version_label->setText(VersionStore::applicationName() +
-            QStringLiteral(" ") + VersionStore::version());
+            QStringLiteral(" " CANDILIX_VERSION "<br><i>Genres Bow to No One</i><br><br>"
+                           "Candilix DJ is a modified version of Mixxx ") +
+            VersionStore::version() +
+            QStringLiteral(", the free DJ software by the Mixxx Development Team."
+                           "<br>It is not made or endorsed by the Mixxx project. "
+                           "Licensed under the GNU GPL."));
+    version_label->setTextFormat(Qt::RichText);
+    version_label->setWordWrap(true);
     git_version_label->setText(VersionStore::gitVersion());
     qt_version_label->setText(VersionStore::qtVersion());
     platform_label->setText(VersionStore::platform());
@@ -525,7 +532,7 @@ DlgAbout::DlgAbout()
                                  palette().text().color())
                                     .name(),
                             MIXXX_WEBSITE_URL,
-                            tr("Official Website")));
+                            tr("Mixxx Website")));
     if (std::rand() % 6) {
         if (!Color::isDimColor(palette().text().color())) {
             btnDonate->setIcon(QIcon(":/images/heart_icon_light.svg"));
@@ -535,7 +542,7 @@ DlgAbout::DlgAbout()
     } else {
         btnDonate->setIcon(QIcon(":/images/heart_icon_rainbow.svg"));
     }
-    btnDonate->setText(tr("Donate"));
+    btnDonate->setText(tr("Donate to Mixxx"));
     connect(btnDonate, &QPushButton::clicked, this, [] {
         mixxx::DesktopHelper::openUrl(QUrl(MIXXX_DONATE_URL));
     });

@@ -1,7 +1,6 @@
-Mixxx is a digital DJ system, where Wave, Ogg, FLAC and MP3 files can be
-mixed on a computer for use in live performances. Filters, crossfader, and
-speed control are provided. Mixxx can sync the 4 decks automatically, using
-an algorithm to detect the beat.
+Candilix DJ is a DJ program by DJ Candilix. Mix WAV, OGG, FLAC and MP3 files
+on up to four decks, with sync, hotcues, loops, samplers, effects, recording
+and MIDI controller support.
 
-Mixxx works with ALSA or Jack, can be controlled from the GUI or from external
-controllers, including MIDI devices and joysticks, and supports skins.
+Candilix DJ is a modified version of Mixxx, the free DJ software by the Mixxx
+Development Team. It is not made or endorsed by the Mixxx project.
