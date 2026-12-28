@@ -45,5 +45,9 @@ Variables:
         </Connection>
       </PushButton>
     </Children>
+    <Connection>
+      <ConfigKey>[Candilix],cue_points</ConfigKey>
+      <BindProperty>visible</BindProperty>
+    </Connection>
   </WidgetGroup>
 </Template>

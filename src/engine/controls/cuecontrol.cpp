@@ -1,5 +1,6 @@
 #include "engine/controls/cuecontrol.h"
 
+#include "candilix/karaokefiles.h"
 #include "control/controlindicator.h"
 #include "control/controlobject.h"
 #include "control/controlpushbutton.h"
@@ -86,6 +87,8 @@ CueControl::CueControl(const QString& group,
           m_currentlyPreviewingIndex(Cue::kNoHotCue),
           m_pPlay(ControlObject::getControl(ConfigKey(group, "play"))),
           m_pStopButton(ControlObject::getControl(ConfigKey(group, "stop"))),
+          m_cuePointsOn(ConfigKey("[Candilix]", "cue_points"), ControlFlag::AllowMissingOrInvalid),
+          m_pHasPictures(std::make_unique<ControlObject>(ConfigKey(group, "has_pictures"))),
           m_bypassCueSetByPlay(false),
           m_iNumHotCues(NUM_HOT_CUES),
           m_pCurrentSavedLoopControl(nullptr),
@@ -493,9 +496,16 @@ void CueControl::trackLoaded(TrackPointer pNewTrack) {
     }
 
     if (!pNewTrack) {
+        m_pHasPictures->forceSet(0.0);
         return;
     }
     m_pLoadedTrack = pNewTrack;
+    // This is not the main thread, so it may look on the drive
+    const QString location = pNewTrack->getLocation();
+    m_pHasPictures->forceSet(candilix::isVideoFile(location) ||
+                            !candilix::findCdg(location).isEmpty()
+                    ? 1.0
+                    : 0.0);
 
     connect(m_pLoadedTrack.get(),
             &Track::analyzed,
@@ -844,6 +854,9 @@ mixxx::RgbColor CueControl::colorFromConfig(const ConfigKey& configKey) {
 };
 
 void CueControl::hotcueSet(HotcueControl* pControl, double value, HotcueSetMode mode) {
+    if (value > 0 && !cuePointsOn()) {
+        return;
+    }
     // qDebug() << "CueControl::hotcueSet" << value;
 
     if (value <= 0) {
@@ -980,6 +993,9 @@ void CueControl::hotcueSet(HotcueControl* pControl, double value, HotcueSetMode 
 }
 
 void CueControl::hotcueGoto(HotcueControl* pControl, double value) {
+    if (value > 0 && !cuePointsOn()) {
+        return;
+    }
     if (value <= 0) {
         return;
     }
@@ -990,6 +1006,9 @@ void CueControl::hotcueGoto(HotcueControl* pControl, double value) {
 }
 
 void CueControl::hotcueGotoAndStop(HotcueControl* pControl, double value) {
+    if (value > 0 && !cuePointsOn()) {
+        return;
+    }
     if (value <= 0) {
         return;
     }
@@ -1009,6 +1028,9 @@ void CueControl::hotcueGotoAndStop(HotcueControl* pControl, double value) {
 }
 
 void CueControl::hotcueGotoAndPlay(HotcueControl* pControl, double value) {
+    if (value > 0 && !cuePointsOn()) {
+        return;
+    }
     if (value <= 0) {
         return;
     }
@@ -1029,6 +1051,9 @@ void CueControl::hotcueGotoAndPlay(HotcueControl* pControl, double value) {
 }
 
 void CueControl::hotcueGotoAndLoop(HotcueControl* pControl, double value) {
+    if (value > 0 && !cuePointsOn()) {
+        return;
+    }
     if (value == 0) {
         return;
     }
@@ -1065,6 +1090,9 @@ void CueControl::hotcueGotoAndLoop(HotcueControl* pControl, double value) {
 }
 
 void CueControl::hotcueCueLoop(HotcueControl* pControl, double value) {
+    if (value > 0 && !cuePointsOn()) {
+        return;
+    }
     if (value == 0) {
         return;
     }
@@ -1113,6 +1141,9 @@ void CueControl::hotcueCueLoop(HotcueControl* pControl, double value) {
 }
 
 void CueControl::hotcueActivate(HotcueControl* pControl, double value, HotcueSetMode mode) {
+    if (value > 0 && !cuePointsOn()) {
+        return;
+    }
     // qDebug() << "CueControl::hotcueActivate" << value;
 
     CuePointer pCue = pControl->getCue();
@@ -1298,6 +1329,9 @@ void CueControl::hintReader(gsl::not_null<HintVector*> pHintList) {
 // Moves the cue point to current position or to closest beat in case
 // quantize is enabled
 void CueControl::cueSet(double value) {
+    if (value > 0 && !cuePointsOn()) {
+        return;
+    }
     if (value <= 0) {
         return;
     }
@@ -1336,8 +1370,7 @@ void CueControl::cueGoto(double value) {
     auto lock = lockMutex(&m_trackMutex);
     // Seek to cue point
     const auto mainCuePosition =
-            mixxx::audio::FramePos::fromEngineSamplePosMaybeInvalid(
-                    m_pCuePoint->get());
+            mainCueOrStart();
 
     // Note: We do not mess with play here, we continue playing or previewing.
 
@@ -1376,8 +1409,7 @@ void CueControl::cueGotoAndStop(double value) {
     if (m_currentlyPreviewingIndex == Cue::kNoHotCue) {
         m_pPlay->set(0.0);
         const auto mainCuePosition =
-                mixxx::audio::FramePos::fromEngineSamplePosMaybeInvalid(
-                        m_pCuePoint->get());
+                mainCueOrStart();
         if (mainCuePosition.isValid()) {
             seekExact(mainCuePosition);
         }
@@ -1389,8 +1421,7 @@ void CueControl::cueGotoAndStop(double value) {
 
 void CueControl::cuePreview(double value) {
     const auto mainCuePosition =
-            mixxx::audio::FramePos::fromEngineSamplePosMaybeInvalid(
-                    m_pCuePoint->get());
+            mainCueOrStart();
     if (!mainCuePosition.isValid()) {
         return;
     }
@@ -1563,7 +1594,22 @@ void CueControl::cuePlay(double value) {
     }
 }
 
+bool CueControl::cuePointsOn() const {
+    return !m_cuePointsOn.valid() || m_cuePointsOn.toBool();
+}
+
+mixxx::audio::FramePos CueControl::mainCueOrStart() const {
+    return cuePointsOn() ? mixxx::audio::FramePos::fromEngineSamplePosMaybeInvalid(
+                                   m_pCuePoint->get())
+                         : mixxx::audio::kStartFramePos;
+}
+
 void CueControl::cueDefault(double v) {
+    if (!cuePointsOn()) {
+        // Stop and go back to the beginning. Never moves a cue point.
+        cueGotoAndStop(v);
+        return;
+    }
     // Decide which cue implementation to call based on the user preference
     CueMode cueMode = static_cast<CueMode>(static_cast<int>(m_pCueMode->get()));
     switch (cueMode) {
@@ -2305,6 +2351,10 @@ bool CueControl::isTrackAtIntroCue() {
 }
 
 SeekOnLoadMode CueControl::getSeekOnLoadPreference() {
+    // Karaoke songs often start with silence, while the title is on the screen
+    if (!cuePointsOn() || m_pHasPictures->toBool()) {
+        return SeekOnLoadMode::Beginning;
+    }
     return getConfig()->getValue(ConfigKey("[Controls]", "CueRecall"), SeekOnLoadMode::IntroStart);
 }
 

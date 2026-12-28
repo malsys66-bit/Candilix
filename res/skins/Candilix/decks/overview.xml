@@ -28,6 +28,7 @@
     <LabelBackgroundColor>#aa000000</LabelBackgroundColor>
     <LabelBackgroundColor>0,0,0,255</LabelBackgroundColor-->
     <DefaultMark>
+              <VisibilityControl>[Candilix],cue_points</VisibilityControl>
       <Align>bottom|right</Align>
       <Color>#FF0000</Color>
       <TextColor>#FFFFFF</TextColor>
@@ -36,6 +37,7 @@
     <!-- Cue -->
     <Mark>
       <Control>cue_point</Control>
+              <VisibilityControl>[Candilix],cue_points</VisibilityControl>
       <Text>C</Text>
       <Align>top|right</Align>
       <Color><Variable name="CueColor"/></Color>
@@ -71,7 +73,7 @@
     <MarkRange>
       <StartControl>intro_start_position</StartControl>
       <EndControl>intro_end_position</EndControl>
-      <VisibilityControl>[Skin],show_intro_outro_cues</VisibilityControl>
+      <VisibilityControl>[Candilix],cue_points</VisibilityControl>
       <Color><Variable name="IntroOutroColor"/></Color>
       <Opacity>0.6</Opacity>
       <DurationTextColor>#ffffff</DurationTextColor>
@@ -79,14 +81,14 @@
     </MarkRange>
     <Mark>
       <Control>intro_start_position</Control>
-      <VisibilityControl>[Skin],show_intro_outro_cues</VisibilityControl>
+      <VisibilityControl>[Candilix],cue_points</VisibilityControl>
       <Align>top|right</Align>
       <Color><Variable name="IntroOutroColor"/></Color>
       <TextColor>#FFFFFF</TextColor>
     </Mark>
     <Mark>
       <Control>intro_end_position</Control>
-      <VisibilityControl>[Skin],show_intro_outro_cues</VisibilityControl>
+      <VisibilityControl>[Candilix],cue_points</VisibilityControl>
       <Text>&#9698;</Text>
       <Align>top|left</Align>
       <Color><Variable name="IntroOutroColor"/></Color>
@@ -96,7 +98,7 @@
     <MarkRange>
       <StartControl>outro_start_position</StartControl>
       <EndControl>outro_end_position</EndControl>
-      <VisibilityControl>[Skin],show_intro_outro_cues</VisibilityControl>
+      <VisibilityControl>[Candilix],cue_points</VisibilityControl>
       <Color><Variable name="IntroOutroColor"/></Color>
       <Opacity>0.6</Opacity>
       <DurationTextColor>#ffffff</DurationTextColor>
@@ -104,7 +106,7 @@
     </MarkRange>
     <Mark>
       <Control>outro_start_position</Control>
-      <VisibilityControl>[Skin],show_intro_outro_cues</VisibilityControl>
+      <VisibilityControl>[Candilix],cue_points</VisibilityControl>
       <Text>&#9699;</Text>
       <Align>top|right</Align>
       <Color><Variable name="IntroOutroColor"/></Color>
@@ -112,7 +114,7 @@
     </Mark>
     <Mark>
       <Control>outro_end_position</Control>
-      <VisibilityControl>[Skin],show_intro_outro_cues</VisibilityControl>
+      <VisibilityControl>[Candilix],cue_points</VisibilityControl>
       <Align>top|left</Align>
       <Color><Variable name="IntroOutroColor"/></Color>
       <TextColor>#FFFFFF</TextColor>

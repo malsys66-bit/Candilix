@@ -6,6 +6,7 @@
 #include <QAtomicPointer>
 #include <QList>
 
+#include "control/pollingcontrolproxy.h"
 #include "engine/controls/enginecontrol.h"
 #include "preferences/colorpalettesettings.h"
 #include "preferences/usersettings.h"
@@ -202,6 +203,10 @@ class CueControl : public EngineControl {
     bool isPlayingByPlayButton();
     bool getPlayFlashingAtPause();
     SeekOnLoadMode getSeekOnLoadPreference();
+    /// False if the CUES button is off: songs start at the beginning, and
+    /// cue points are neither shown, set nor used.
+    bool cuePointsOn() const;
+    mixxx::audio::FramePos mainCueOrStart() const;
     void trackLoaded(TrackPointer pNewTrack) override;
     void trackBeatsUpdated(mixxx::BeatsPointer pBeats) override;
 
@@ -302,6 +307,8 @@ class CueControl : public EngineControl {
     parented_ptr<ControlProxy> m_pLoopEnabled;
     parented_ptr<ControlProxy> m_pBeatLoopActivate;
     parented_ptr<ControlProxy> m_pBeatLoopSize;
+    const PollingControlProxy m_cuePointsOn;
+    std::unique_ptr<ControlObject> m_pHasPictures;
     bool m_bypassCueSetByPlay;
     ControlValueAtomic<mixxx::audio::FramePos> m_usedSeekOnLoadPosition;
 

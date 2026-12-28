@@ -11,6 +11,7 @@ class KeyboardEventFilter;
 class EffectsManager;
 class EngineMixer;
 class SoundManager;
+class ControlPushButton;
 class PlayerManager;
 class RecordingManager;
 #ifdef __BROADCAST__
@@ -124,6 +125,7 @@ class CoreServices : public QObject {
     std::shared_ptr<EffectsManager> m_pEffectsManager;
     std::shared_ptr<EngineMixer> m_pEngine;
     std::shared_ptr<SoundManager> m_pSoundManager;
+    std::unique_ptr<ControlPushButton> m_pCuePointsOn;
     std::shared_ptr<PlayerManager> m_pPlayerManager;
     std::shared_ptr<RecordingManager> m_pRecordingManager;
 #ifdef __BROADCAST__

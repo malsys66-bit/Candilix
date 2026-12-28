@@ -103,6 +103,14 @@
             <SetVariable name="ConfigKey">[Skin],show_next_song</SetVariable>
           </Template>
 
+          <Template src="skins:Candilix/controls/button_2state_persist.xml">
+            <SetVariable name="ObjectName">GuiToggleButton</SetVariable>
+            <SetVariable name="Size">46f,20f</SetVariable>
+            <SetVariable name="state_0_text">CUES</SetVariable>
+            <SetVariable name="state_1_text">CUES</SetVariable>
+            <SetVariable name="ConfigKey">[Candilix],cue_points</SetVariable>
+          </Template>
+
         </Children>
         <Connection>
           <ConfigKey>[Skin],show_maximized_library</ConfigKey>
@@ -157,6 +165,14 @@
             <SetVariable name="state_0_text">NEXT</SetVariable>
             <SetVariable name="state_1_text">NEXT</SetVariable>
             <SetVariable name="ConfigKey">[Skin],show_next_song</SetVariable>
+          </Template>
+
+          <Template src="skins:Candilix/controls/button_2state_persist.xml">
+            <SetVariable name="ObjectName">GuiToggleButton</SetVariable>
+            <SetVariable name="Size">46f,20f</SetVariable>
+            <SetVariable name="state_0_text">CUES</SetVariable>
+            <SetVariable name="state_1_text">CUES</SetVariable>
+            <SetVariable name="ConfigKey">[Candilix],cue_points</SetVariable>
           </Template>
 
         </Children>

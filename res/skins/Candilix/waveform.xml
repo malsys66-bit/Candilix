@@ -43,6 +43,7 @@
               - if you change from a skin which supports more hotcues than buttons are in the current skin (and has them activated)
             -->
             <DefaultMark>
+              <VisibilityControl>[Candilix],cue_points</VisibilityControl>
               <Align>bottom|right</Align>
               <Color>#FF0000</Color>
               <TextColor>#FFFFFF</TextColor>
@@ -51,6 +52,7 @@
             <!-- Cue -->
             <Mark>
               <Control>cue_point</Control>
+              <VisibilityControl>[Candilix],cue_points</VisibilityControl>
               <Text>CUE</Text>
               <Align>top|right</Align>
               <Color><Variable name="CueColor"/></Color>
@@ -85,7 +87,7 @@
             <MarkRange>
               <StartControl>intro_start_position</StartControl>
               <EndControl>intro_end_position</EndControl>
-              <VisibilityControl>[Skin],show_intro_outro_cues</VisibilityControl>
+              <VisibilityControl>[Candilix],cue_points</VisibilityControl>
               <Color><Variable name="IntroOutroColor"/></Color>
               <Opacity>0.1</Opacity>
               <DurationTextColor>#ffffff</DurationTextColor>
@@ -95,14 +97,14 @@
               <Control>intro_start_position</Control>
               <Text>&#9698;</Text>
               <Icon>skins:Candilix/theme/style/mark_intro.svg</Icon>
-              <VisibilityControl>[Skin],show_intro_outro_cues</VisibilityControl>
+              <VisibilityControl>[Candilix],cue_points</VisibilityControl>
               <Align>top|right</Align>
               <Color><Variable name="IntroOutroColor"/></Color>
               <TextColor>#FFFFFF</TextColor>
             </Mark>
             <Mark>
               <Control>intro_end_position</Control>
-              <VisibilityControl>[Skin],show_intro_outro_cues</VisibilityControl>
+              <VisibilityControl>[Candilix],cue_points</VisibilityControl>
               <Text>&#9698;</Text>
               <Icon>skins:Candilix/theme/style/mark_intro.svg</Icon>
               <Align>top|left</Align>
@@ -113,7 +115,7 @@
             <MarkRange>
               <StartControl>outro_start_position</StartControl>
               <EndControl>outro_end_position</EndControl>
-              <VisibilityControl>[Skin],show_intro_outro_cues</VisibilityControl>
+              <VisibilityControl>[Candilix],cue_points</VisibilityControl>
               <Color><Variable name="IntroOutroColor"/></Color>
               <Opacity>0.1</Opacity>
               <DurationTextColor>#ffffff</DurationTextColor>
@@ -121,7 +123,7 @@
             </MarkRange>
             <Mark>
               <Control>outro_start_position</Control>
-              <VisibilityControl>[Skin],show_intro_outro_cues</VisibilityControl>
+              <VisibilityControl>[Candilix],cue_points</VisibilityControl>
               <Text>&#9699;</Text>
               <Icon>skins:Candilix/theme/style/mark_outro.svg</Icon>
               <Align>top|right</Align>
@@ -132,7 +134,7 @@
               <Control>outro_end_position</Control>
               <Text>&#9699;</Text>
               <Icon>skins:Candilix/theme/style/mark_outro.svg</Icon>
-              <VisibilityControl>[Skin],show_intro_outro_cues</VisibilityControl>
+              <VisibilityControl>[Candilix],cue_points</VisibilityControl>
               <Align>top|left</Align>
               <Color><Variable name="IntroOutroColor"/></Color>
               <TextColor>#FFFFFF</TextColor>

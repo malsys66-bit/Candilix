@@ -11,6 +11,7 @@
 #include "broadcast/broadcastmanager.h"
 #endif
 #include "candilix/karaokefiles.h"
+#include "control/controlpushbutton.h"
 #include "control/controlindicatortimer.h"
 #include "controllers/controllermanager.h"
 #include "controllers/keyboard/keyboardeventfilter.h"
@@ -517,6 +518,10 @@ void CoreServices::initialize(QApplication* pApp) {
 #endif
 
     emit initializationProgressUpdate(40, tr("decks"));
+    // The CUES button. The decks ask it, so it must be there before them.
+    m_pCuePointsOn = std::make_unique<ControlPushButton>(
+            ConfigKey("[Candilix]", "cue_points"), true, 0.0);
+    m_pCuePointsOn->setButtonMode(ControlPushButton::TOGGLE);
     // Create the player manager. (long)
     m_pPlayerManager = std::make_shared<PlayerManager>(
             pConfig,

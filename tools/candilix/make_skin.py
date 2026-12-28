@@ -69,3 +69,14 @@ p.write_text(x)
 for n in ("deck_full.xml", "deck_compact.xml", "deck_mini.xml"):
     q = D / "decks" / n; x = q.read_text(); assert "\n  <WidgetGroup>\n" in x
     q.write_text(x.replace("\n  <WidgetGroup>\n", '\n  <WidgetGroup>\n    <DropGroup><Variable name="Group"/></DropGroup>\n', 1))
+
+# The CUES button hides everything about cue points
+vis = "<VisibilityControl>[Candilix],cue_points</VisibilityControl>"
+for n in ("waveform.xml", "decks/overview.xml", "samplers/overview.xml"):
+    q = D / n; x = q.read_text()
+    x = x.replace("<VisibilityControl>[Skin],show_intro_outro_cues</VisibilityControl>", vis)
+    x = re.sub(r"(<Control>cue_point</Control>|<DefaultMark>)", r"\1\n              " + vis, x)
+    q.write_text(x)
+for n in ("controls/button_hotcue.xml", "controls/button_special_cue.xml"):
+    q = D / n; x = q.read_text(); end = x.rindex("  </WidgetGroup>")
+    q.write_text(x[:end] + "    <Connection>\n      <ConfigKey>[Candilix],cue_points</ConfigKey>\n      <BindProperty>visible</BindProperty>\n    </Connection>\n" + x[end:])

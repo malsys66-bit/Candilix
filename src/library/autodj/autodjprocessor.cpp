@@ -1,5 +1,6 @@
 #include "library/autodj/autodjprocessor.h"
 
+#include "control/controlobject.h"
 #include "engine/channels/enginedeck.h"
 #include "mixer/basetrackplayer.h"
 #include "mixer/playermanager.h"
@@ -1102,7 +1103,16 @@ void AutoDJProcessor::playerOutroEndChanged(DeckAttributes* pAttributes, double 
     calculateTransition(fromDeck, getOtherDeck(fromDeck), false);
 }
 
+// Karaoke songs and videos are played from the very beginning, with their title
+static bool startsAtBeginning(const QString& group) {
+    const ConfigKey key(group, "has_pictures");
+    return ControlObject::exists(key) && ControlObject::toBool(key);
+}
+
 double AutoDJProcessor::getIntroStartSecond(DeckAttributes* pDeck) {
+    if (startsAtBeginning(pDeck->group)) {
+        return 0.0;
+    }
     const mixxx::audio::FramePos trackEndPosition = pDeck->trackEndPosition();
     const mixxx::audio::FramePos introStartPosition = pDeck->introStartPosition();
     const mixxx::audio::FramePos introEndPosition = pDeck->introEndPosition();
@@ -1176,6 +1186,9 @@ double AutoDJProcessor::getOutroEndSecond(DeckAttributes* pDeck) {
 }
 
 double AutoDJProcessor::getFirstSoundSecond(DeckAttributes* pDeck) {
+    if (startsAtBeginning(pDeck->group)) {
+        return 0.0;
+    }
     TrackPointer pTrack = pDeck->getLoadedTrack();
     if (!pTrack) {
         return 0.0;

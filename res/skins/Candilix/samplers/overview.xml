@@ -20,6 +20,7 @@
     <EndOfTrackColor><Variable name="EndOfTrackColor"/></EndOfTrackColor>
     <LabelFontSize><Variable name="OverviewFontSizeSampler"/></LabelFontSize>
     <DefaultMark>
+              <VisibilityControl>[Candilix],cue_points</VisibilityControl>
       <Align>bottom|right</Align>
       <Color>#FF0000</Color>
       <TextColor>#FFFFFF</TextColor>
@@ -28,6 +29,7 @@
     <!-- Cue -->
     <Mark>
       <Control>cue_point</Control>
+              <VisibilityControl>[Candilix],cue_points</VisibilityControl>
       <Text>C</Text>
       <Align>top|right</Align>
       <Color><Variable name="CueColor"/></Color>
@@ -59,7 +61,7 @@
       <StartControl>intro_start_position</StartControl>
       <EndControl>intro_end_position</EndControl>
       <Color><Variable name="IntroOutroColor"/></Color>
-      <VisibilityControl>[Skin],show_intro_outro_cues</VisibilityControl>
+      <VisibilityControl>[Candilix],cue_points</VisibilityControl>
       <DurationTextColor>#ffffff</DurationTextColor>
       <DurationTextLocation>after</DurationTextLocation>
     </MarkRange>
@@ -68,7 +70,7 @@
       <StartControl>outro_start_position</StartControl>
       <EndControl>outro_end_position</EndControl>
       <Color><Variable name="IntroOutroColor"/></Color>
-      <VisibilityControl>[Skin],show_intro_outro_cues</VisibilityControl>
+      <VisibilityControl>[Candilix],cue_points</VisibilityControl>
       <DurationTextColor>#ffffff</DurationTextColor>
       <DurationTextLocation>before</DurationTextLocation>
     </MarkRange>
