@@ -502,10 +502,10 @@ void CueControl::trackLoaded(TrackPointer pNewTrack) {
     m_pLoadedTrack = pNewTrack;
     // This is not the main thread, so it may look on the drive
     const QString location = pNewTrack->getLocation();
-    m_pHasPictures->forceSet(candilix::isVideoFile(location) ||
-                            !candilix::findCdg(location).isEmpty()
-                    ? 1.0
-                    : 0.0);
+    // 1: video, 2: karaoke
+    m_pHasPictures->forceSet(!candilix::findCdg(location).isEmpty() ? 2.0
+                    : candilix::isVideoFile(location)                ? 1.0
+                                                                     : 0.0);
 
     connect(m_pLoadedTrack.get(),
             &Track::analyzed,

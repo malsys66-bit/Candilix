@@ -34,6 +34,8 @@ constexpr QSize kPreviewSize(800, 450);
 const ConfigKey kScreenKey("[Candilix]", "video_screen");
 const ConfigKey kTransitionKey("[Candilix]", "video_transition");
 const ConfigKey kKaleidoscopeKey("[Candilix]", "kaleidoscope");
+const ConfigKey kMessagesKey("[Candilix]", "messages");
+constexpr double kMessageFadeSeconds = 1.4;
 constexpr int kKaleidoscopeMillis = 33;
 constexpr int kKaleidoscopeSize = 600;
 const QColor kBackground(0x10, 0x11, 0x16);
@@ -296,6 +298,8 @@ VideoEngine::VideoEngine(UserSettingsPointer pConfig, QObject* pParent)
     s_pInstance = this;
     m_transition = static_cast<VideoTransition>(m_pConfig->getValue(kTransitionKey, 0));
     m_kaleidoscope = m_pConfig->getValue(kKaleidoscopeKey, true);
+    m_messages = messagesFromJson(m_pConfig->getValueString(kMessagesKey));
+    m_messageClock.start();
     m_pOutput->setButtonMode(ControlPushButton::TOGGLE);
     connect(m_pOutput.get(), &ControlPushButton::valueChanged, this, [this] {
         updateOutputWindow();
@@ -418,14 +422,112 @@ void VideoEngine::slotTick() {
         const int next = static_cast<int>(m_randomTransition) + 1 +
                 QRandomGenerator::global()->bounded(last);
         m_randomTransition = static_cast<VideoTransition>(next % (last + 1));
+        // The next message that is meant for the time between songs. Only in
+        // Automix: by hand, both songs may be played together for long.
+        m_betweenOn = false;
+        for (int i = 1; i <= m_messages.size(); ++i) {
+            const int index = (m_betweenMessage + i) % static_cast<int>(m_messages.size());
+            if (m_messages.at(index).betweenSongs) {
+                m_betweenMessage = index;
+                m_betweenOn = ControlObject::toBool(
+                        ConfigKey(QStringLiteral("[AutoDJ]"), QStringLiteral("enabled")));
+                break;
+            }
+        }
+    }
+    if (visible <= 1) {
+        m_betweenOn = false;
     }
     m_mixing = visible > 1;
+    tickMessages();
     if (std::exchange(m_newImage, false)) {
         emit updated();
     }
 }
 
+void VideoEngine::tickMessages() {
+    const double seconds = m_messageClock.elapsed() / 1000.0;
+    if (seconds < 0.03) {
+        return; // about 30 pictures a second
+    }
+    m_messageClock.start();
+    const double target = m_messageOn ? 1 : 0;
+    const double step = seconds / kMessageFadeSeconds;
+    if (m_messageProgress != target) {
+        m_messageProgress = target > m_messageProgress ? qMin(target, m_messageProgress + step)
+                                                       : qMax(target, m_messageProgress - step);
+        m_newImage = true;
+    }
+    if (m_messageProgress > 0 || m_betweenOn) {
+        m_messageSeconds += qMin(seconds, 0.2);
+        m_newImage = true;
+        return;
+    }
+    // Have the next one ready
+    for (int i = 1; i <= m_messages.size(); ++i) {
+        const Message& message =
+                m_messages.at((m_betweenMessage + i) % static_cast<int>(m_messages.size()));
+        if (message.betweenSongs) {
+            m_card.prepare(message, m_paintedSizes[0]);
+            m_card.prepare(message, m_paintedSizes[1]);
+            break;
+        }
+    }
+}
+
+void VideoEngine::setMessages(const QList<Message>& messages) {
+    m_messages = messages;
+    if (m_shownMessage >= m_messages.size()) {
+        m_shownMessage = -1;
+        m_messageOn = false;
+        m_messageProgress = 0;
+    }
+    if (m_betweenMessage >= m_messages.size()) {
+        m_betweenMessage = -1;
+        m_betweenOn = false;
+    }
+    m_pConfig->setValue(kMessagesKey, messagesToJson(messages));
+    m_newImage = true;
+    emit messagesChanged();
+}
+
+void VideoEngine::showMessage(int index) {
+    m_messageOn = index >= 0 && index < m_messages.size();
+    if (m_messageOn) {
+        m_shownMessage = index;
+    }
+    emit messagesChanged();
+}
+
+VideoTransition VideoEngine::currentTransition() const {
+    return m_transition == VideoTransition::Random ? m_randomTransition : m_transition;
+}
+
 void VideoEngine::paint(QPainter* pPainter, const QRect& rect, bool preview) const {
+    m_paintedSizes[preview ? 1 : 0] = rect.size();
+    if (m_messageProgress <= 0 || m_shownMessage < 0) {
+        paintSongs(pPainter, rect, preview);
+        return;
+    }
+    const auto card = [this](QPainter* pTarget, const QRect& target) {
+        m_card.draw(pTarget, target, m_messages.at(m_shownMessage), m_messageSeconds);
+    };
+    if (m_messageProgress >= 1) {
+        card(pPainter, rect);
+        return;
+    }
+    drawTransition(
+            pPainter,
+            rect,
+            currentTransition(),
+            m_messageProgress,
+            [this, preview](QPainter* pTarget, const QRect& target) {
+                paintSongs(pTarget, target, preview);
+            },
+            card);
+}
+
+void VideoEngine::paintSongs(QPainter* pPainter, const QRect& rect, bool preview) const {
     pPainter->fillRect(rect, Qt::black);
     pPainter->setRenderHint(QPainter::SmoothPixmapTransform);
     std::vector<const Deck*> visible;
@@ -445,10 +547,35 @@ void VideoEngine::paint(QPainter* pPainter, const QRect& rect, bool preview) con
         };
     };
     if (visible.size() == 2) {
+        const double progress =
+                visible[1]->weight / (visible[0]->weight + visible[1]->weight);
+        if (m_betweenOn && m_betweenMessage >= 0 && m_betweenMessage < m_messages.size()) {
+            // First song, message, second song
+            constexpr double kChange = 0.2;
+            const auto card = [this](QPainter* pTarget, const QRect& target) {
+                m_card.draw(pTarget, target, m_messages.at(m_betweenMessage), m_messageSeconds);
+            };
+            if (progress < 0.5) {
+                drawTransition(pPainter,
+                        rect,
+                        currentTransition(),
+                        progress / kChange,
+                        draw(visible[0]),
+                        card);
+            } else {
+                drawTransition(pPainter,
+                        rect,
+                        currentTransition(),
+                        (progress - 1 + kChange) / kChange,
+                        card,
+                        draw(visible[1]));
+            }
+            return;
+        }
         drawTransition(pPainter,
                 rect,
-                m_transition == VideoTransition::Random ? m_randomTransition : m_transition,
-                visible[1]->weight / (visible[0]->weight + visible[1]->weight),
+                currentTransition(),
+                progress,
                 draw(visible[0]),
                 draw(visible[1]));
         return;

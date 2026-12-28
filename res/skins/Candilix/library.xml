@@ -134,7 +134,7 @@
                 <ObjectName>VideoPanel</ObjectName>
                 <Layout>vertical</Layout>
                 <SizePolicy>me,me</SizePolicy>
-                <MinimumSize>420,</MinimumSize>
+                <MinimumSize>470,</MinimumSize>
                 <Children>
                   <VideoScreen></VideoScreen>
                   <WidgetGroup>
@@ -152,6 +152,7 @@
                       </Template>
                       <VideoDisplayMenu></VideoDisplayMenu>
                       <VideoEffectsMenu></VideoEffectsMenu>
+                      <VideoMessageMenu></VideoMessageMenu>
                       <WidgetGroup><Size>0me,1min</Size></WidgetGroup>
                       <Template src="skins:Candilix/controls/button_2state.xml">
                         <SetVariable name="TooltipId"></SetVariable>

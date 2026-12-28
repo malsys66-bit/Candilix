@@ -128,3 +128,8 @@ WFileExplorer QSplitter::handle {
 WFileExplorer QSplitter::handle:hover {
   background-color: #ff8c24;
 }
+
+#VideoControls WVideoMenu[on="true"] {
+  background-color: #ff8c24;
+  color: #17181d;
+}

@@ -4,7 +4,9 @@
 #include <QMenu>
 #include <QPainter>
 #include <QScreen>
+#include <QStyle>
 
+#include "candilix/messagedialog.h"
 #include "candilix/videoengine.h"
 #include "moc_wvideoscreen.cpp"
 
@@ -147,4 +149,61 @@ void WVideoDisplayMenu::slotFillMenu() {
         pMenu->addAction(tr("Connect a second display and choose Extend (Windows+P)"))
                 ->setEnabled(false);
     }
+}
+
+WVideoMessageMenu::WVideoMessageMenu(QWidget* pParent)
+        : WVideoMenu(pParent) {
+    setText(tr("MESSAGE"));
+    setToolTip(tr("Your own text for the audience: birthdays, weddings, the venue"));
+    connect(menu(), &QMenu::aboutToShow, this, &WVideoMessageMenu::slotFillMenu);
+    if (auto* pEngine = VideoEngine::instance()) {
+        connect(pEngine, &VideoEngine::messagesChanged, this, &WVideoMessageMenu::slotUpdate);
+    }
+}
+
+void WVideoMessageMenu::slotUpdate() {
+    const auto* pEngine = VideoEngine::instance();
+    setProperty("on", pEngine && pEngine->shownMessage() >= 0);
+    style()->unpolish(this);
+    style()->polish(this);
+}
+
+void WVideoMessageMenu::slotFillMenu() {
+    QMenu* pMenu = menu();
+    pMenu->clear();
+    auto* pEngine = VideoEngine::instance();
+    if (!pEngine) {
+        return;
+    }
+    const auto& messages = pEngine->messages();
+    if (!messages.isEmpty()) {
+        pMenu->addAction(tr("SHOW NOW"))->setEnabled(false);
+    }
+    for (int i = 0; i < messages.size(); ++i) {
+        QString text = messages.at(i).headline.simplified();
+        if (text.isEmpty()) {
+            text = messages.at(i).line.simplified();
+        }
+        if (text.length() > 40) {
+            text = text.left(38) + QStringLiteral("...");
+        }
+        QAction* pAction = pMenu->addAction(text.replace('&', QStringLiteral("&&")));
+        pAction->setCheckable(true);
+        pAction->setChecked(i == pEngine->shownMessage());
+        // Once more takes it off again
+        connect(pAction, &QAction::triggered, pEngine, [pEngine, i](bool on) {
+            pEngine->showMessage(on ? i : -1);
+        });
+    }
+    if (pEngine->shownMessage() >= 0) {
+        pMenu->addAction(tr("Take the message off"), pEngine, [pEngine] {
+            pEngine->showMessage(-1);
+        });
+    }
+    if (!messages.isEmpty()) {
+        pMenu->addSeparator();
+    }
+    pMenu->addAction(tr("Write messages..."), this, [this] {
+        candilix::MessageDialog::open(window());
+    });
 }

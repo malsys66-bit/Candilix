@@ -44,7 +44,14 @@ void drawTransition(QPainter* pPainter,
         double progress,
         const DrawPicture& first,
         const DrawPicture& second) {
-    progress = qBound(0.0, progress, 1.0);
+    if (progress <= 0) {
+        first(pPainter, rect);
+        return;
+    }
+    if (progress >= 1) {
+        second(pPainter, rect);
+        return;
+    }
     const int width = rect.width();
     const int height = rect.height();
     const auto clipped = [&](const QRegion& region) {
@@ -115,9 +122,6 @@ void drawTransition(QPainter* pPainter,
     case VideoTransition::Zoom:
     case VideoTransition::Spin: {
         first(pPainter, rect);
-        if (progress <= 0) {
-            break;
-        }
         pPainter->save();
         const QPointF centre = QRectF(rect).center();
         pPainter->translate(centre);

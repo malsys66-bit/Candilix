@@ -635,6 +635,10 @@ QList<QWidget*> LegacySkinParser::parseNode(const QDomElement& node) {
         auto* pDisplayMenu = new WVideoDisplayMenu(m_pParent);
         commonWidgetSetup(node, pDisplayMenu, false);
         result = wrapWidget(pDisplayMenu);
+    } else if (nodeName == "VideoMessageMenu") {
+        auto* pMessageMenu = new WVideoMessageMenu(m_pParent);
+        commonWidgetSetup(node, pMessageMenu, false);
+        result = wrapWidget(pMessageMenu);
     } else if (nodeName == "VideoEffectsMenu") {
         auto* pEffectsMenu = new WVideoEffectsMenu(m_pParent);
         commonWidgetSetup(node, pEffectsMenu, false);

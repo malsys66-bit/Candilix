@@ -43,3 +43,14 @@ class WVideoEffectsMenu : public WVideoMenu {
   private slots:
     void slotFillMenu();
 };
+
+/// Shows a text to the audience.
+class WVideoMessageMenu : public WVideoMenu {
+    Q_OBJECT
+  public:
+    explicit WVideoMessageMenu(QWidget* pParent);
+
+  private slots:
+    void slotFillMenu();
+    void slotUpdate();
+};

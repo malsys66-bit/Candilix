@@ -5,8 +5,10 @@
 #include "mixer/basetrackplayer.h"
 #include "mixer/playermanager.h"
 #include "moc_autodjprocessor.cpp"
+#include "track/beats.h"
 #include "track/track.h"
 #include "util/math.h"
+#include "waveform/waveform.h"
 
 namespace {
 const QString kPreferenceGroup = QStringLiteral("[Auto DJ]");
@@ -160,7 +162,9 @@ AutoDJProcessor::AutoDJProcessor(
 
     m_transitionMode = m_pConfig->getValue(
             ConfigKey(kPreferenceGroup, kTransitionModePreferenceName),
-            TransitionMode::FullIntroOutro);
+            TransitionMode::SmartMix);
+    connect(&m_smartMixTimer, &QTimer::timeout, this, &AutoDJProcessor::slotSmartMix);
+    m_smartMixTimer.start(1000);
 }
 
 void AutoDJProcessor::slotNumberOfDecksChanged(int decks) {
@@ -811,6 +815,9 @@ void AutoDJProcessor::playerPositionChanged(DeckAttributes* pAttributes,
                 if (!otherDeckPlaying) {
                     otherDeck->play();
                 }
+                if (m_transitionMode == TransitionMode::SmartMix) {
+                    startSmartMix(thisDeck, otherDeck);
+                }
 
                 if (thisDeck->fadeBeginPos >= thisDeck->fadeEndPos) {
                     setCrossfader(thisDeck->isLeft() ? 1.0 : -1.0);
@@ -872,6 +879,7 @@ void AutoDJProcessor::playerPositionChanged(DeckAttributes* pAttributes,
                 setCrossfader(currentCrossfader + adjustment);
             }
             m_transitionProgress = transitionProgress;
+            swapBass(transitionProgress);
             // if we are at 1.0 here, we need an additional callback until the last
             // step is processed and we can stop the deck.
         }
@@ -1364,7 +1372,12 @@ void AutoDJProcessor::calculateTransition(DeckAttributes* pFromDeck,
                  << "outroLength" << outroLength;
     }
 
+    // Until both songs have been measured, mix like FullIntroOutro
+    const bool smart = m_transitionMode == TransitionMode::SmartMix &&
+            planSmartMix(pFromDeck, pToDeck, seekToStartPoint);
+    if (!smart) {
     switch (m_transitionMode) {
+    case TransitionMode::SmartMix:
     case TransitionMode::FullIntroOutro: {
         // Use the outro or intro length for the transition time, whichever is
         // shorter. Let the full outro and intro play; do not cut off any part
@@ -1498,6 +1511,7 @@ void AutoDJProcessor::calculateTransition(DeckAttributes* pFromDeck,
         useFixedFadeTime(pFromDeck, pToDeck, fromDeckPosition, fromDeckEndPosition, startPoint);
         }
     }
+    } // !smart
 
     // These are expected to be a fraction of the track length.
     pFromDeck->fadeBeginPos /= fromDeckDuration;
@@ -1518,6 +1532,256 @@ void AutoDJProcessor::calculateTransition(DeckAttributes* pFromDeck,
                  << pFromDeck->fadeBeginPos << pFromDeck->fadeEndPos
                  << pToDeck->startPos;
     }
+}
+
+candilix::MixSide AutoDJProcessor::getMixSide(DeckAttributes* pDeck) {
+    candilix::MixSide side;
+    const TrackPointer pTrack = pDeck->getLoadedTrack();
+    if (!pTrack) {
+        return side;
+    }
+    const ConfigKey picturesKey(pDeck->group, QStringLiteral("has_pictures"));
+    const double pictures =
+            ControlObject::exists(picturesKey) ? ControlObject::get(picturesKey) : 0;
+    side.whole = pictures > 1;
+    side.fromZero = pictures > 0;
+    const ConfigKey bpmKey(pDeck->group, QStringLiteral("bpm"));
+    side.bpm = ControlObject::exists(bpmKey) ? ControlObject::get(bpmKey) : 0;
+
+    KnownParts& known = m_songParts[pDeck->group];
+    if (known.id == pTrack->getId() && known.parts.valid) {
+        side.parts = known.parts;
+        return side;
+    }
+    const auto pWaveform = pTrack->getWaveform();
+    const auto pBeats = pTrack->getBeats();
+    const double sampleRate = pTrack->getSampleRate();
+    if (!pWaveform || !pBeats || sampleRate <= 0 || pWaveform->getDataSize() < 2 ||
+            pWaveform->getCompletion() < pWaveform->getDataSize() - 2) {
+        return side;
+    }
+    const int size = pWaveform->getDataSize() / 2; // left and right
+    const double duration = pTrack->getDuration();
+    const double valuesPerSecond = pWaveform->getAudioVisualRatio() > 0
+            ? sampleRate / pWaveform->getAudioVisualRatio()
+            : 0;
+    if (valuesPerSecond <= 0) {
+        return side;
+    }
+    candilix::SongSound sound;
+    sound.lastSound = duration;
+    if (const auto pSound = pTrack->findCueByType(mixxx::CueType::N60dBSound)) {
+        if (pSound->getPosition().isValid()) {
+            sound.firstSound = pSound->getPosition().value() / sampleRate;
+        }
+        if (pSound->getEndPosition().isValid()) {
+            sound.lastSound = pSound->getEndPosition().value() / sampleRate;
+        }
+    }
+    auto position = pBeats->findNextBeat(mixxx::audio::kStartFramePos);
+    while (position.isValid() && position.value() / sampleRate < duration &&
+            sound.beats.size() < 10000) {
+        sound.beats.push_back(position.value() / sampleRate);
+        const auto next = pBeats->findNthBeat(position, 2);
+        if (!next.isValid() || next <= position) {
+            break;
+        }
+        position = next;
+    }
+    for (std::size_t i = 0; i + 1 < sound.beats.size(); ++i) {
+        const int from = qBound(0, static_cast<int>(sound.beats[i] * valuesPerSecond), size);
+        const int to = qBound(from, static_cast<int>(sound.beats[i + 1] * valuesPerSecond), size);
+        candilix::SongSound::Beat beat;
+        for (int k = from; k < to; ++k) {
+            beat.low += static_cast<float>(pWaveform->getLow(2 * k));
+            beat.mid += static_cast<float>(pWaveform->getMid(2 * k));
+            beat.high += static_cast<float>(pWaveform->getHigh(2 * k));
+            beat.all += static_cast<float>(pWaveform->getAll(2 * k));
+        }
+        const float scale = to > from ? 1.0f / (255.0f * static_cast<float>(to - from)) : 0;
+        sound.loudness.push_back(
+                {beat.low * scale, beat.mid * scale, beat.high * scale, beat.all * scale});
+    }
+    known.id = pTrack->getId();
+    known.parts = candilix::findParts(sound);
+    side.parts = known.parts;
+    qInfo() << "Smart mix:" << pTrack->getTitle() << "valid" << known.parts.valid << "starts"
+            << known.parts.start << "gets going" << known.parts.bodyStart << "outro"
+            << known.parts.bodyEnd << "ends" << known.parts.end << "late change"
+            << known.parts.lateChange;
+    return side;
+}
+
+bool AutoDJProcessor::planSmartMix(
+        DeckAttributes* pFromDeck, DeckAttributes* pToDeck, bool seekToStartPoint) {
+    const candilix::MixSide playing = getMixSide(pFromDeck);
+    if (!pToDeck->isPlaying() && m_speedChanged.remove(pToDeck->group)) {
+        // Left over from the last song on this deck
+        if (m_glideGroup == pToDeck->group) {
+            m_glideGroup.clear();
+        }
+        ControlObject::set(ConfigKey(pToDeck->group, QStringLiteral("rate_ratio")), 1.0);
+    }
+    const candilix::MixSide next = getMixSide(pToDeck);
+    candilix::MixPlan plan = candilix::planMix(playing, next);
+    m_mixPlan = plan;
+    if (!plan.valid) {
+        return false;
+    }
+    // Here all times are at the speed at which the song is played
+    const double fromRate = pFromDeck->rateRatio();
+    const double toRate = pToDeck->rateRatio();
+    const double now = getEndSecond(pFromDeck) * fromRate * pFromDeck->playPosition();
+    if (now > plan.out) {
+        // Too late for the best place, so take the next bar
+        const double bar = playing.parts.bar;
+        const double length = plan.outEnd - plan.out;
+        plan.out = playing.parts.start + std::ceil((now - playing.parts.start) / bar) * bar;
+        plan.outEnd = math_min(plan.out + length, playing.parts.end);
+        if (plan.outEnd < plan.out + 2) {
+            m_mixPlan.valid = false;
+            return false;
+        }
+    }
+    const double cued = getEndSecond(pToDeck) * toRate * pToDeck->playPosition();
+    const TrackPointer pFromTrack = pFromDeck->getLoadedTrack();
+    const TrackPointer pToTrack = pToDeck->getLoadedTrack();
+    const TrackId fromId = pFromTrack ? pFromTrack->getId() : TrackId();
+    const TrackId toId = pToTrack ? pToTrack->getId() : TrackId();
+    const bool isNew = fromId != m_plannedFrom || toId != m_plannedTo;
+    m_plannedFrom = fromId;
+    m_plannedTo = toId;
+    const double start = seekToStartPoint || isNew || std::abs(cued - plan.in) < 1.5
+            ? plan.in
+            : cued;
+    if (isNew && !pToDeck->isPlaying()) {
+        // Go there once this change has been dealt with. Later the user may
+        // choose another place.
+        const double fraction = plan.in / (getEndSecond(pToDeck) * toRate);
+        QTimer::singleShot(0, pToDeck, [pToDeck, fraction] {
+            if (!pToDeck->isPlaying()) {
+                pToDeck->setPlayPosition(fraction);
+            }
+        });
+        qInfo() << "Smart mix: plan out" << plan.out << "to" << plan.outEnd << "in" << plan.in
+                << "bars" << plan.bars << "speed" << plan.speed;
+    }
+    pFromDeck->fadeBeginPos = plan.out / fromRate;
+    pFromDeck->fadeEndPos = plan.outEnd / fromRate;
+    pToDeck->startPos = start / toRate;
+    // For the mix after this one. It is planned again when its turn comes.
+    pToDeck->fadeBeginPos = math_max(next.parts.lateChange, start + 1) / toRate;
+    pToDeck->fadeEndPos = math_max(next.parts.end, start + 2) / toRate;
+    m_mixPlan = plan;
+    return true;
+}
+
+void AutoDJProcessor::startSmartMix(DeckAttributes* pFromDeck, DeckAttributes* pToDeck) {
+    endBassSwap();
+    const auto key = [](DeckAttributes* pDeck, const char* item) {
+        return ConfigKey(pDeck->group, QString::fromLatin1(item));
+    };
+    const double fromBpm = ControlObject::get(key(pFromDeck, "bpm"));
+    const double toBpm = ControlObject::get(key(pToDeck, "bpm"));
+    double speed = toBpm > 0 ? fromBpm / toBpm : 0;
+    for (const double factor : {0.5, 2.0}) {
+        if (std::abs(speed * factor - 1) < std::abs(speed - 1)) {
+            speed *= factor;
+        }
+    }
+    const bool match = std::abs(speed - 1) <= 0.08;
+    if (match) {
+        // The voice must not change with the speed
+        ControlObject::set(key(pFromDeck, "keylock"), 1);
+        ControlObject::set(key(pToDeck, "keylock"), 1);
+        ControlObject::set(key(pToDeck, "beatsync"), 1);
+        ControlObject::set(key(pToDeck, "beatsync"), 0);
+        m_speedChanged.insert(pToDeck->group);
+    }
+    const auto bass = [](DeckAttributes* pDeck) -> std::optional<Bass> {
+        const ConfigKey bassKey(QStringLiteral("[EqualizerRack1_%1_Effect1]").arg(pDeck->group),
+                QStringLiteral("parameter1"));
+        if (!ControlObject::exists(bassKey)) {
+            return std::nullopt;
+        }
+        return Bass{bassKey, ControlObject::get(bassKey)};
+    };
+    m_bassFrom = bass(pFromDeck);
+    m_bassTo = bass(pToDeck);
+    swapBass(0);
+    qInfo() << "Smart mix: from" << pFromDeck->playPosition() * getEndSecond(pFromDeck) << "to"
+            << pToDeck->playPosition() * getEndSecond(pToDeck) << "bars" << m_mixPlan.bars
+            << "beats matched" << match << "bass" << m_bassTo.has_value();
+    const ConfigKey fromBeat = key(pFromDeck, "beat_distance");
+    const ConfigKey toBeat = key(pToDeck, "beat_distance");
+    const QString toGroup = pToDeck->group;
+    QTimer::singleShot(2500, this, [this, fromBeat, toBeat, toGroup] {
+        if (m_speedChanged.contains(toGroup)) {
+            m_glideGroup = toGroup;
+            m_glideRate = ControlObject::get(ConfigKey(toGroup, QStringLiteral("rate_ratio")));
+        }
+        qInfo() << "Smart mix: beats at" << ControlObject::get(fromBeat) << "and"
+                << ControlObject::get(toBeat) << "speed" << m_glideRate;
+    });
+}
+
+void AutoDJProcessor::swapBass(double progress) {
+    if (!m_bassFrom || !m_bassTo) {
+        return;
+    }
+    // Two bass lines at once sound muddy. They change places in the middle.
+    const double part = math_clamp((progress - 0.4) / 0.2, 0.0, 1.0);
+    const double share = part * part * (3 - 2 * part);
+    ControlObject::set(m_bassTo->key, m_bassTo->value * (0.15 + 0.85 * share));
+    ControlObject::set(m_bassFrom->key, m_bassFrom->value * (1 - 0.85 * share));
+}
+
+void AutoDJProcessor::endBassSwap() {
+    if (m_bassFrom) {
+        ControlObject::set(m_bassFrom->key, m_bassFrom->value);
+    }
+    if (m_bassTo) {
+        ControlObject::set(m_bassTo->key, m_bassTo->value);
+    }
+    m_bassFrom.reset();
+    m_bassTo.reset();
+}
+
+void AutoDJProcessor::slotSmartMix() {
+    const bool fading = m_eState == ADJ_LEFT_FADING || m_eState == ADJ_RIGHT_FADING;
+    if (fading) {
+        return;
+    }
+    endBassSwap();
+    if (!m_glideGroup.isEmpty()) {
+        // Back to the song's own speed, too slowly to be heard
+        const ConfigKey rateKey(m_glideGroup, QStringLiteral("rate_ratio"));
+        const double rate = ControlObject::get(rateKey);
+        constexpr double kStep = 0.001;
+        if (std::abs(rate - m_glideRate) > 0.0005) {
+            m_glideGroup.clear(); // somebody moved the slider
+        } else if (std::abs(rate - 1) <= kStep) {
+            ControlObject::set(rateKey, 1.0);
+            m_speedChanged.remove(m_glideGroup);
+            m_glideGroup.clear();
+        } else {
+            m_glideRate = rate + (rate < 1 ? kStep : -kStep);
+            ControlObject::set(rateKey, m_glideRate);
+            m_glideRate = ControlObject::get(rateKey);
+        }
+    }
+    if (m_eState != ADJ_IDLE || m_transitionMode != TransitionMode::SmartMix ||
+            m_mixPlan.valid) {
+        return;
+    }
+    // The songs may have been measured by now
+    DeckAttributes* pFromDeck = getFromDeck();
+    DeckAttributes* pToDeck = pFromDeck ? getOtherDeck(pFromDeck) : nullptr;
+    if (!pToDeck || pToDeck->isPlaying() || pFromDeck->loading || pToDeck->loading ||
+            !getMixSide(pFromDeck).parts.valid || !getMixSide(pToDeck).parts.valid) {
+        return;
+    }
+    calculateTransition(pFromDeck, pToDeck, true);
 }
 
 void AutoDJProcessor::useFixedFadeTime(

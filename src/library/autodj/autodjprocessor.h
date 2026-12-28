@@ -6,6 +6,12 @@
 #include <vector>
 
 #include "audio/frame.h"
+#include <QHash>
+#include <QSet>
+#include <QTimer>
+#include <optional>
+
+#include "candilix/smartmix.h"
 #include "control/controlproxy.h"
 #include "control/controlpushbutton.h"
 #include "control/pollingcontrolproxy.h"
@@ -13,6 +19,7 @@
 #include "library/playlisttablemodel.h"
 #include "preferences/usersettings.h"
 #include "track/track_decl.h"
+#include "track/trackid.h"
 #include "util/class.h"
 #include "util/parented_ptr.h"
 
@@ -167,7 +174,10 @@ class AutoDJProcessor : public QObject {
         FullIntroOutro,
         FadeAtOutroStart,
         FixedFullTrack,
-        FixedSkipSilence
+        FixedSkipSilence,
+        /// Finds the best places in both songs, matches the beats and swaps
+        /// the bass
+        SmartMix
     };
 
     AutoDJProcessor(QObject* pParent,
@@ -231,6 +241,7 @@ class AutoDJProcessor : public QObject {
     void controlSkipNext(double value);
     void controlAddRandomTrack(double value);
     void slotNumberOfDecksChanged(int decks);
+    void slotSmartMix();
 
   protected:
     // The following virtual signal wrappers are used for testing
@@ -271,6 +282,11 @@ class AutoDJProcessor : public QObject {
             double fromDeckSecond,
             double fadeEndSecond,
             double toDeckStartSecond);
+    candilix::MixSide getMixSide(DeckAttributes* pDeck);
+    bool planSmartMix(DeckAttributes* pFromDeck, DeckAttributes* pToDeck, bool seekToStartPoint);
+    void startSmartMix(DeckAttributes* pFromDeck, DeckAttributes* pToDeck);
+    void swapBass(double progress);
+    void endBassSwap();
     DeckAttributes* getLeftDeck();
     DeckAttributes* getRightDeck();
     DeckAttributes* getOtherDeck(const DeckAttributes* pThisDeck);
@@ -291,6 +307,25 @@ class AutoDJProcessor : public QObject {
     double m_transitionProgress;
     double m_transitionTime; // the desired value set by the user
     TransitionMode m_transitionMode;
+
+    struct KnownParts {
+        TrackId id;
+        candilix::SongParts parts;
+    };
+    QHash<QString, KnownParts> m_songParts;
+    candilix::MixPlan m_mixPlan;
+    TrackId m_plannedFrom;
+    TrackId m_plannedTo;
+    QTimer m_smartMixTimer;
+    QString m_glideGroup; // goes back to its own speed after the mix
+    double m_glideRate{1};
+    QSet<QString> m_speedChanged; // decks that still have the speed of a mix
+    struct Bass {
+        ConfigKey key;
+        double value;
+    };
+    std::optional<Bass> m_bassFrom;
+    std::optional<Bass> m_bassTo;
 
     PlayerManagerInterface* m_pPlayerManager;
     std::vector<std::unique_ptr<DeckAttributes>> m_decks;

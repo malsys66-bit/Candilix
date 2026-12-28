@@ -1,5 +1,6 @@
 #pragma once
 
+#include <QElapsedTimer>
 #include <QImage>
 #include <QMutex>
 #include <QObject>
@@ -14,6 +15,7 @@
 
 #include "candilix/cdgdecoder.h"
 #include "candilix/kaleidoscope.h"
+#include "candilix/messagecard.h"
 #include "candilix/videotransition.h"
 #include "control/pollingcontrolproxy.h"
 #include "preferences/usersettings.h"
@@ -107,9 +109,20 @@ class VideoEngine : public QObject {
     bool kaleidoscopeEnabled() const;
     void setKaleidoscopeEnabled(bool enabled);
 
+    const QList<Message>& messages() const {
+        return m_messages;
+    }
+    void setMessages(const QList<Message>& messages);
+    /// Shows a message until it is taken off again with -1
+    void showMessage(int index);
+    int shownMessage() const {
+        return m_messageOn ? m_shownMessage : -1;
+    }
+
   signals:
     void updated();
     void outputChanged();
+    void messagesChanged();
 
   private slots:
     void slotTrackChanged(const QString& group, TrackPointer pNewTrack);
@@ -136,6 +149,9 @@ class VideoEngine : public QObject {
 
     void updateOutputWindow();
     void paintDeck(QPainter* pPainter, const QRect& rect, const Deck& deck, bool preview) const;
+    void paintSongs(QPainter* pPainter, const QRect& rect, bool preview) const;
+    VideoTransition currentTransition() const;
+    void tickMessages();
     void paintKaleidoscope(
             QPainter* pPainter, const QRect& rect, const Deck& deck, const QImage& image) const;
     void paintIdle(QPainter* pPainter, const QRect& rect, const QString& title) const;
@@ -153,6 +169,17 @@ class VideoEngine : public QObject {
     VideoTransition m_randomTransition = VideoTransition::Wipe;
     bool m_mixing = false;
     bool m_kaleidoscope = true;
+
+    QList<Message> m_messages;
+    int m_shownMessage = -1;
+    bool m_messageOn = false;
+    double m_messageProgress = 0; // 1: the shown message covers everything
+    int m_betweenMessage = -1;    // for the change between two songs
+    bool m_betweenOn = false;
+    double m_messageSeconds = 0;
+    QElapsedTimer m_messageClock;
+    mutable MessageCard m_card;
+    mutable QSize m_paintedSizes[2];
 };
 
 } // namespace candilix
