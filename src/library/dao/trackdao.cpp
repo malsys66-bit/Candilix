@@ -173,11 +173,15 @@ QList<TrackId> TrackDAO::resolveTrackIds(
         const QList<QUrl>& urls,
         ResolveTrackIdFlags flags) {
     QStringList pathList;
-    QSet<QString> karaokeAdded; // both halves of an MP3+G pair may be dropped
     pathList.reserve(urls.size());
+    // Both halves of an MP3+G pair may be dropped. Don't look for the other
+    // half on the disk here: with many files that would block the window.
+    QSet<QString> added;
+    QSet<QString> addedFromKaraoke;
     for (const auto& url : urls) {
         QString urlStr = url.isLocalFile() ? url.toLocalFile() : url.toString();
-        if (candilix::isKaraokeContainer(urlStr)) {
+        const bool isKaraoke = candilix::isKaraokeContainer(urlStr);
+        if (isKaraoke) {
             // A karaoke .zip or .cdg stands for the song that belongs to it
             urlStr = candilix::resolveKaraoke(urlStr);
             if (urlStr.isEmpty()) {
@@ -185,11 +189,13 @@ QList<TrackId> TrackDAO::resolveTrackIds(
             }
         }
         const QString entry = "(" + SqlStringFormatter::format(m_database, urlStr) + ")";
-        if (!karaokeAdded.contains(entry)) {
-            pathList << entry;
+        if (isKaraoke ? added.contains(entry) : addedFromKaraoke.contains(entry)) {
+            continue;
         }
-        if (!candilix::findCdg(urlStr).isEmpty()) {
-            karaokeAdded.insert(entry);
+        pathList << entry;
+        added.insert(entry);
+        if (isKaraoke) {
+            addedFromKaraoke.insert(entry);
         }
     }
     if (pathList.isEmpty()) {

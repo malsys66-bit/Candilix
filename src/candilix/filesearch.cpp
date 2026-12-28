@@ -69,7 +69,7 @@ void FileSearch::run() {
     emit done(!isInterruptionRequested() && count < m_maxFiles);
 }
 
-QStringList gatherTracks(QWidget* pParent, const QStringList& paths) {
+QStringList gatherTracks(QWidget* pParent, const QStringList& paths, int maxFiles) {
     QStringList files;
     QSet<QString> known;
     const auto add = [&files, &known](const QString& path) {
@@ -91,7 +91,7 @@ QStringList gatherTracks(QWidget* pParent, const QStringList& paths) {
     QElapsedTimer timer;
     timer.start();
     for (const QString& path : paths) {
-        if (stop || files.size() >= kMaxFiles) {
+        if (stop || files.size() >= maxFiles) {
             break;
         }
         if (isPlayable(path)) {
@@ -103,7 +103,7 @@ QStringList gatherTracks(QWidget* pParent, const QStringList& paths) {
         }
         QStringList inFolder;
         QEventLoop loop;
-        auto* pSearch = new FileSearch(path, QString(), kMaxFiles - static_cast<int>(files.size()));
+        auto* pSearch = new FileSearch(path, QString(), maxFiles - static_cast<int>(files.size()));
         QObject::connect(pSearch, &FileSearch::found, &loop, [&inFolder](const QStringList& found) {
             inFolder.append(found);
         });
@@ -148,7 +148,7 @@ QStringList gatherTracks(QWidget* pParent, const QStringList& paths) {
         }
     }
     delete pDialog;
-    return files.mid(0, kMaxFiles);
+    return files.mid(0, maxFiles);
 }
 
 } // namespace candilix

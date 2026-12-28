@@ -38,6 +38,7 @@ class FileSearch : public QThread {
 /// The songs among these files and in these folders. Folders are read in the
 /// background, so that a slow or large drive can't freeze the window. If that
 /// takes longer, a small window with a Stop button appears.
-QStringList gatherTracks(QWidget* pParent, const QStringList& paths);
+QStringList gatherTracks(
+        QWidget* pParent, const QStringList& paths, int maxFiles = kMaxFiles);
 
 } // namespace candilix

@@ -37,6 +37,8 @@
 namespace {
 const ConfigKey kPathKey("[Candilix]", "explorer_path");
 constexpr int kMaxFound = 5000;
+// Hours of music, and still added in a few seconds
+constexpr int kMaxAutomix = 300;
 } // namespace
 
 QStringList FileTreeView::selectedPaths() const {
@@ -147,7 +149,7 @@ WFileExplorer::WFileExplorer(QWidget* pParent,
     connect(m_pSearchButton, &QToolButton::clicked, this, [this] {
         if (m_pRunning) {
             stopSearch();
-            m_pFoundText->setText(tr("Stopped. %n song(s) found", "", m_found.rowCount()));
+            m_pFoundText->setText(tr("Stopped. Songs found: %1").arg(m_found.rowCount()));
         } else {
             startSearch();
         }
@@ -312,16 +314,14 @@ void WFileExplorer::startSearch() {
             pFolder->setToolTip(QDir::toNativeSeparators(file));
             m_found.appendRow({pName, pFolder});
         }
-        m_pFoundText->setText(tr("Searching... %n song(s) so far", "", m_found.rowCount()));
+        m_pFoundText->setText(tr("Searching... Songs found: %1").arg(m_found.rowCount()));
     });
     connect(pSearch, &candilix::FileSearch::done, this, [this](bool complete) {
         m_pRunning.clear();
         m_pSearchButton->setText(tr("Search"));
         m_pFoundText->setText(complete
-                        ? tr("%n song(s) found", "", m_found.rowCount())
-                        : tr("First %n song(s). Add a word to narrow it down.",
-                                  "",
-                                  m_found.rowCount()));
+                        ? tr("Songs found: %1").arg(m_found.rowCount())
+                        : tr("First %1 songs. Add a word to find fewer.").arg(m_found.rowCount()));
     });
     pSearch->start(QThread::LowPriority);
 }
@@ -411,7 +411,8 @@ void WFileExplorer::slotFillAutomix() {
             songs.append(path);
         }
     }
-    QStringList files = candilix::gatherTracks(this, songs.isEmpty() ? folders : songs);
+    QStringList files = candilix::gatherTracks(
+            this, songs.isEmpty() ? folders : songs, kMaxAutomix);
     // Don't repeat the song that is playing
     const auto loadedTracks = PlayerInfo::instance().getLoadedTracks();
     for (auto it = loadedTracks.constBegin(); it != loadedTracks.constEnd(); ++it) {
