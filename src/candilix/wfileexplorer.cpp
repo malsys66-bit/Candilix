@@ -1,97 +1,61 @@
 #include "candilix/wfileexplorer.h"
 
 #include <QDir>
-#include <QDirIterator>
 #include <QDrag>
+#include <QGuiApplication>
 #include <QHBoxLayout>
 #include <QHeaderView>
 #include <QKeyEvent>
+#include <QLabel>
 #include <QLineEdit>
 #include <QMenu>
+#include <QMessageBox>
 #include <QMimeData>
 #include <QProgressDialog>
-#include <QSet>
 #include <QSplitter>
+#include <QStackedWidget>
 #include <QStandardPaths>
 #include <QStyle>
+#include <QTimer>
 #include <QToolButton>
 #include <QUrl>
 #include <QVBoxLayout>
 
-#include "candilix/karaokefiles.h"
+#include "candilix/filesearch.h"
 #include "control/controlobject.h"
 #include "library/dao/playlistdao.h"
 #include "library/dao/trackdao.h"
 #include "library/library.h"
 #include "library/trackcollection.h"
 #include "library/trackcollectionmanager.h"
+#include "mixer/playerinfo.h"
 #include "mixer/playermanager.h"
 #include "moc_wfileexplorer.cpp"
-#include "sources/soundsourceproxy.h"
+#include "track/track.h"
 #include "util/dnd.h"
 
 namespace {
 const ConfigKey kPathKey("[Candilix]", "explorer_path");
-// Dragging a whole drive by mistake must not freeze the program
-constexpr int kMaxFiles = 2000;
-
-QStringList namePatterns() {
-    QStringList patterns = SoundSourceProxy::getSupportedFileNamePatterns();
-    patterns << QStringLiteral("*.zip") << QStringLiteral("*.cdg");
-    return patterns;
-}
-
-bool isPlayable(const QString& path) {
-    return candilix::isKaraokeContainer(path) || SoundSourceProxy::isFileNameSupported(path);
-}
+constexpr int kMaxFound = 5000;
 } // namespace
 
-QStringList FileTreeView::selectedTracks() const {
-    const auto* pModel = qobject_cast<const QFileSystemModel*>(model());
-    QStringList files;
-    QSet<QString> known;
-    if (!pModel || !selectionModel()) {
-        return files;
-    }
-    const auto add = [&files, &known](const QString& path) {
-        // An MP3+G song is two files; dragging both must add it only once
-        if (path.endsWith(QStringLiteral(".cdg"), Qt::CaseInsensitive)) {
-            const QString audio = candilix::resolveKaraoke(path);
-            if (!audio.isEmpty() && !known.contains(audio)) {
-                known.insert(audio);
-                files.append(audio);
-            }
-        } else if (isPlayable(path) && !known.contains(path)) {
-            known.insert(path);
-            files.append(path);
-        }
-    };
-    const auto rows = selectionModel()->selectedRows();
-    for (const QModelIndex& index : rows) {
-        const QString path = pModel->filePath(index);
-        if (!pModel->isDir(index)) {
-            add(path);
-            continue;
-        }
-        QStringList found;
-        QDirIterator it(path,
-                namePatterns(),
-                QDir::Files | QDir::Readable,
-                QDirIterator::Subdirectories);
-        while (it.hasNext() && found.size() < kMaxFiles) {
-            found.append(it.next());
-        }
-        found.sort(Qt::CaseInsensitive);
-        for (const QString& file : std::as_const(found)) {
-            add(file);
+QStringList FileTreeView::selectedPaths() const {
+    QStringList paths;
+    if (selectionModel()) {
+        const auto rows = selectionModel()->selectedRows();
+        for (const QModelIndex& index : rows) {
+            paths.append(index.data(QFileSystemModel::FilePathRole).toString());
         }
     }
-    return files.mid(0, kMaxFiles);
+    return paths;
 }
 
 void FileTreeView::startDrag(Qt::DropActions) {
     QList<QUrl> urls;
-    const auto files = selectedTracks();
+    const auto files = candilix::gatherTracks(this, selectedPaths());
+    if (!(QGuiApplication::mouseButtons() & Qt::LeftButton)) {
+        return; // let go while a big folder was being read
+    }
     for (const QString& file : files) {
         urls.append(QUrl::fromLocalFile(file));
     }
@@ -126,7 +90,12 @@ WFileExplorer::WFileExplorer(QWidget* pParent,
           m_pPlayerManager(pPlayerManager),
           m_pAddress(new QLineEdit(this)),
           m_pFolderView(new FileTreeView),
-          m_pFileView(new FileTreeView) {
+          m_pFileView(new FileTreeView),
+          m_pFoundView(new FileTreeView),
+          m_pLists(new QStackedWidget(this)),
+          m_pSearch(new QLineEdit(this)),
+          m_pSearchButton(new QToolButton(this)),
+          m_pFoundText(new QLabel(this)) {
     setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
     auto* pLayout = new QVBoxLayout(this);
     pLayout->setContentsMargins(0, 0, 0, 0);
@@ -158,10 +127,44 @@ WFileExplorer::WFileExplorer(QWidget* pParent,
             this,
             &WFileExplorer::slotAddingTracks,
             Qt::DirectConnection);
+    // Queued: Automix must have finished switching itself off
+    connect(pLibrary,
+            &Library::automixQueueEmpty,
+            this,
+            &WFileExplorer::slotFillAutomix,
+            Qt::QueuedConnection);
+
+    auto* pSearchBar = new QHBoxLayout();
+    pSearchBar->setSpacing(2);
+    m_pSearch->setPlaceholderText(tr("Find songs in this folder"));
+    m_pSearch->setClearButtonEnabled(true);
+    m_pSearchButton->setText(tr("Search"));
+    m_pSearchButton->setToolTip(tr("Searches the open folder and all folders in it"));
+    m_pSearchButton->setFocusPolicy(Qt::NoFocus);
+    pSearchBar->addWidget(m_pSearch, 1);
+    pSearchBar->addWidget(m_pSearchButton);
+    connect(m_pSearch, &QLineEdit::returnPressed, this, &WFileExplorer::startSearch);
+    connect(m_pSearchButton, &QToolButton::clicked, this, [this] {
+        if (m_pRunning) {
+            stopSearch();
+            m_pFoundText->setText(tr("Stopped. %n song(s) found", "", m_found.rowCount()));
+        } else {
+            startSearch();
+        }
+    });
+    connect(m_pSearch, &QLineEdit::textChanged, this, [this](const QString& text) {
+        if (text.isEmpty()) {
+            closeSearch();
+        }
+    });
     pBar->addWidget(pUp);
     pBar->addWidget(m_pAddress, 1);
     pBar->addWidget(pPlaces);
     pLayout->addLayout(pBar);
+    pLayout->addLayout(pSearchBar);
+    m_pFoundText->setObjectName(QStringLiteral("ExplorerFound"));
+    m_pFoundText->hide();
+    pLayout->addWidget(m_pFoundText);
 
     // An empty root path lists every drive, like "This PC"
     // Without this there are no drive, folder and file icons
@@ -178,7 +181,7 @@ WFileExplorer::WFileExplorer(QWidget* pParent,
     }
 
     m_files.setFilter(QDir::AllDirs | QDir::Files | QDir::NoDotAndDotDot);
-    m_files.setNameFilters(namePatterns());
+    m_files.setNameFilters(candilix::playableNamePatterns());
     m_files.setNameFilterDisables(false);
     m_files.setOption(QFileSystemModel::DontUseCustomDirectoryIcons);
     m_pFileView->setObjectName(QStringLiteral("ExplorerFiles"));
@@ -193,7 +196,14 @@ WFileExplorer::WFileExplorer(QWidget* pParent,
     m_pFileView->header()->setSectionResizeMode(1, QHeaderView::ResizeToContents);
     m_pFileView->hideColumn(2); // type, clear from the icon and ending
 
-    for (FileTreeView* pView : {m_pFolderView, m_pFileView}) {
+    m_found.setHorizontalHeaderLabels({tr("Name"), tr("Folder")});
+    m_pFoundView->setObjectName(QStringLiteral("ExplorerFiles"));
+    m_pFoundView->setModel(&m_found);
+    m_pFoundView->setRootIsDecorated(false);
+    m_pFoundView->header()->setSectionResizeMode(QHeaderView::Stretch);
+    m_pFoundView->setTextElideMode(Qt::ElideMiddle);
+
+    for (FileTreeView* pView : {m_pFolderView, m_pFileView, m_pFoundView}) {
         pView->setUniformRowHeights(true);
         pView->setSelectionMode(QAbstractItemView::ExtendedSelection);
         pView->setDragEnabled(true);
@@ -211,7 +221,9 @@ WFileExplorer::WFileExplorer(QWidget* pParent,
     auto* pSplitter = new QSplitter(Qt::Vertical, this);
     pSplitter->setChildrenCollapsible(false);
     pSplitter->addWidget(m_pFolderView);
-    pSplitter->addWidget(m_pFileView);
+    m_pLists->addWidget(m_pFileView);
+    m_pLists->addWidget(m_pFoundView);
+    pSplitter->addWidget(m_pLists);
     pSplitter->setStretchFactor(0, 2);
     pSplitter->setStretchFactor(1, 3);
     pLayout->addWidget(pSplitter, 1);
@@ -226,6 +238,12 @@ WFileExplorer::WFileExplorer(QWidget* pParent,
             });
     connect(m_pFileView, &QAbstractItemView::doubleClicked, this, &WFileExplorer::slotOpen);
     connect(m_pFileView, &FileTreeView::enterPressed, this, &WFileExplorer::slotOpen);
+    const auto loadFound = [this](const QModelIndex& index) {
+        m_pPlayerManager->slotLoadLocationIntoNextAvailableDeck(
+                index.siblingAtColumn(0).data(QFileSystemModel::FilePathRole).toString());
+    };
+    connect(m_pFoundView, &QAbstractItemView::doubleClicked, this, loadFound);
+    connect(m_pFoundView, &FileTreeView::enterPressed, this, loadFound);
     connect(m_pFolderView, &FileTreeView::enterPressed, m_pFolderView, &QTreeView::expand);
     connect(m_pAddress, &QLineEdit::returnPressed, this, [this] {
         const QFileInfo info(QDir::fromNativeSeparators(m_pAddress->text().trimmed()));
@@ -252,6 +270,7 @@ WFileExplorer::WFileExplorer(QWidget* pParent,
 void WFileExplorer::installKeyboardFilter(QObject* pFilter) {
     m_pFolderView->installEventFilter(pFilter);
     m_pFileView->installEventFilter(pFilter);
+    m_pFoundView->installEventFilter(pFilter);
 }
 
 void WFileExplorer::addPlace(QMenu* pMenu, int location, const QString& name) {
@@ -262,11 +281,75 @@ void WFileExplorer::addPlace(QMenu* pMenu, int location, const QString& name) {
     }
 }
 
+WFileExplorer::~WFileExplorer() {
+    stopSearch();
+}
+
+void WFileExplorer::startSearch() {
+    stopSearch();
+    const QString words = m_pSearch->text().trimmed();
+    if (words.isEmpty()) {
+        m_pSearch->setFocus();
+        return;
+    }
+    m_found.removeRows(0, m_found.rowCount());
+    m_pLists->setCurrentWidget(m_pFoundView);
+    m_pFoundText->show();
+    m_pFoundText->setText(tr("Searching..."));
+    m_pSearchButton->setText(tr("Stop"));
+    const QString folder = m_path;
+    auto* pSearch = new candilix::FileSearch(folder, words, kMaxFound);
+    m_pRunning = pSearch;
+    connect(pSearch, &candilix::FileSearch::found, this, [this, folder](const QStringList& files) {
+        const QIcon icon = m_icons.icon(QFileIconProvider::File);
+        for (const QString& file : files) {
+            const QFileInfo info(file);
+            auto* pName = new QStandardItem(icon, info.fileName());
+            pName->setData(file, QFileSystemModel::FilePathRole);
+            pName->setToolTip(QDir::toNativeSeparators(file));
+            auto* pFolder = new QStandardItem(
+                    QDir::toNativeSeparators(QDir(folder).relativeFilePath(info.path())));
+            pFolder->setToolTip(QDir::toNativeSeparators(file));
+            m_found.appendRow({pName, pFolder});
+        }
+        m_pFoundText->setText(tr("Searching... %n song(s) so far", "", m_found.rowCount()));
+    });
+    connect(pSearch, &candilix::FileSearch::done, this, [this](bool complete) {
+        m_pRunning.clear();
+        m_pSearchButton->setText(tr("Search"));
+        m_pFoundText->setText(complete
+                        ? tr("%n song(s) found", "", m_found.rowCount())
+                        : tr("First %n song(s). Add a word to narrow it down.",
+                                  "",
+                                  m_found.rowCount()));
+    });
+    pSearch->start(QThread::LowPriority);
+}
+
+void WFileExplorer::stopSearch() {
+    if (m_pRunning) {
+        // It may be waiting for a slow drive. Don't wait for it; it deletes itself.
+        m_pRunning->disconnect(this);
+        m_pRunning->requestInterruption();
+        m_pRunning.clear();
+    }
+    m_pSearchButton->setText(tr("Search"));
+}
+
+void WFileExplorer::closeSearch() {
+    stopSearch();
+    m_found.removeRows(0, m_found.rowCount());
+    m_pFoundText->hide();
+    m_pLists->setCurrentWidget(m_pFileView);
+}
+
 void WFileExplorer::openFolder(const QString& path, bool selectInTree) {
     if (path.isEmpty() || path == m_path || !QFileInfo(path).isDir()) {
         return;
     }
     m_path = path;
+    m_pSearch->clear();
+    closeSearch();
     m_pFileView->clearSelection();
     m_pFileView->setRootIndex(m_files.setRootPath(path));
     m_pFileView->scrollToTop();
@@ -285,10 +368,7 @@ void WFileExplorer::slotOpen(const QModelIndex& index) {
         openFolder(m_files.filePath(index));
         return;
     }
-    const auto files = m_pFileView->selectedTracks();
-    if (!files.isEmpty()) {
-        m_pPlayerManager->slotLoadLocationIntoNextAvailableDeck(files.first());
-    }
+    m_pPlayerManager->slotLoadLocationIntoNextAvailableDeck(m_files.filePath(index));
 }
 
 void WFileExplorer::addToPlaylist(const QStringList& paths, int playlistId) {
@@ -307,6 +387,50 @@ void WFileExplorer::addToPlaylist(const QStringList& paths, int playlistId) {
     } else {
         playlists.appendTracksToPlaylist(ids, playlistId);
     }
+}
+
+void WFileExplorer::slotFillAutomix() {
+    if (m_fillingAutomix) {
+        return;
+    }
+    m_fillingAutomix = true;
+    // The songs of the open folder, in the order in which they are listed.
+    // A folder that has only folders in it gives the songs in those.
+    // Search results come first if they are on the screen.
+    const auto* pView = m_pLists->currentWidget() == m_pFoundView ? m_pFoundView : m_pFileView;
+    const auto* pModel = pView->model();
+    const QModelIndex root = pView->rootIndex();
+    QStringList songs;
+    QStringList folders;
+    for (int row = 0; row < pModel->rowCount(root); ++row) {
+        const QModelIndex index = pModel->index(row, 0, root);
+        const QString path = index.data(QFileSystemModel::FilePathRole).toString();
+        if (pView == m_pFileView && m_files.isDir(index)) {
+            folders.append(path);
+        } else {
+            songs.append(path);
+        }
+    }
+    QStringList files = candilix::gatherTracks(this, songs.isEmpty() ? folders : songs);
+    // Don't repeat the song that is playing
+    const auto loadedTracks = PlayerInfo::instance().getLoadedTracks();
+    for (auto it = loadedTracks.constBegin(); it != loadedTracks.constEnd(); ++it) {
+        if (it.value() && ControlObject::get(ConfigKey(it.key(), "play")) > 0) {
+            files.removeAll(it.value()->getLocation());
+        }
+    }
+    if (files.isEmpty()) {
+        QMessageBox::information(window(),
+                tr("Automix"),
+                tr("There are no songs in the Automix list, and none in the folder "
+                   "that is open on the left.\n\nOpen a folder with songs and press "
+                   "AUTOMIX again, or drag songs onto Automix in the list."));
+    } else {
+        addToPlaylist(files, -1);
+        ControlObject::set(ConfigKey("[AutoDJ]", "enabled"), 1);
+    }
+    // A queued signal from a second failure must still find this set
+    QTimer::singleShot(0, this, [this] { m_fillingAutomix = false; });
 }
 
 void WFileExplorer::slotAddingTracks(int done, int total, bool* pCancel) {
@@ -335,16 +459,22 @@ void WFileExplorer::slotContextMenu(const QPoint& point) {
     if (!pView || !pView->indexAt(point).isValid()) {
         return;
     }
-    const QStringList files = pView->selectedTracks();
+    // Folders are read once something has been chosen from the menu
+    const QStringList files = pView->selectedPaths();
     QMenu menu(this);
     const int decks = static_cast<int>(ControlObject::get(ConfigKey("[App]", "num_decks")));
     for (int deck = 1; deck <= decks; ++deck) {
         menu.addAction(tr("Load to Deck %1").arg(deck), this, [this, files, deck] {
-            m_pPlayerManager->slotLoadToDeck(files.first(), deck);
+            const auto songs = candilix::gatherTracks(this, files);
+            if (!songs.isEmpty()) {
+                m_pPlayerManager->slotLoadToDeck(songs.first(), deck);
+            }
         });
     }
     menu.addSeparator();
-    menu.addAction(tr("Add to Automix"), this, [this, files] { addToPlaylist(files, -1); });
+    menu.addAction(tr("Add to Automix"), this, [this, files] {
+        addToPlaylist(candilix::gatherTracks(this, files), -1);
+    });
     QMenu* pPlaylists = menu.addMenu(tr("Add to Playlist"));
     const auto playlists = m_pLibrary->trackCollectionManager()
                                    ->internalCollection()
@@ -353,7 +483,9 @@ void WFileExplorer::slotContextMenu(const QPoint& point) {
     for (const auto& [id, name] : playlists) {
         pPlaylists->addAction(QString(name).replace('&', QStringLiteral("&&")),
                 this,
-                [this, files, playlistId = id] { addToPlaylist(files, playlistId); });
+                [this, files, playlistId = id] {
+                    addToPlaylist(candilix::gatherTracks(this, files), playlistId);
+                });
     }
     pPlaylists->setEnabled(!playlists.isEmpty());
     menu.setEnabled(!files.isEmpty());

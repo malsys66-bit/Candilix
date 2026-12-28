@@ -3,18 +3,22 @@
 #include <QFileIconProvider>
 #include <QFileSystemModel>
 #include <QPointer>
+#include <QStandardItemModel>
 #include <QStringList>
 #include <QTreeView>
 #include <QWidget>
 
+#include "candilix/filesearch.h"
 #include "preferences/usersettings.h"
 #include "widget/wbasewidget.h"
 
 class Library;
 class PlayerManager;
+class QLabel;
 class QLineEdit;
 class QMenu;
 class QProgressDialog;
+class QStackedWidget;
 class QToolButton;
 
 /// A tree or list of files whose items can be dragged to decks and playlists.
@@ -22,8 +26,8 @@ class FileTreeView : public QTreeView {
     Q_OBJECT
   public:
     using QTreeView::QTreeView;
-    /// The playable files in the selection. Folders give the files in them.
-    QStringList selectedTracks() const;
+    /// The selected files and folders
+    QStringList selectedPaths() const;
 
   signals:
     void enterPressed(const QModelIndex& index);
@@ -42,6 +46,7 @@ class WFileExplorer : public QWidget, public WBaseWidget {
             UserSettingsPointer pConfig,
             Library* pLibrary,
             PlayerManager* pPlayerManager);
+    ~WFileExplorer() override;
 
     /// Lets the keyboard shortcuts work while a list has the focus
     void installKeyboardFilter(QObject* pFilter);
@@ -49,10 +54,14 @@ class WFileExplorer : public QWidget, public WBaseWidget {
   private slots:
     void slotOpen(const QModelIndex& index);
     void slotContextMenu(const QPoint& point);
+    void slotFillAutomix();
     void slotAddingTracks(int done, int total, bool* pCancel);
 
   private:
     void openFolder(const QString& path, bool selectInTree = true);
+    void startSearch();
+    void stopSearch();
+    void closeSearch();
     void addPlace(QMenu* pMenu, int location, const QString& name);
     void addToPlaylist(const QStringList& paths, int playlistId);
 
@@ -65,6 +74,14 @@ class WFileExplorer : public QWidget, public WBaseWidget {
     QLineEdit* m_pAddress;
     FileTreeView* m_pFolderView;
     FileTreeView* m_pFileView;
+    FileTreeView* m_pFoundView;
+    QStackedWidget* m_pLists;
+    QLineEdit* m_pSearch;
+    QToolButton* m_pSearchButton;
+    QLabel* m_pFoundText;
+    QStandardItemModel m_found;
+    QPointer<candilix::FileSearch> m_pRunning;
     QString m_path;
     QPointer<QProgressDialog> m_pAdding;
+    bool m_fillingAutomix{false};
 };

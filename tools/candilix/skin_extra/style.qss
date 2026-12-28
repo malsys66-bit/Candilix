@@ -30,6 +30,10 @@ WFileExplorer QLineEdit:focus {
   background-color: #30404c;
   color: #ffffff;
 }
+#ExplorerFound {
+  color: #9b9ca8;
+  padding: 1px 4px;
+}
 WFileExplorer QHeaderView::section,
 WNextSong QHeaderView::section {
   background-color: #1c1e27;

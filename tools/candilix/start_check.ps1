@@ -28,6 +28,7 @@ show_menubar_hint 0
 explorer_path $($media -replace '\\','/')
 "@ | Set-Content "$settings/mixxx.cfg"
 
+$env:CANDILIX_TEST_FREEZE = "9"
 $p = Start-Process portable/CandilixDJ.exe -PassThru -ArgumentList "--log-flush-level","debug","--settings-path","`"$settings`"","`"$media\karaoke.zip`"","`"$media\video.mp4`""
 $log = "$settings/mixxx.log"
 $last = ""
@@ -55,6 +56,11 @@ Write-Output "Window at the end: $(Title)"
 Write-Output "Screen $($area.Width)x$($area.Height)"
 $text = [Convert]::ToBase64String($jpeg.ToArray())
 for ($i = 0; $i -lt $text.Length; $i += 4000) { Write-Output ("PICTURE:" + $text.Substring($i, [Math]::Min(4000, $text.Length - $i))) }
+
+# The report about a frozen window, with the names of the functions
+$report = "$settings/freeze.txt"
+for ($i = 0; $i -lt 30 -and -not ((Test-Path $report) -and (Select-String -Path $report -Pattern "Responding again" -Quiet)); $i++) { Start-Sleep 1 }
+if (Test-Path $report) { & "$PSScriptRoot/freeze_symbols.ps1" $report } else { throw "No report about the frozen window" }
 
 Get-Content $log | Select-String "Karaoke|Video|Skin|Warning|Critical" | ForEach-Object { $_.Line } | Select-Object -First 80
 if ($p.HasExited) { throw "Candilix DJ closed by itself, code $($p.ExitCode)" }

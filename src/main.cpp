@@ -23,6 +23,7 @@
 #if defined(__WINDOWS__)
 #include "nativeeventhandlerwin.h"
 #endif
+#include "candilix/freezewatch.h"
 #include "sources/soundsourceproxy.h"
 #include "util/cmdlineargs.h"
 #include "util/console.h"
@@ -107,6 +108,7 @@ int runMixxx(MixxxApplication* pApp, const CmdlineArgs& args) {
             mainWindow.show();
 
             qDebug() << "Running Mixxx";
+            const candilix::FreezeWatch freezeWatch(args.getSettingsPath());
             exitCode = pApp->exec();
         }
     }

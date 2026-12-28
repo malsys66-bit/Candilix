@@ -124,6 +124,8 @@ class Library: public QObject {
     void slotRestoreCurrentViewState() const;
 
   signals:
+    /// Automix was switched on without any songs in its list
+    void automixQueueEmpty();
     void showTrackModel(QAbstractItemModel* model, bool restoreState = true);
     void switchToView(const QString& view);
     void loadTrack(TrackPointer pTrack);

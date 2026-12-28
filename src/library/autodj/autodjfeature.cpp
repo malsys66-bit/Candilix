@@ -61,6 +61,14 @@ AutoDJFeature::AutoDJFeature(Library* pLibrary,
             pPlayerManager,
             pLibrary->trackCollectionManager(),
             m_iAutoDJPlaylistId);
+    connect(m_pAutoDJProcessor,
+            &AutoDJProcessor::autoDJError,
+            pLibrary,
+            [pLibrary](AutoDJProcessor::AutoDJError error) {
+                if (error == AutoDJProcessor::ADJ_QUEUE_EMPTY) {
+                    emit pLibrary->automixQueueEmpty();
+                }
+            });
 
     // Connect loadTrackToPlayer signal as a queued connection to make sure all callbacks of a
     // previous load attempt have been called #10504.
