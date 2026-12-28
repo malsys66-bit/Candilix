@@ -1,15 +1,19 @@
 #include "candilix/wnextsong.h"
 
 #include <QComboBox>
+#include <QDir>
 #include <QDrag>
+#include <QFileDialog>
 #include <QFontMetrics>
 #include <QHBoxLayout>
 #include <QHeaderView>
 #include <QLabel>
 #include <QMenu>
+#include <QMessageBox>
 #include <QMimeData>
 #include <QPushButton>
 #include <QSqlQuery>
+#include <QThread>
 #include <QUrl>
 #include <QVBoxLayout>
 #include <algorithm>
@@ -17,6 +21,7 @@
 #include <vector>
 
 #include "analyzer/analyzerscheduledtrack.h"
+#include "candilix/karaokefiles.h"
 #include "candilix/nextsong.h"
 #include "control/controlobject.h"
 #include "library/dao/playlistdao.h"
@@ -31,16 +36,24 @@
 #include "track/globaltrackcache.h"
 #include "track/keyutils.h"
 #include "track/track.h"
+#include "util/fileinfo.h"
 
 using candilix::KeyMatch;
 using candilix::NextSongMatch;
 
 namespace {
 
-const ConfigKey kSourceKey("[Candilix]", "next_song_source");
+const ConfigKey kSourceKey("[Candilix]", "next_song_from");
+const ConfigKey kMeasureKey("[Candilix]", "measure_songs");
+const ConfigKey kExplorerPathKey("[Candilix]", "explorer_path");
+// Shorter files are samples and loops, longer ones are whole mixes
+constexpr int kMinSeconds = 60;
+constexpr int kMaxSeconds = 20 * 60;
+constexpr int kStartMillis = 15000;
 constexpr int kAllPlaylists = -1;
 constexpr int kWholeLibrary = -2;
-constexpr int kRows = 5;
+constexpr int kRows = 5; // that can be seen without scrolling
+constexpr int kMaxSuggestions = 25;
 enum Column { kMatch, kSong, kBpm, kKey, kReason, kNumColumns };
 
 struct Candidate {
@@ -130,8 +143,11 @@ WNextSong::WNextSong(QWidget* pParent,
           m_pPlayerManager(pPlayerManager),
           m_pPlaying(new QLabel(this)),
           m_pSource(new QComboBox(this)),
-          m_pAnalyze(new QPushButton(this)),
-          m_pList(new NextSongList(this)) {
+          m_pMeasure(new QPushButton(this)),
+          m_pScan(new QPushButton(tr("SCAN"), this)),
+          m_pList(new NextSongList(this)),
+          m_pScheduler(TrackAnalysisScheduler::NullPointer()),
+          m_triedFile(QDir(pConfig->getSettingsPath()).filePath(QStringLiteral("measured.txt"))) {
     auto* pLayout = new QVBoxLayout(this);
     pLayout->setContentsMargins(0, 0, 0, 0);
     pLayout->setSpacing(2);
@@ -145,12 +161,19 @@ WNextSong::WNextSong(QWidget* pParent,
     m_pSource->setSizeAdjustPolicy(QComboBox::AdjustToContents);
     m_pSource->setMaximumWidth(220);
     m_pSource->setToolTip(tr("Where the suggestions come from"));
-    m_pAnalyze->setFocusPolicy(Qt::NoFocus);
-    m_pAnalyze->setToolTip(tr("Measures the tempo and key of the songs that can't be suggested yet"));
-    m_pAnalyze->hide();
+    m_pMeasure->setFocusPolicy(Qt::NoFocus);
+    m_pMeasure->setToolTip(tr("Tempo and key of all songs are measured in the background.\n"
+                              "Click to stop or go on."));
+    m_pMeasure->hide();
+    m_pScan->setFocusPolicy(Qt::NoFocus);
+    m_pScan->setToolTip(tr("Add folders and drives with songs and videos to the suggestions"));
+    auto* pScanMenu = new QMenu(m_pScan);
+    m_pScan->setMenu(pScanMenu);
+    connect(pScanMenu, &QMenu::aboutToShow, this, &WNextSong::slotFillScanMenu);
     pBar->addWidget(pTitle);
     pBar->addWidget(m_pPlaying, 1);
-    pBar->addWidget(m_pAnalyze);
+    pBar->addWidget(m_pMeasure);
+    pBar->addWidget(m_pScan);
     pBar->addWidget(m_pSource);
     pLayout->addLayout(pBar);
 
@@ -175,7 +198,7 @@ WNextSong::WNextSong(QWidget* pParent,
         load(pItem, 0);
     });
     connect(m_pList, &QWidget::customContextMenuRequested, this, &WNextSong::slotContextMenu);
-    connect(m_pAnalyze, &QPushButton::clicked, this, &WNextSong::slotAnalyze);
+    connect(m_pMeasure, &QPushButton::clicked, this, &WNextSong::slotMeasureClicked);
     connect(m_pSource, qOverload<int>(&QComboBox::activated), this, [this] {
         m_pConfig->setValue(kSourceKey, m_pSource->currentData().toInt());
         refresh();
@@ -187,7 +210,7 @@ WNextSong::WNextSong(QWidget* pParent,
     connect(&m_refreshTimer, &QTimer::timeout, this, &WNextSong::refresh);
     const auto refreshSoon = [this] {
         if (!m_refreshTimer.isActive()) {
-            m_refreshTimer.start();
+            m_refreshTimer.start(m_pScheduler ? 4000 : 700);
         }
     };
     auto* pCollection = m_pLibrary->trackCollectionManager()->internalCollection();
@@ -200,9 +223,165 @@ WNextSong::WNextSong(QWidget* pParent,
     connect(pCollection, &TrackCollection::tracksAdded, this, refreshSoon);
     connect(&PlayerInfo::instance(), &PlayerInfo::trackChanged, this, refreshSoon);
 
+    if (m_triedFile.open(QIODevice::ReadWrite)) {
+        const auto lines = m_triedFile.readAll().split('\n');
+        for (const QByteArray& line : lines) {
+            m_tried.insert(line.toInt());
+        }
+    }
+    m_measureTimer.setSingleShot(true);
+    connect(&m_measureTimer, &QTimer::timeout, this, &WNextSong::measure);
+    const auto* pManager = m_pLibrary->trackCollectionManager();
+    connect(pManager, &TrackCollectionManager::libraryScanStarted, this, [this] {
+        m_scanning = true;
+        refresh();
+    });
+    connect(pManager, &TrackCollectionManager::libraryScanFinished, this, [this] {
+        m_scanning = false;
+        // Start again, because new songs come first
+        m_pScheduler.reset();
+        refresh();
+        m_measureTimer.start(1000);
+    });
+    // Let the program start in peace
+    m_measureTimer.start(kStartMillis);
+
     slotFillSources();
     connect(&m_deckTimer, &QTimer::timeout, this, &WNextSong::slotCheckDeck);
     m_deckTimer.start(500);
+}
+
+WNextSong::~WNextSong() = default;
+
+void WNextSong::measure() {
+    if (m_pScheduler || m_scanning || !m_pConfig->getValue(kMeasureKey, true)) {
+        updateMeasureButton();
+        return;
+    }
+    // Songs in playlists first, then the newest
+    QSqlQuery query(m_pLibrary->trackCollectionManager()->internalCollection()->database());
+    query.setForwardOnly(true);
+    if (!query.exec(QStringLiteral(
+                "SELECT library.id FROM library "
+                "INNER JOIN track_locations ON library.location = track_locations.id "
+                "WHERE mixxx_deleted = 0 AND fs_deleted = 0 "
+                "AND duration BETWEEN %1 AND %2 "
+                "AND (bpm IS NULL OR bpm <= 0 OR key_id IS NULL OR key_id = 0) "
+                "ORDER BY library.id NOT IN (SELECT track_id FROM PlaylistTracks), "
+                "datetime_added DESC, library.id DESC")
+                            .arg(kMinSeconds)
+                            .arg(kMaxSeconds))) {
+        LOG_FAILED_QUERY(query);
+        return;
+    }
+    QList<AnalyzerScheduledTrack> tracks;
+    while (query.next()) {
+        if (!m_tried.contains(query.value(0).toInt())) {
+            tracks.append(AnalyzerScheduledTrack(TrackId(query.value(0))));
+        }
+    }
+    m_toMeasure = static_cast<int>(tracks.size());
+    m_numMeasured = 0;
+    if (!tracks.isEmpty()) {
+        // A quarter of the processor at most. The decks must not notice it.
+        m_pScheduler = m_pLibrary->createTrackAnalysisScheduler(
+                qBound(1, QThread::idealThreadCount() / 4, 3),
+                static_cast<AnalyzerModeFlags>(
+                        AnalyzerModeFlags::WithBeats | AnalyzerModeFlags::LowPriority));
+        connect(m_pScheduler.get(),
+                &TrackAnalysisScheduler::trackProgress,
+                this,
+                [this](TrackId id, AnalyzerProgress progress) {
+                    if (progress == kAnalyzerProgressDone || progress == kAnalyzerProgressUnknown) {
+                        measured(id);
+                    }
+                });
+        connect(m_pScheduler.get(),
+                &TrackAnalysisScheduler::finished,
+                this,
+                [this] {
+                    m_pScheduler.reset();
+                    refresh();
+                    // Songs that were added meanwhile
+                    m_measureTimer.start(5000);
+                },
+                Qt::QueuedConnection);
+        m_pScheduler->scheduleTracks(tracks);
+        m_pScheduler->resume();
+    }
+    updateMeasureButton();
+}
+
+void WNextSong::measured(TrackId id) {
+    ++m_numMeasured;
+    const int number = id.toVariant().toInt();
+    if (!m_tried.contains(number)) {
+        m_tried.insert(number);
+        m_triedFile.write(QByteArray::number(number) + '\n');
+        m_triedFile.flush();
+    }
+    updateMeasureButton();
+    if (!m_refreshTimer.isActive()) {
+        m_refreshTimer.start(4000);
+    }
+}
+
+void WNextSong::updateMeasureButton() {
+    const bool on = m_pConfig->getValue(kMeasureKey, true);
+    m_pMeasure->setVisible(!on || m_pScheduler);
+    m_pMeasure->setText(on ? tr("Measuring %1 of %2")
+                                     .arg(qMin(m_numMeasured + 1, m_toMeasure))
+                                     .arg(m_toMeasure)
+                           : tr("Measuring is off"));
+}
+
+void WNextSong::slotMeasureClicked() {
+    const bool on = !m_pConfig->getValue(kMeasureKey, true);
+    m_pConfig->setValue(kMeasureKey, on);
+    if (on) {
+        measure();
+    } else {
+        m_pScheduler.reset();
+        updateMeasureButton();
+    }
+}
+
+void WNextSong::slotFillScanMenu() {
+    QMenu* pMenu = m_pScan->menu();
+    pMenu->clear();
+    const QString open = m_pConfig->getValueString(kExplorerPathKey);
+    if (!open.isEmpty()) {
+        pMenu->addAction(tr("Add the open folder: %1")
+                                 .arg(QDir::toNativeSeparators(open).replace('&', QStringLiteral("&&"))),
+                this,
+                [this, open] { addFolder(open); });
+    }
+    pMenu->addAction(tr("Add another folder or drive..."), this, [this] {
+        const QString path = QFileDialog::getExistingDirectory(
+                window(), tr("Choose a folder or drive with songs and videos"));
+        if (!path.isEmpty()) {
+            addFolder(path);
+        }
+    });
+    pMenu->addSeparator();
+    pMenu->addAction(tr("Look for new songs in all added folders"), this, [this] {
+        m_pLibrary->trackCollectionManager()->startLibraryScan();
+    });
+    pMenu->actions().constLast()->setEnabled(!m_scanning);
+}
+
+void WNextSong::addFolder(const QString& path) {
+    auto* pManager = m_pLibrary->trackCollectionManager();
+    switch (pManager->addDirectory(mixxx::FileInfo(path))) {
+    case DirectoryDAO::AddResult::Ok:
+    case DirectoryDAO::AddResult::AlreadyWatching:
+        pManager->startLibraryScan();
+        return;
+    default:
+        QMessageBox::information(window(),
+                tr("Scan"),
+                tr("This folder can't be read:\n%1").arg(QDir::toNativeSeparators(path)));
+    }
 }
 
 void WNextSong::installKeyboardFilter(QObject* pFilter) {
@@ -210,8 +389,9 @@ void WNextSong::installKeyboardFilter(QObject* pFilter) {
 }
 
 void WNextSong::slotFillSources() {
-    const int selected = m_pConfig->getValue(kSourceKey, kAllPlaylists);
+    const int selected = m_pConfig->getValue(kSourceKey, kWholeLibrary);
     m_pSource->clear();
+    m_pSource->addItem(tr("All songs and videos"), kWholeLibrary);
     m_pSource->addItem(tr("All playlists"), kAllPlaylists);
     const auto& playlists =
             m_pLibrary->trackCollectionManager()->internalCollection()->getPlaylistDAO();
@@ -223,7 +403,6 @@ void WNextSong::slotFillSources() {
     for (const auto& [id, name] : own) {
         m_pSource->addItem(name, id);
     }
-    m_pSource->addItem(tr("Whole library"), kWholeLibrary);
     m_pSource->setCurrentIndex(qMax(0, m_pSource->findData(selected)));
     m_refreshTimer.start();
 }
@@ -244,10 +423,6 @@ void WNextSong::slotCheckDeck() {
     if (pTrack && pTrack->getId().isValid()) {
         m_played.insert(pTrack->getId());
     }
-    // Picks up songs as soon as they are analyzed
-    if (!m_notAnalyzed.isEmpty() && ++m_ticksSinceRefresh >= 10) {
-        refresh();
-    }
     if (pTrack == m_pPlayingTrack && std::abs(bpm - m_bpm) < 0.1 && key == m_key) {
         return;
     }
@@ -263,12 +438,10 @@ void WNextSong::slotCheckDeck() {
 
 void WNextSong::refresh() {
     m_refreshTimer.stop();
-    m_ticksSinceRefresh = 0;
     const TrackId selected = m_pList->currentItem()
             ? TrackId(m_pList->currentItem()->data(0, NextSongList::kIdRole))
             : TrackId();
     m_pList->clear();
-    m_notAnalyzed.clear();
 
     const int source = m_pSource->currentData().toInt();
     QString sql = QStringLiteral(
@@ -285,7 +458,9 @@ void WNextSong::refresh() {
         sql += QStringLiteral("AND Playlists.hidden IN (%1, %2)")
                        .arg(static_cast<int>(PlaylistDAO::PLHT_NOT_HIDDEN))
                        .arg(static_cast<int>(PlaylistDAO::PLHT_AUTO_DJ));
-    } else if (source != kWholeLibrary) {
+    } else if (source == kWholeLibrary) {
+        sql += QStringLiteral("AND duration BETWEEN %1 AND %2").arg(kMinSeconds).arg(kMaxSeconds);
+    } else {
         sql += QStringLiteral("AND Playlists.id = %1").arg(source);
     }
     QSqlQuery query(m_pLibrary->trackCollectionManager()->internalCollection()->database());
@@ -306,6 +481,7 @@ void WNextSong::refresh() {
     const QString playingName = m_pPlayingTrack ? m_pPlayingTrack->getInfo() : QString();
     std::vector<Candidate> candidates;
     int numSongs = 0;
+    int numReady = 0;
     while (query.next()) {
         ++numSongs;
         Candidate song;
@@ -322,8 +498,8 @@ void WNextSong::refresh() {
                 song.key = pTrack->getKey();
             }
         }
-        if (song.bpm <= 0 || song.key == mixxx::track::io::key::INVALID) {
-            m_notAnalyzed.append(song.id);
+        if (song.bpm > 0) {
+            ++numReady;
         }
         song.name = artist.isEmpty() ? title : artist + QStringLiteral(" - ") + title;
         if (song.bpm <= 0 || query.value(5).toBool() || m_played.contains(song.id) ||
@@ -334,16 +510,14 @@ void WNextSong::refresh() {
         candidates.push_back(std::move(song));
     }
 
-    m_pAnalyze->setVisible(!m_notAnalyzed.isEmpty());
-    m_pAnalyze->setText(m_notAnalyzed.size() == 1
-                    ? tr("Analyse 1 song")
-                    : tr("Analyse %1 songs").arg(m_notAnalyzed.size()));
     // Exactly as high as the rows, so that the track list keeps its space
     m_pList->setFixedHeight(m_pList->header()->sizeHint().height() +
             (m_pList->fontMetrics().height() + 4) * kRows + 4);
     QString status;
-    if (!m_pPlayingTrack) {
-        status = tr("Play a song to see what goes with it");
+    if (m_scanning) {
+        status = tr("Looking for songs and videos...");
+    } else if (!m_pPlayingTrack) {
+        status = tr("Play a song to see what goes with it. Ready: %1 of %2").arg(numReady).arg(numSongs);
     } else if (m_bpm <= 0) {
         status = tr("Waiting for the tempo of the playing song");
     } else {
@@ -352,6 +526,8 @@ void WNextSong::refresh() {
             status += tr(": this list is empty");
         } else if (candidates.empty()) {
             status += tr(": no unplayed songs left here");
+        } else {
+            status += tr(", from %1 of %2 songs").arg(numReady).arg(numSongs);
         }
     }
     m_pPlaying->setText(status);
@@ -365,11 +541,21 @@ void WNextSong::refresh() {
         }
         return std::abs(a.match.tempoChange) < std::abs(b.match.tempoChange);
     });
-    for (std::size_t i = 0; i < candidates.size() && i < kRows; ++i) {
-        const Candidate& song = candidates[i];
+    QSet<QString> shown;
+    for (const Candidate& song : candidates) {
+        if (shown.size() >= kMaxSuggestions || song.match.score <= 0) {
+            break;
+        }
+        // Many songs are there twice, for example as MP3 and as WAV
+        const QString name = song.name.toLower();
+        if (shown.contains(name)) {
+            continue;
+        }
+        shown.insert(name);
         auto* pItem = new QTreeWidgetItem(m_pList);
         pItem->setText(kMatch, matchText(song.match.score));
-        pItem->setText(kSong, song.name);
+        pItem->setText(kSong,
+                candilix::isVideoFile(song.path) ? tr("%1  [video]").arg(song.name) : song.name);
         pItem->setText(kBpm, QString::number(song.bpm, 'f', 1));
         pItem->setText(kKey, keyText(song.key));
         pItem->setText(kReason, reasonText(song.match));
@@ -424,15 +610,4 @@ void WNextSong::slotContextMenu(const QPoint& point) {
     menu.addSeparator();
     menu.addAction(tr("Play next in Automix"), this, [this, id] { playNextInAutomix(id); });
     menu.exec(m_pList->viewport()->mapToGlobal(point));
-}
-
-void WNextSong::slotAnalyze() {
-    QList<AnalyzerScheduledTrack> tracks;
-    for (const TrackId& id : std::as_const(m_notAnalyzed)) {
-        tracks.append(AnalyzerScheduledTrack(id));
-    }
-    if (!tracks.isEmpty()) {
-        emit m_pLibrary->analyzeTracks(tracks);
-        m_pAnalyze->setText(tr("Analysing..."));
-    }
 }

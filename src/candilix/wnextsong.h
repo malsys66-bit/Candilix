@@ -1,10 +1,12 @@
 #pragma once
 
+#include <QFile>
 #include <QSet>
 #include <QTimer>
 #include <QTreeWidget>
 #include <QWidget>
 
+#include "analyzer/trackanalysisscheduler.h"
 #include "preferences/usersettings.h"
 #include "track/track_decl.h"
 #include "track/trackid.h"
@@ -28,8 +30,9 @@ class NextSongList : public QTreeWidget {
     void startDrag(Qt::DropActions supportedActions) override;
 };
 
-/// Suggests songs from a playlist that go with the tempo and key of the
-/// playing deck.
+/// Suggests songs that go with the tempo and key of the playing deck, from all
+/// songs and videos in the library or from a playlist. Measures the tempo and
+/// key of all songs in the background.
 class WNextSong : public QWidget, public WBaseWidget {
     Q_OBJECT
   public:
@@ -37,6 +40,7 @@ class WNextSong : public QWidget, public WBaseWidget {
             UserSettingsPointer pConfig,
             Library* pLibrary,
             PlayerManager* pPlayerManager);
+    ~WNextSong() override;
 
     void installKeyboardFilter(QObject* pFilter);
 
@@ -44,10 +48,16 @@ class WNextSong : public QWidget, public WBaseWidget {
     void slotCheckDeck();
     void slotFillSources();
     void slotContextMenu(const QPoint& point);
-    void slotAnalyze();
+    void slotMeasureClicked();
+    void slotFillScanMenu();
 
   private:
     void refresh();
+    /// Measures all songs that have no tempo or key yet
+    void measure();
+    void measured(TrackId id);
+    void updateMeasureButton();
+    void addFolder(const QString& path);
     void load(const QTreeWidgetItem* pItem, int deck);
     void playNextInAutomix(TrackId id);
 
@@ -56,7 +66,8 @@ class WNextSong : public QWidget, public WBaseWidget {
     PlayerManager* const m_pPlayerManager;
     QLabel* m_pPlaying;
     QComboBox* m_pSource;
-    QPushButton* m_pAnalyze;
+    QPushButton* m_pMeasure;
+    QPushButton* m_pScan;
     NextSongList* m_pList;
     QTimer m_deckTimer;
     QTimer m_refreshTimer;
@@ -65,7 +76,13 @@ class WNextSong : public QWidget, public WBaseWidget {
     TrackPointer m_pPlayingTrack;
     double m_bpm = 0;
     int m_key = 0;
-    int m_ticksSinceRefresh = 0;
     QSet<TrackId> m_played;
-    QList<TrackId> m_notAnalyzed;
+
+    TrackAnalysisScheduler::Pointer m_pScheduler;
+    QTimer m_measureTimer;
+    QFile m_triedFile;
+    QSet<int> m_tried; // no tempo can be found in some files; try only once
+    int m_toMeasure = 0;
+    int m_numMeasured = 0;
+    bool m_scanning = false;
 };

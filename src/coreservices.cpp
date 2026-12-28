@@ -824,6 +824,7 @@ void CoreServices::finalize() {
     // that all modified track metadata of loaded tracks is saved.
     qDebug() << t.elapsed(false).debugMillisWithUnit() << "deleting PlayerManager";
     CLEAR_AND_CHECK_DELETED(m_pPlayerManager);
+    m_pCuePointsOn.reset();
 
     // Delete the library after the view so there are no dangling pointers to
     // the data models.
