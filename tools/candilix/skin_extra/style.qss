@@ -133,3 +133,7 @@ WFileExplorer QSplitter::handle:hover {
   background-color: #ff8c24;
   color: #17181d;
 }
+#VideoControls WVideoMenu {
+  padding: 2px 9px 2px 3px;
+  margin: 0px 1px;
+}
