@@ -235,8 +235,11 @@ void LibraryScanner::slotStartScan() {
     kLogger.debug() << "Recursively scanning library.";
 
     // Start scanning the library. This prepares insertion queries in TrackDAO
-    // (must be called before calling addTracksAdd) and begins a transaction.
-    m_trackDao.addTracksPrepare();
+    // (must be called before calling addTracksAdd). Every track is saved on its
+    // own. One transaction for the whole scan would lock the database for
+    // minutes in a big folder, and the window would freeze as soon as a song
+    // is loaded or dropped.
+    m_trackDao.addTracksPrepare(TrackDAO::AddTracksTransaction::EachTrack);
 
     // First Scan all known directories we have a hash for.
     // In a second stage, we scan all new directories. This guarantees,
@@ -415,8 +418,8 @@ void LibraryScanner::slotFinishUnhashedScan() {
         kLogger.debug() << "Recursive scanning interrupted by the user";
     }
 
-    // Finish adding the tracks -- rollback the transaction if the scan did not
-    // finish cleanly and the user did not cancel the transaction.
+    // Finish adding the tracks. They have been saved one by one, so tracks from
+    // an unfinished scan are kept and the next scan continues from there.
     m_trackDao.addTracksFinish(!m_scannerGlobal->shouldCancel() &&
                                !bScanFinishedCleanly);
 

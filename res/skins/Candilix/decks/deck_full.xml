@@ -1,5 +1,6 @@
 <Template>
   <WidgetGroup>
+    <DropGroup><Variable name="Group"/></DropGroup>
     <ObjectName>DeckContainer</ObjectName>
     <Layout>horizontal</Layout>
     <SizePolicy>me,min</SizePolicy>

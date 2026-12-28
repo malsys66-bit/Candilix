@@ -64,3 +64,8 @@ x = x.replace('config_key="[Skin],show_library_coverart">1<', 'config_key="[Skin
 mark = "    <!-- Library -->\n"; assert mark in x
 x = x.replace(mark, mark + '      <attribute persist="true" config_key="[Skin],show_explorer">1</attribute>\n      <attribute persist="true" config_key="[Skin],show_video">1</attribute>\n      <attribute persist="true" config_key="[Skin],show_next_song">1</attribute>\n', 1)
 p.write_text(x)
+
+# A song can be dropped anywhere on a deck, not only on the title and the waveform
+for n in ("deck_full.xml", "deck_compact.xml", "deck_mini.xml"):
+    q = D / "decks" / n; x = q.read_text(); assert "\n  <WidgetGroup>\n" in x
+    q.write_text(x.replace("\n  <WidgetGroup>\n", '\n  <WidgetGroup>\n    <DropGroup><Variable name="Group"/></DropGroup>\n', 1))

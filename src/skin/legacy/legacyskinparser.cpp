@@ -9,6 +9,7 @@
 #include <QtDebug>
 #include <QtGlobal>
 
+#include "candilix/wdeckdroparea.h"
 #include "candilix/wfileexplorer.h"
 #include "candilix/wnextsong.h"
 #include "candilix/wvideoscreen.h"
@@ -760,7 +761,23 @@ void LegacySkinParser::parseChildren(
 }
 
 QWidget* LegacySkinParser::parseWidgetGroup(const QDomElement& node) {
-    WWidgetGroup* pGroup = new WWidgetGroup(m_pParent);
+    WWidgetGroup* pGroup;
+    // Candilix: songs can be dropped anywhere on a group with a <DropGroup>
+    const QString dropGroup = m_pContext->selectString(node, "DropGroup");
+    if (dropGroup.isEmpty()) {
+        pGroup = new WWidgetGroup(m_pParent);
+    } else {
+        auto* pDropArea = new WDeckDropArea(m_pParent, m_pConfig, dropGroup);
+        connect(pDropArea,
+                &WDeckDropArea::trackDropped,
+                m_pPlayerManager,
+                &PlayerManager::slotLoadLocationToPlayerMaybePlay);
+        connect(pDropArea,
+                &WDeckDropArea::cloneDeck,
+                m_pPlayerManager,
+                &PlayerManager::slotCloneDeck);
+        pGroup = pDropArea;
+    }
     setupBaseWidget(node, pGroup);
     setupWidget(node, pGroup->toQWidget());
     pGroup->setup(node, *m_pContext);

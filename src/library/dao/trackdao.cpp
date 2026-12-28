@@ -237,10 +237,6 @@ QList<TrackId> TrackDAO::resolveTrackIds(
     }
 
     if (flags & ResolveTrackIdFlag::AddMissing) {
-        // Prepare to add tracks to the database.
-        // This also begins an SQL transaction.
-        addTracksPrepare();
-
         // Any tracks not already in the database need to be added.
         query.prepare("SELECT location FROM playlist_import "
                 "WHERE NOT EXISTS (SELECT location FROM track_locations "
@@ -249,14 +245,35 @@ QList<TrackId> TrackDAO::resolveTrackIds(
             LOG_FAILED_QUERY(query);
             DEBUG_ASSERT(!"Failed query");
         }
+        // Read all of them first: an unfinished query would keep the library
+        // scanner from writing.
+        QStringList missing;
         const int locationColumn = query.record().indexOf("location");
         while (query.next()) {
-            QString location = query.value(locationColumn).toString();
-            addTracksAddFile(location, true);
+            missing.append(query.value(locationColumn).toString());
+        }
+        query.finish();
+
+        const int total = static_cast<int>(missing.size());
+        bool cancel = false;
+        for (int done = 0; done < total && !cancel; ++done) {
+            if (!m_pQueryLibraryInsert) {
+                // Also needed again if a track was loaded in the meantime
+                addTracksPrepare(AddTracksTransaction::EachTrack);
+            }
+            addTracksAddFile(missing.at(done), true);
+            if (total > 1) {
+                emit progressAddingTracks(done + 1, total, &cancel);
+            }
+        }
+        if (cancel) {
+            emit progressAddingTracks(total, total, &cancel);
         }
 
         // Finish adding tracks to the database.
-        addTracksFinish();
+        if (m_pQueryLibraryInsert) {
+            addTracksFinish();
+        }
     }
 
     query.prepare(
@@ -397,7 +414,7 @@ void TrackDAO::slotDatabaseTracksRelocated(const QList<RelocatedTrack>& relocate
     }
 }
 
-void TrackDAO::addTracksPrepare() {
+void TrackDAO::addTracksPrepare(AddTracksTransaction transaction) {
     if (m_pQueryLibraryInsert || m_pQueryTrackLocationInsert ||
             m_pQueryLibrarySelect || m_pQueryTrackLocationSelect ||
             m_pTransaction) {
@@ -407,7 +424,10 @@ void TrackDAO::addTracksPrepare() {
         addTracksFinish(true);
     }
     // Start the transaction
-    m_pTransaction = std::make_unique<SqlTransaction>(m_database);
+    m_addTracksTransaction = transaction;
+    if (transaction == AddTracksTransaction::AllTracks) {
+        m_pTransaction = std::make_unique<SqlTransaction>(m_database);
+    }
 
     m_pQueryTrackLocationInsert = std::make_unique<QSqlQuery>(m_database);
     m_pQueryTrackLocationSelect = std::make_unique<QSqlQuery>(m_database);
@@ -932,7 +952,19 @@ TrackPointer TrackDAO::addTracksAddFile(
         // if parsing the metadata from file succeeded or failed.
     }
 
-    const TrackId newTrackId = addTracksAddTrack(pTrack, unremove);
+    TrackId newTrackId;
+    if (m_addTracksTransaction == AddTracksTransaction::EachTrack) {
+        // The database must be free again before the cache is locked below:
+        // another thread may hold the cache while it waits for the database.
+        SqlTransaction transaction(m_database);
+        newTrackId = addTracksAddTrack(pTrack, unremove);
+        if (newTrackId.isValid() && transaction && !transaction.commit()) {
+            m_tracksAddedSet.remove(newTrackId);
+            newTrackId = TrackId();
+        }
+    } else {
+        newTrackId = addTracksAddTrack(pTrack, unremove);
+    }
     if (!newTrackId.isValid()) {
         kLogger.warning() << "addTracksAddTrack:"
                           << "Failed to add track to database"

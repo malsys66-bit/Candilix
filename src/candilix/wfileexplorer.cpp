@@ -9,6 +9,8 @@
 #include <QLineEdit>
 #include <QMenu>
 #include <QMimeData>
+#include <QProgressDialog>
+#include <QSet>
 #include <QSplitter>
 #include <QStandardPaths>
 #include <QStyle>
@@ -19,6 +21,7 @@
 #include "candilix/karaokefiles.h"
 #include "control/controlobject.h"
 #include "library/dao/playlistdao.h"
+#include "library/dao/trackdao.h"
 #include "library/library.h"
 #include "library/trackcollection.h"
 #include "library/trackcollectionmanager.h"
@@ -46,17 +49,20 @@ bool isPlayable(const QString& path) {
 QStringList FileTreeView::selectedTracks() const {
     const auto* pModel = qobject_cast<const QFileSystemModel*>(model());
     QStringList files;
+    QSet<QString> known;
     if (!pModel || !selectionModel()) {
         return files;
     }
-    const auto add = [&files](const QString& path) {
+    const auto add = [&files, &known](const QString& path) {
         // An MP3+G song is two files; dragging both must add it only once
         if (path.endsWith(QStringLiteral(".cdg"), Qt::CaseInsensitive)) {
             const QString audio = candilix::resolveKaraoke(path);
-            if (!audio.isEmpty() && !files.contains(audio)) {
+            if (!audio.isEmpty() && !known.contains(audio)) {
+                known.insert(audio);
                 files.append(audio);
             }
-        } else if (isPlayable(path) && !files.contains(path)) {
+        } else if (isPlayable(path) && !known.contains(path)) {
+            known.insert(path);
             files.append(path);
         }
     };
@@ -144,6 +150,14 @@ WFileExplorer::WFileExplorer(QWidget* pParent,
     addPlace(pPlacesMenu, QStandardPaths::MoviesLocation, tr("Videos"));
     pPlaces->setMenu(pPlacesMenu);
     m_pAddress->setPlaceholderText(tr("Folder"));
+
+    // Reading many new songs takes a while. Show how far it is, and keep the
+    // window alive meanwhile.
+    connect(&pLibrary->trackCollectionManager()->internalCollection()->getTrackDAO(),
+            &TrackDAO::progressAddingTracks,
+            this,
+            &WFileExplorer::slotAddingTracks,
+            Qt::DirectConnection);
     pBar->addWidget(pUp);
     pBar->addWidget(m_pAddress, 1);
     pBar->addWidget(pPlaces);
@@ -292,6 +306,27 @@ void WFileExplorer::addToPlaylist(const QStringList& paths, int playlistId) {
         playlists.addTracksToAutoDJQueue(ids, PlaylistDAO::AutoDJSendLoc::BOTTOM);
     } else {
         playlists.appendTracksToPlaylist(ids, playlistId);
+    }
+}
+
+void WFileExplorer::slotAddingTracks(int done, int total, bool* pCancel) {
+    if (done >= total) {
+        delete m_pAdding;
+        return;
+    }
+    if (!m_pAdding) {
+        m_pAdding = new QProgressDialog(
+                tr("Adding songs to the library..."), tr("Stop"), 0, total, window());
+        m_pAdding->setWindowTitle(tr("Adding songs"));
+        m_pAdding->setWindowModality(Qt::WindowModal);
+        m_pAdding->setMinimumDuration(700);
+        m_pAdding->setAutoReset(false);
+        m_pAdding->setAutoClose(false);
+    }
+    // This also lets the window redraw
+    m_pAdding->setValue(done);
+    if (m_pAdding && m_pAdding->wasCanceled()) {
+        *pCancel = true;
     }
 }
 

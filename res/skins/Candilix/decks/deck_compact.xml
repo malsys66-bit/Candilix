@@ -1,5 +1,6 @@
 <Template>
   <WidgetGroup>
+    <DropGroup><Variable name="Group"/></DropGroup>
     <Layout>horizontal</Layout>
     <SizePolicy>me,min</SizePolicy>
     <Children>

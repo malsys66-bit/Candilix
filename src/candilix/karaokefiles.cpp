@@ -157,6 +157,11 @@ QString findSibling(const QString& path, const QStringList& suffixes) {
             return candidate;
         }
     }
+#ifdef Q_OS_WIN
+    // Windows ignores upper and lower case by itself. Listing the folder for
+    // every file would be slow in a folder with thousands of songs.
+    return {};
+#else
     QStringList filters;
     for (const QString& suffix : suffixes) {
         filters.append(QStringLiteral("*.") + suffix);
@@ -168,6 +173,7 @@ QString findSibling(const QString& path, const QStringList& suffixes) {
         }
     }
     return {};
+#endif
 }
 
 QString resolveZip(const QString& path) {

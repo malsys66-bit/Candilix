@@ -2,6 +2,7 @@
   <SetVariable name="BtnType"><Variable name="TopRegion_BtnType"/></SetVariable>
 
   <WidgetGroup>
+    <DropGroup><Variable name="Group"/></DropGroup>
     <Layout>horizontal</Layout>
     <SizePolicy>me,min</SizePolicy>
     <Children>

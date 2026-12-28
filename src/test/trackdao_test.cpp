@@ -156,3 +156,49 @@ TEST_F(TrackDAOTest, deletingHistoryPlaylistsUpdatesPlayCounter) {
     ASSERT_TRUE(query.next());
     EXPECT_EQ(0, query.value(0).toInt());
 }
+
+TEST_F(TrackDAOTest, addingEachTrackLeavesDatabaseFree) {
+    // A library scan takes minutes in a big folder. It must not keep a
+    // transaction open meanwhile, or the window freezes when a song is loaded.
+    TrackDAO& trackDAO = internalCollection()->getTrackDAO();
+    const QDir folder = getTestDir().filePath(QStringLiteral("id3-test-data"));
+    QSqlDatabase database = dbConnection();
+
+    trackDAO.addTracksPrepare(TrackDAO::AddTracksTransaction::EachTrack);
+    const QStringList names = {
+            QStringLiteral("cover-test-jpg.mp3"), QStringLiteral("cover-test-png.mp3")};
+    for (const QString& name : names) {
+        const TrackPointer pTrack = trackDAO.addTracksAddFile(folder.filePath(name), false);
+        ASSERT_TRUE(pTrack);
+        EXPECT_TRUE(pTrack->getId().isValid());
+        // Fails while another transaction is open
+        EXPECT_TRUE(database.transaction());
+        EXPECT_TRUE(database.rollback());
+    }
+    // Saved tracks stay, also when the scan did not finish
+    trackDAO.addTracksFinish(true);
+    EXPECT_EQ(2, trackDAO.getAllTrackLocations().size());
+}
+
+TEST_F(TrackDAOTest, addingDroppedFilesCanBeStopped) {
+    TrackDAO& trackDAO = internalCollection()->getTrackDAO();
+    const QDir folder = getTestDir().filePath(QStringLiteral("id3-test-data"));
+    const QList<QUrl> urls = {
+            QUrl::fromLocalFile(folder.filePath(QStringLiteral("cover-test-jpg.mp3"))),
+            QUrl::fromLocalFile(folder.filePath(QStringLiteral("cover-test-png.mp3"))),
+            QUrl::fromLocalFile(folder.filePath(QStringLiteral("artist.mp3")))};
+    QList<int> steps;
+    const auto connection = QObject::connect(&trackDAO,
+            &TrackDAO::progressAddingTracks,
+            &trackDAO,
+            [&](int done, int total, bool* pCancel) {
+                EXPECT_EQ(3, total);
+                steps.append(done);
+                *pCancel = done == 2;
+            });
+    EXPECT_EQ(2, trackDAO.resolveTrackIds(urls, TrackDAO::ResolveTrackIdFlag::AddMissing).size());
+    EXPECT_EQ((QList<int>{1, 2, 3}), steps);
+    QObject::disconnect(connection);
+    // The rest is added next time
+    EXPECT_EQ(3, trackDAO.resolveTrackIds(urls, TrackDAO::ResolveTrackIdFlag::AddMissing).size());
+}

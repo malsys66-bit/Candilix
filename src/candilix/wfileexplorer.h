@@ -2,6 +2,7 @@
 
 #include <QFileIconProvider>
 #include <QFileSystemModel>
+#include <QPointer>
 #include <QStringList>
 #include <QTreeView>
 #include <QWidget>
@@ -13,6 +14,7 @@ class Library;
 class PlayerManager;
 class QLineEdit;
 class QMenu;
+class QProgressDialog;
 class QToolButton;
 
 /// A tree or list of files whose items can be dragged to decks and playlists.
@@ -47,6 +49,7 @@ class WFileExplorer : public QWidget, public WBaseWidget {
   private slots:
     void slotOpen(const QModelIndex& index);
     void slotContextMenu(const QPoint& point);
+    void slotAddingTracks(int done, int total, bool* pCancel);
 
   private:
     void openFolder(const QString& path, bool selectInTree = true);
@@ -63,4 +66,5 @@ class WFileExplorer : public QWidget, public WBaseWidget {
     FileTreeView* m_pFolderView;
     FileTreeView* m_pFileView;
     QString m_path;
+    QPointer<QProgressDialog> m_pAdding;
 };

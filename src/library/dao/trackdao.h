@@ -118,6 +118,9 @@ class TrackDAO : public QObject, public virtual DAO, public virtual GlobalTrackC
 
     void progressVerifyTracksOutside(const QString& path);
     void progressCoverArt(const QString& file);
+    // Files that were dropped or pasted are being added. Connect directly;
+    // set *pCancel to stop after the current file. done == total: finished.
+    void progressAddingTracks(int done, int total, bool* pCancel);
     void forceModelUpdate();
     void removeTrackRows(const QSet<TrackId>& trackIds);
 
@@ -132,6 +135,7 @@ class TrackDAO : public QObject, public virtual DAO, public virtual GlobalTrackC
   private:
     friend class LibraryScanner;
     friend class TrackCollection;
+    FRIEND_TEST(TrackDAOTest, addingEachTrackLeavesDatabaseFree);
     friend class TrackAnalysisScheduler;
     FRIEND_TEST(TrackDAOTest, markTrackLocationsAsVerifiedRecoversPresentFilesOnly);
 
@@ -155,7 +159,16 @@ class TrackDAO : public QObject, public virtual DAO, public virtual GlobalTrackC
             const TrackRef& trackRef,
             bool* pAlreadyInLibrary = nullptr);
 
-    void addTracksPrepare();
+    // One long transaction is quick, but it keeps every other connection from
+    // writing until addTracksFinish(). EachTrack saves the tracks one by one and
+    // never holds the database while a file is being read, which keeps the
+    // window responsive when many files are added.
+    enum class AddTracksTransaction {
+        AllTracks,
+        EachTrack,
+    };
+    void addTracksPrepare(
+            AddTracksTransaction transaction = AddTracksTransaction::AllTracks);
     TrackId addTracksAddTrack(
             const TrackPointer& pTrack,
             bool unremove);
@@ -210,6 +223,7 @@ class TrackDAO : public QObject, public virtual DAO, public virtual GlobalTrackC
     std::unique_ptr<QSqlQuery> m_pQueryLibraryUpdate;
     std::unique_ptr<QSqlQuery> m_pQueryLibrarySelect;
     std::unique_ptr<SqlTransaction> m_pTransaction;
+    AddTracksTransaction m_addTracksTransaction{AddTracksTransaction::AllTracks};
     int m_trackLocationIdColumn;
     int m_queryLibraryIdColumn;
     int m_queryLibraryMixxxDeletedColumn;
