@@ -520,8 +520,8 @@ void drawText(QPainter* pPainter, const QSize& size, const Message& message) {
     const QString headline = look.capitals ? message.headline.toUpper() : message.headline;
 
     QFont font(look.font);
-    QFont small(QStringLiteral("Open Sans"));
-    small.setWeight(QFont::DemiBold);
+    QFont lineFont(QStringLiteral("Open Sans"));
+    lineFont.setWeight(QFont::DemiBold);
     double scale = 1;
     std::unique_ptr<QTextLayout> pHeadline;
     std::unique_ptr<QTextLayout> pLine;
@@ -532,9 +532,9 @@ void drawText(QPainter* pPainter, const QSize& size, const Message& message) {
     // Smaller until everything fits and no single word is wider than the room
     for (int attempt = 0; attempt < 30; ++attempt, scale *= 0.92) {
         font.setPixelSize(qMax(4, qRound(h * look.size * scale)));
-        small.setPixelSize(qMax(4, qRound(h * 0.062 * qMin(1.0, scale * 1.25))));
+        lineFont.setPixelSize(qMax(4, qRound(h * 0.062 * qMin(1.0, scale * 1.25))));
         pHeadline = std::make_unique<QTextLayout>(headline, font);
-        pLine = std::make_unique<QTextLayout>(message.line, small);
+        pLine = std::make_unique<QTextLayout>(message.line, lineFont);
         headlineHeight = headline.isEmpty() ? 0 : layoutText(pHeadline.get(), width, 0.95);
         lineHeight = message.line.isEmpty() ? 0 : layoutText(pLine.get(), width, 1.05);
         double widest = 0;
@@ -649,10 +649,10 @@ void drawMoving(QPainter* pPainter, const QSizeF& size, Occasion occasion, doubl
             pPainter->setPen(QPen(colour, h * 0.0035, Qt::SolidLine, Qt::RoundCap));
             for (int i = 0; i < 34; ++i) {
                 const double angle = i * 2 * M_PI / 34;
-                const double far = reach * (i % 2 ? 1 : 0.65);
+                const double length = reach * (i % 2 ? 1 : 0.65);
                 const QPointF way(std::cos(angle), std::sin(angle));
                 const QPointF fall(0, h * 0.06 * age * age);
-                pPainter->drawLine(centre + way * far * 0.82 + fall, centre + way * far + fall);
+                pPainter->drawLine(centre + way * length * 0.82 + fall, centre + way * length + fall);
             }
         }
         break;
