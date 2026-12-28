@@ -10,6 +10,8 @@ namespace candilix {
 /// Draws the pictures of a CD+G karaoke file (.cdg) for any point in time.
 class CdgDecoder {
   public:
+    static constexpr int kVisibleWidth = 288;
+    static constexpr int kVisibleHeight = 192;
     bool load(const QString& path);
     /// Returns true if the picture changed since the last call.
     bool seek(double seconds);

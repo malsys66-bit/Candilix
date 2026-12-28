@@ -8,6 +8,7 @@
 #include <QThread>
 #include <QTimer>
 #include <QWaitCondition>
+#include <atomic>
 #include <memory>
 #include <vector>
 
@@ -24,7 +25,8 @@ namespace candilix {
 
 class VideoOutputWindow;
 
-/// Decodes one video in the background and follows the time of its deck.
+/// Draws the video or the karaoke lyrics of one song in the background and
+/// follows the time of its deck. Ends by itself if the song has no pictures.
 class VideoThread : public QThread {
     Q_OBJECT
   public:
@@ -35,6 +37,13 @@ class VideoThread : public QThread {
     /// The newest picture, and the same picture made small for the preview.
     void images(QImage* pFull, QImage* pPreview) const;
 
+    /// Lyrics are made in the size in which they are shown, so that the window
+    /// doesn't have to enlarge them. An empty size: not shown there.
+    void setLyricsSize(bool preview, const QSize& size);
+    bool isKaraoke() const {
+        return m_isKaraoke;
+    }
+
   signals:
     void newImage();
 
@@ -42,7 +51,12 @@ class VideoThread : public QThread {
     void run() override;
 
   private:
+    void runVideo();
+    void runKaraoke(CdgDecoder* pDecoder);
+
     const QString m_path;
+    std::atomic<bool> m_isKaraoke = false;
+    QSize m_sizes[2]; // full, preview
     mutable QMutex m_mutex;
     QWaitCondition m_changed;
     double m_time = 0;
@@ -96,8 +110,6 @@ class VideoEngine : public QObject {
         bool loaded = false;
         QString title;
         std::unique_ptr<VideoThread> pVideo;
-        std::unique_ptr<CdgDecoder> pCdg;
-        QImage cdgImage;
         double weight = 0;
     };
 

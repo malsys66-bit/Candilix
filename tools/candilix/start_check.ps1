@@ -18,6 +18,11 @@ try { Set-DisplayResolution -Width 1920 -Height 1080 -Force } catch { Write-Outp
 $settings = Join-Path $env:RUNNER_TEMP "settings"
 New-Item -ItemType Directory $settings | Out-Null
 $media = (Resolve-Path "tools/candilix/test").Path
+# A large karaoke folder is open on the left. It must not freeze the window.
+$karaoke = Join-Path $env:RUNNER_TEMP "karaoke songs"
+New-Item -ItemType Directory $karaoke | Out-Null
+$bytes = New-Object byte[] 30000
+for ($i = 1; $i -le 5000; $i++) { [IO.File]::WriteAllBytes("$karaoke\Song $i.cdg", $bytes); [IO.File]::WriteAllBytes("$karaoke\Song $i.mp3", $bytes) }
 @"
 [Config]
 Version 2.5.7
@@ -25,7 +30,7 @@ hide_menubar 0
 show_menubar_hint 0
 
 [Candilix]
-explorer_path $($media -replace '\\','/')
+explorer_path $($karaoke -replace '\\','/')
 "@ | Set-Content "$settings/mixxx.cfg"
 
 $env:CANDILIX_TEST_FREEZE = "9"
@@ -40,7 +45,7 @@ for ($i = 0; $i -lt 45; $i++) {
     if ($title -match "library directory|Browse|Select Folder") { [Windows.Forms.SendKeys]::SendWait("{ESC}") }
     # Build machines have no sound card and no graphics card
     elseif ($title -match "Sound|Output Devices|OpenGL|Direct Rendering") { [Windows.Forms.SendKeys]::SendWait("{ENTER}") }
-    if ((Test-Path $log) -and (Select-String -Path $log -Pattern "shows video from" -Quiet)) { break }
+    if ((Test-Path $log) -and (Select-String -Path $log -Pattern "Shows video from" -Quiet)) { break }
 }
 Start-Sleep 12
 $p.Refresh()
@@ -62,9 +67,13 @@ $report = "$settings/freeze.txt"
 for ($i = 0; $i -lt 30 -and -not ((Test-Path $report) -and (Select-String -Path $report -Pattern "Responding again" -Quiet)); $i++) { Start-Sleep 1 }
 if (Test-Path $report) { & "$PSScriptRoot/freeze_symbols.ps1" $report } else { throw "No report about the frozen window" }
 
+$frozen = @(Select-String -Path $report -Pattern "not responded for 6 s").Count
+Write-Output "Times frozen: $frozen (1 is the test)"
+if ($frozen -ne 1) { throw "The window froze" }
+
 Get-Content $log | Select-String "Karaoke|Video|Skin|Warning|Critical" | ForEach-Object { $_.Line } | Select-Object -First 80
 if ($p.HasExited) { throw "Candilix DJ closed by itself, code $($p.ExitCode)" }
-foreach ($need in "shows karaoke lyrics from", "shows video from") {
+foreach ($need in "Shows karaoke lyrics from", "Shows video from") {
     if (-not (Select-String -Path $log -Pattern $need -Quiet)) { throw "Not in the log: $need" }
 }
 if (Select-String -Path $log -Pattern "No pictures in" -Quiet) { throw "The video could not be read" }

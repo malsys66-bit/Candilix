@@ -1,7 +1,6 @@
 #pragma once
 
 #include <QFileIconProvider>
-#include <QFileSystemModel>
 #include <QPointer>
 #include <QStandardItemModel>
 #include <QStringList>
@@ -9,6 +8,7 @@
 #include <QWidget>
 
 #include "candilix/filesearch.h"
+#include "candilix/foldermodels.h"
 #include "preferences/usersettings.h"
 #include "widget/wbasewidget.h"
 
@@ -69,8 +69,8 @@ class WFileExplorer : public QWidget, public WBaseWidget {
     Library* const m_pLibrary;
     PlayerManager* const m_pPlayerManager;
     QFileIconProvider m_icons;
-    QFileSystemModel m_folders;
-    QFileSystemModel m_files;
+    candilix::FolderTreeModel m_folders;
+    candilix::FileListModel m_files;
     QLineEdit* m_pAddress;
     FileTreeView* m_pFolderView;
     FileTreeView* m_pFileView;
@@ -82,6 +82,9 @@ class WFileExplorer : public QWidget, public WBaseWidget {
     QStandardItemModel m_found;
     QPointer<candilix::FileSearch> m_pRunning;
     QString m_path;
+    QStringList m_selected;
+    int m_scroll{0};
+    bool m_opened{false}; // a folder was opened by the user
     QPointer<QProgressDialog> m_pAdding;
     bool m_fillingAutomix{false};
 };

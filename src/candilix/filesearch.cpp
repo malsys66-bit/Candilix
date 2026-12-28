@@ -72,14 +72,29 @@ void FileSearch::run() {
 QStringList gatherTracks(QWidget* pParent, const QStringList& paths, int maxFiles) {
     QStringList files;
     QSet<QString> known;
-    const auto add = [&files, &known](const QString& path) {
+    // Names without the ending, of all songs that are at hand
+    QSet<QString> songNames;
+    const auto remember = [&songNames](const QStringList& paths) {
+        for (const QString& path : paths) {
+            if (!isKaraokeContainer(path) && isPlayable(path)) {
+                songNames.insert(path.left(path.lastIndexOf(QLatin1Char('.'))).toLower());
+            }
+        }
+    };
+    remember(paths);
+    const auto add = [&files, &known, &songNames](const QString& path, bool alone) {
         if (!isPlayable(path)) {
             return;
         }
-        // An MP3+G song is two files; dragging both must add it only once
-        const QString song = path.endsWith(QStringLiteral(".cdg"), Qt::CaseInsensitive)
-                ? resolveKaraoke(path)
-                : path;
+        // An MP3+G song is two files; dragging both must add it only once.
+        // Look on the drive only if the sound file isn't among the others.
+        QString song = path;
+        if (path.endsWith(QStringLiteral(".cdg"), Qt::CaseInsensitive)) {
+            if (!alone || songNames.contains(path.chopped(4).toLower())) {
+                return;
+            }
+            song = resolveKaraoke(path);
+        }
         if (!song.isEmpty() && !known.contains(song)) {
             known.insert(song);
             files.append(song);
@@ -95,7 +110,7 @@ QStringList gatherTracks(QWidget* pParent, const QStringList& paths, int maxFile
             break;
         }
         if (isPlayable(path)) {
-            add(path);
+            add(path, true);
             continue;
         }
         if (!QFileInfo(path).isDir()) {
@@ -144,7 +159,7 @@ QStringList gatherTracks(QWidget* pParent, const QStringList& paths, int maxFile
         }
         inFolder.sort(Qt::CaseInsensitive);
         for (const QString& file : std::as_const(inFolder)) {
-            add(file);
+            add(file, false);
         }
     }
     delete pDialog;

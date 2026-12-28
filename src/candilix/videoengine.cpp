@@ -1,6 +1,7 @@
 #include "candilix/videoengine.h"
 
 #include <QApplication>
+#include <QElapsedTimer>
 #include <QFontMetrics>
 #include <QIcon>
 #include <QPainter>
@@ -24,6 +25,8 @@ namespace {
 const mixxx::Logger kLogger("Video");
 constexpr int kNumDecks = 4;
 constexpr int kTickMillis = 16;
+// Lyrics change up to 300 times a second. Nobody can see that.
+constexpr int kLyricsMillis = 40;
 constexpr QSize kPreviewSize(800, 450);
 const ConfigKey kScreenKey("[Candilix]", "video_screen");
 const QColor kBackground(0x10, 0x11, 0x16);
@@ -63,7 +66,85 @@ void VideoThread::images(QImage* pFull, QImage* pPreview) const {
     }
 }
 
+void VideoThread::setLyricsSize(bool preview, const QSize& size) {
+    const QMutexLocker lock(&m_mutex);
+    if (m_sizes[preview] != size) {
+        m_sizes[preview] = size;
+        if (m_isKaraoke && !size.isEmpty()) {
+            m_timeChanged = true;
+            m_changed.wakeAll();
+        }
+    }
+}
+
 void VideoThread::run() {
+    const QString cdgPath = findCdg(m_path);
+    if (!cdgPath.isEmpty()) {
+        CdgDecoder decoder;
+        if (decoder.load(cdgPath)) {
+            kLogger.info() << "Shows karaoke lyrics from" << cdgPath;
+            runKaraoke(&decoder);
+            return;
+        }
+    }
+    if (isVideoFile(m_path)) {
+        kLogger.info() << "Shows video from" << m_path;
+        runVideo();
+    }
+}
+
+void VideoThread::runKaraoke(CdgDecoder* pDecoder) {
+    m_isKaraoke = true;
+    QSize drawn[2];
+    bool changed = true;
+    QElapsedTimer sinceImage;
+    while (true) {
+        double time;
+        QSize sizes[2];
+        {
+            QMutexLocker lock(&m_mutex);
+            while (!m_quit && !m_timeChanged) {
+                const qint64 left = sinceImage.isValid()
+                        ? kLyricsMillis - sinceImage.elapsed()
+                        : 0;
+                if (!changed) {
+                    m_changed.wait(&m_mutex);
+                } else if (left <= 0 || !m_changed.wait(&m_mutex, static_cast<unsigned long>(left))) {
+                    break;
+                }
+            }
+            if (m_quit) {
+                return;
+            }
+            time = m_time;
+            m_timeChanged = false;
+            sizes[0] = m_sizes[0];
+            sizes[1] = m_sizes[1];
+        }
+        changed = pDecoder->seek(time) || changed || sizes[0] != drawn[0] || sizes[1] != drawn[1];
+        if (!changed || (sinceImage.isValid() && sinceImage.elapsed() < kLyricsMillis)) {
+            continue;
+        }
+        const QImage small = pDecoder->image();
+        QImage made[2];
+        for (int i = 0; i < 2; ++i) {
+            made[i] = sizes[i].isEmpty()
+                    ? small
+                    : small.scaled(sizes[i], Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
+            drawn[i] = sizes[i];
+        }
+        {
+            const QMutexLocker lock(&m_mutex);
+            m_full = made[0];
+            m_preview = made[1];
+        }
+        changed = false;
+        sinceImage.start();
+        emit newImage();
+    }
+}
+
+void VideoThread::runVideo() {
     const auto pDecoder = VideoDecoder::open(m_path);
     if (!pDecoder) {
         kLogger.info() << "No pictures in" << m_path;
@@ -168,8 +249,6 @@ void VideoEngine::slotTrackChanged(const QString& group, TrackPointer pTrack) {
             continue;
         }
         pDeck->pVideo.reset();
-        pDeck->pCdg.reset();
-        pDeck->cdgImage = QImage();
         pDeck->title.clear();
         pDeck->loaded = pTrack != nullptr;
         if (pTrack) {
@@ -180,24 +259,11 @@ void VideoEngine::slotTrackChanged(const QString& group, TrackPointer pTrack) {
             return;
         }
         pDeck->title = pTrack->getInfo();
-        const QString path = pTrack->getLocation();
-        const QString cdgPath = findCdg(path);
-        if (!cdgPath.isEmpty()) {
-            auto pCdg = std::make_unique<CdgDecoder>();
-            if (pCdg->load(cdgPath)) {
-                kLogger.info() << group << "shows karaoke lyrics from" << cdgPath;
-                pDeck->pCdg = std::move(pCdg);
-                return;
-            }
-        }
-        if (isVideoFile(path)) {
-            kLogger.info() << group << "shows video from" << path;
-            pDeck->pVideo = std::make_unique<VideoThread>(path);
-            connect(pDeck->pVideo.get(), &VideoThread::newImage, this, [this] {
-                m_newImage = true;
-            });
-            pDeck->pVideo->start(QThread::LowPriority);
-        }
+        pDeck->pVideo = std::make_unique<VideoThread>(pTrack->getLocation());
+        connect(pDeck->pVideo.get(), &VideoThread::newImage, this, [this] {
+            m_newImage = true;
+        });
+        pDeck->pVideo->start(QThread::LowPriority);
         return;
     }
 }
@@ -234,7 +300,7 @@ void VideoEngine::slotTick() {
             pDeck->weight = weight;
             m_newImage = true;
         }
-        if (!pDeck->pVideo && !pDeck->pCdg) {
+        if (!pDeck->pVideo) {
             continue;
         }
         const double rate = pDeck->sampleRate.get();
@@ -243,12 +309,7 @@ void VideoEngine::slotTick() {
         }
         const double seconds =
                 qMax(0.0, pDeck->position.get()) * pDeck->samples.get() / 2 / rate;
-        if (pDeck->pVideo) {
-            pDeck->pVideo->setTime(seconds);
-        } else if (pDeck->pCdg->seek(seconds) || pDeck->cdgImage.isNull()) {
-            pDeck->cdgImage = pDeck->pCdg->image();
-            m_newImage = true;
-        }
+        pDeck->pVideo->setTime(seconds);
     }
     if (std::exchange(m_newImage, false)) {
         emit updated();
@@ -276,22 +337,27 @@ void VideoEngine::paint(QPainter* pPainter, const QRect& rect, bool preview) con
 
 void VideoEngine::paintDeck(
         QPainter* pPainter, const QRect& rect, const Deck& deck, bool preview) const {
-    QImage image = deck.cdgImage;
-    QSizeF shape(image.size());
+    QImage image;
     if (deck.pVideo) {
         deck.pVideo->images(preview ? nullptr : &image, preview ? &image : nullptr);
-        shape = image.size();
     }
     if (image.isNull()) {
         paintIdle(pPainter, rect, deck.title);
         return;
     }
-    if (shape.width() != rect.width() || shape.height() != rect.height()) {
-        pPainter->fillRect(rect, deck.pCdg ? QColor(image.pixel(0, 0)) : QColor(Qt::black));
-    }
+    const bool karaoke = deck.pVideo->isKaraoke();
+    // Lyrics may already have been made to fit, so their own shape is used
+    QSize shape = karaoke ? QSize(CdgDecoder::kVisibleWidth, CdgDecoder::kVisibleHeight)
+                          : image.size();
     shape.scale(rect.size(), Qt::KeepAspectRatio);
-    QRectF target(QPointF(0, 0), shape);
-    target.moveCenter(QRectF(rect).center());
+    if (shape != rect.size()) {
+        pPainter->fillRect(rect, karaoke ? QColor(image.pixel(0, 0)) : QColor(Qt::black));
+    }
+    QRect target(QPoint(0, 0), shape);
+    target.moveCenter(rect.center());
+    if (karaoke) {
+        deck.pVideo->setLyricsSize(preview, shape * pPainter->device()->devicePixelRatioF());
+    }
     pPainter->drawImage(target, image);
 }
 
@@ -383,6 +449,11 @@ void VideoEngine::updateOutputWindow() {
         m_pWindow->showOn(outputScreen());
     } else if (m_pWindow) {
         m_pWindow->hide();
+        for (const auto& pDeck : m_decks) {
+            if (pDeck->pVideo) {
+                pDeck->pVideo->setLyricsSize(false, QSize());
+            }
+        }
     }
     emit outputChanged();
 }

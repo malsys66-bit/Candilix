@@ -1,5 +1,7 @@
 #include "mixer/playermanager.h"
 
+#include <QFutureWatcher>
+#include <QtConcurrentRun>
 #include <QRegularExpression>
 
 #include "audio/types.h"
@@ -659,12 +661,24 @@ void PlayerManager::slotLoadLocationToPlayer(
         const QString& location, const QString& group, bool play) {
     // The library will get the track and then signal back to us to load the
     // track via slotLoadTrackToPlayer.
-    const QString audio = candilix::resolveKaraoke(location);
-    if (audio.isEmpty()) {
-        qWarning() << "No karaoke song found in" << location;
+    // A newer song for the same deck must not be replaced by an older one
+    const int turn = ++m_loadTurns[group];
+    if (!candilix::isKaraokeContainer(location)) {
+        emit loadLocationToPlayer(location, group, play);
         return;
     }
-    emit loadLocationToPlayer(audio, group, play);
+    // Unpacking a zip takes a moment, and the window must not wait for it
+    auto* pWatcher = new QFutureWatcher<QString>(this);
+    connect(pWatcher, &QFutureWatcher<QString>::finished, this, [=, this] {
+        pWatcher->deleteLater();
+        const QString audio = pWatcher->result();
+        if (audio.isEmpty()) {
+            qWarning() << "No karaoke song found in" << location;
+        } else if (m_loadTurns.value(group) == turn) {
+            emit loadLocationToPlayer(audio, group, play);
+        }
+    });
+    pWatcher->setFuture(QtConcurrent::run([location] { return candilix::resolveKaraoke(location); }));
 }
 
 void PlayerManager::slotLoadLocationToPlayerMaybePlay(

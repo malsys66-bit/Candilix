@@ -4,6 +4,7 @@
 
 #include <QList>
 #include <QMap>
+#include <QHash>
 #include <QObject>
 
 #include "analyzer/trackanalysisscheduler.h"
@@ -261,6 +262,7 @@ class PlayerManager : public PlayerManagerInterface {
 
     PerformanceTimer m_cloneTimer;
     QString m_lastLoadedPlayer;
+    QHash<QString, int> m_loadTurns;
 
     UserSettingsPointer m_pConfig;
     Library* m_pLibrary;
