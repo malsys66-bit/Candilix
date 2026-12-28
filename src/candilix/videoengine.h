@@ -145,6 +145,13 @@ class VideoEngine : public QObject {
         QString artist;
         std::unique_ptr<VideoThread> pVideo;
         double weight = 0;
+        // The deck tells its position only about 15 times a second. Between
+        // that, the time is worked out, or pictures would not move smoothly.
+        double lastSeconds = 0;
+        double shownSeconds = 0;
+        QElapsedTimer sincePosition;
+        double smoothSeconds(double seconds, double rate);
+        PollingControlProxy rateRatio;
     };
 
     void updateOutputWindow();

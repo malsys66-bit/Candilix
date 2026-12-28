@@ -141,6 +141,10 @@ SongParts findParts(const SongSound& sound) {
     return parts;
 }
 
+double silentStart(const MixSide& next) {
+    return next.fromZero ? std::min(next.parts.start, 8.0) : 0;
+}
+
 MixPlan planMix(const MixSide& playing, const MixSide& next) {
     MixPlan plan;
     const SongParts& a = playing.parts;
@@ -196,7 +200,7 @@ MixPlan planMix(const MixSide& playing, const MixSide& next) {
     if (next.fromZero) {
         plan.in = 0;
         // Silence before the song should pass while the other one still plays
-        plan.out = std::max(a.start, plan.out - std::min(b.start, 8.0));
+        plan.out = std::max(a.start, plan.out - silentStart(next));
     } else {
         // The next song gets going just when the other one is gone
         plan.in = std::max(b.start, b.bodyStart - plan.bars * b.bar);

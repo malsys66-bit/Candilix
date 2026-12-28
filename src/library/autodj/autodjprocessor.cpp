@@ -1632,6 +1632,11 @@ bool AutoDJProcessor::planSmartMix(
     const double fromRate = pFromDeck->rateRatio();
     const double toRate = pToDeck->rateRatio();
     const double now = getEndSecond(pFromDeck) * fromRate * pFromDeck->playPosition();
+    const double toCued = getEndSecond(pToDeck) * toRate * pToDeck->playPosition();
+    if (next.fromZero && !seekToStartPoint && toCued > next.parts.start) {
+        // Cued by hand, so there is no silent start to wait for
+        plan.out += candilix::silentStart(next);
+    }
     if (now > plan.out) {
         // Too late for the best place, so take the next bar
         const double bar = playing.parts.bar;

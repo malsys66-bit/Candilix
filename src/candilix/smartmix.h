@@ -50,6 +50,9 @@ struct MixSide {
     bool fromZero = false; // start at 0:00
 };
 
+/// Seconds of silence that are heard before a song that starts at 0:00
+double silentStart(const MixSide& next);
+
 /// The best place to leave the playing song and to come into the next one.
 MixPlan planMix(const MixSide& playing, const MixSide& next);
 

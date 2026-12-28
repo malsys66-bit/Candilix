@@ -287,7 +287,32 @@ VideoEngine::Deck::Deck(const QString& deckGroup)
           samples(deckGroup, QStringLiteral("track_samples")),
           sampleRate(deckGroup, QStringLiteral("track_samplerate")),
           volume(deckGroup, QStringLiteral("volume")),
-          orientation(deckGroup, QStringLiteral("orientation")) {
+          orientation(deckGroup, QStringLiteral("orientation")),
+          rateRatio(deckGroup, QStringLiteral("rate_ratio")) {
+}
+
+double VideoEngine::Deck::smoothSeconds(double seconds, double rate) {
+    constexpr double kLongestGuess = 0.15; // the deck may have been stopped
+    const double moved = seconds - lastSeconds;
+    if (!sincePosition.isValid() || seconds != lastSeconds) {
+        lastSeconds = seconds;
+        sincePosition.start();
+        if (moved < 0 || moved > 0.5) {
+            shownSeconds = seconds; // a jump, a loop, or reverse play
+            return seconds;
+        }
+    }
+    if (!play.toBool()) {
+        shownSeconds = seconds;
+        return seconds;
+    }
+    const double guess =
+            seconds + qMin(sincePosition.elapsed() / 1000.0, kLongestGuess) * rate;
+    // Never a little back, because that would make a video start again
+    if (guess > shownSeconds || shownSeconds - guess > 0.3) {
+        shownSeconds = guess;
+    }
+    return shownSeconds;
 }
 
 VideoEngine::VideoEngine(UserSettingsPointer pConfig, QObject* pParent)
@@ -410,7 +435,7 @@ void VideoEngine::slotTick() {
         }
         const double seconds =
                 qMax(0.0, pDeck->position.get()) * pDeck->samples.get() / 2 / rate;
-        pDeck->pVideo->setTime(seconds);
+        pDeck->pVideo->setTime(pDeck->smoothSeconds(seconds, pDeck->rateRatio.get()));
     }
     int visible = 0;
     for (const auto& pDeck : m_decks) {
