@@ -23,6 +23,7 @@
 #include "analyzer/analyzerscheduledtrack.h"
 #include "candilix/karaokefiles.h"
 #include "candilix/nextsong.h"
+#include "candilix/songkind.h"
 #include "control/controlobject.h"
 #include "library/dao/playlistdao.h"
 #include "library/dao/trackdao.h"
@@ -246,6 +247,7 @@ WNextSong::WNextSong(QWidget* pParent,
     // Let the program start in peace
     m_measureTimer.start(kStartMillis);
 
+    connect(candilix::SongKinds::instance(), &candilix::SongKinds::changed, this, refreshSoon);
     slotFillSources();
     connect(&m_deckTimer, &QTimer::timeout, this, &WNextSong::slotCheckDeck);
     m_deckTimer.start(500);
@@ -559,6 +561,8 @@ void WNextSong::refresh() {
         pItem->setText(kBpm, QString::number(song.bpm, 'f', 1));
         pItem->setText(kKey, keyText(song.key));
         pItem->setText(kReason, reasonText(song.match));
+        pItem->setForeground(kSong,
+                candilix::songColour(candilix::SongKinds::instance()->kind(song.path)));
         pItem->setToolTip(kSong, song.name);
         pItem->setData(0, NextSongList::kIdRole, song.id.toVariant());
         pItem->setData(0, NextSongList::kPathRole, song.path);

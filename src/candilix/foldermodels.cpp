@@ -1,5 +1,6 @@
 #include "candilix/foldermodels.h"
 
+#include <QBrush>
 #include <QCollator>
 #include <QDir>
 #include <QDirIterator>
@@ -86,6 +87,19 @@ void FolderReader::run() {
         const QFileInfo item = it.fileInfo();
         const bool isFolder = item.isDir();
         items.append({it.fileName(), isFolder ? 0 : item.size(), isFolder, 0});
+    }
+    // An MP3 with a .cdg of the same name is a karaoke song
+    QSet<QString> lyrics;
+    for (const FolderItem& item : std::as_const(items)) {
+        if (!item.isFolder && item.name.endsWith(QLatin1String(".cdg"), Qt::CaseInsensitive)) {
+            lyrics.insert(item.name.chopped(4).toLower());
+        }
+    }
+    for (FolderItem& item : items) {
+        if (!item.isFolder) {
+            const auto name = item.name.left(item.name.lastIndexOf(QLatin1Char('.'))).toLower();
+            item.kind = lyrics.contains(name) ? SongKind::Karaoke : kindFromName(item.name);
+        }
     }
     const QCollator collator = byName();
     std::vector<std::pair<QCollatorSortKey, FolderItem>> sorted;
@@ -215,6 +229,10 @@ QVariant FileListModel::data(const QModelIndex& index, int role) const {
                                    : QVariant();
     case Qt::TextAlignmentRole:
         return index.column() == 1 ? QVariant(Qt::AlignRight | Qt::AlignVCenter) : QVariant();
+    case Qt::ForegroundRole:
+        return index.column() == 0 && item.kind != SongKind::None
+                ? QVariant(QBrush(songColour(item.kind)))
+                : QVariant();
     case kFilePathRole:
         return filePath(index);
     default:

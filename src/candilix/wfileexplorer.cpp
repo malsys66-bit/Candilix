@@ -268,6 +268,29 @@ WFileExplorer::WFileExplorer(QWidget* pParent,
     pSplitter->setStretchFactor(0, 2);
     pSplitter->setStretchFactor(1, 3);
     pLayout->addWidget(pSplitter, 1);
+    using candilix::SongKind;
+    const auto word = [](SongKind kind, const QString& text) {
+        return QStringLiteral("<span style=\"color:%1\">&#9632; %2</span>")
+                .arg(candilix::songColour(kind).name(), text);
+    };
+    auto* pColours = new QLabel(word(SongKind::Music, tr("Music")) +
+                    QStringLiteral("&nbsp;&nbsp; ") + word(SongKind::Karaoke, tr("Karaoke")) +
+                    QStringLiteral("&nbsp;&nbsp; ") + word(SongKind::Video, tr("Video")),
+            this);
+    pColours->setObjectName(QStringLiteral("ExplorerColours"));
+    pColours->setTextFormat(Qt::RichText);
+    pLayout->addWidget(pColours);
+    connect(candilix::SongKinds::instance(), &candilix::SongKinds::changed, this, [this] {
+        for (int row = 0; row < m_found.rowCount(); ++row) {
+            auto* pItem = m_found.item(row);
+            const auto kind = candilix::SongKinds::instance()->kind(
+                    pItem->data(candilix::kFilePathRole).toString());
+            const QBrush brush(candilix::songColour(kind));
+            if (pItem->foreground() != brush) {
+                pItem->setForeground(brush);
+            }
+        }
+    });
 
     connect(m_pFolderView->selectionModel(),
             &QItemSelectionModel::currentChanged,
@@ -350,6 +373,7 @@ void WFileExplorer::startSearch() {
             const QFileInfo info(file);
             auto* pName = new QStandardItem(icon, info.fileName());
             pName->setData(file, candilix::kFilePathRole);
+            pName->setForeground(candilix::songColour(candilix::SongKinds::instance()->kind(file)));
             pName->setToolTip(QDir::toNativeSeparators(file));
             auto* pFolder = new QStandardItem(
                     QDir::toNativeSeparators(QDir(folder).relativeFilePath(info.path())));

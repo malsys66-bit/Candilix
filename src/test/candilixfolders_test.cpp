@@ -1,7 +1,9 @@
 #include <gtest/gtest.h>
 
+#include <QBrush>
 #include <QDir>
 #include <QElapsedTimer>
+#include <QMap>
 #include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QTest>
@@ -74,6 +76,29 @@ TEST_F(CandilixFoldersTest, TreeFindsAFolderDeepDown) {
     EXPECT_EQ(model.index(1, 0, two).data().toString(), QString("three"));
     model.update(root + "/one/two", {"four"});
     EXPECT_EQ(model.rowCount(two), 1);
+}
+
+TEST_F(CandilixFoldersTest, ColoursShowTheKind) {
+    QTemporaryDir dir;
+    for (const char* name : {"a.mp3", "b.mp3", "B.cdg", "c.zip", "d.mp4", "e Karaoke.mp4"}) {
+        make(dir.filePath(name));
+    }
+    candilix::FileListModel model;
+    QSignalSpy opened(&model, &candilix::FileListModel::opened);
+    model.open(dir.path());
+    ASSERT_TRUE(opened.wait());
+    QMap<QString, QColor> colours;
+    for (int row = 0; row < model.rowCount(); ++row) {
+        const auto index = model.index(row, 0);
+        colours[index.data().toString()] =
+                index.data(Qt::ForegroundRole).value<QBrush>().color();
+    }
+    using candilix::SongKind;
+    EXPECT_EQ(colours["a.mp3"], candilix::songColour(SongKind::Music));
+    EXPECT_EQ(colours["b.mp3"], candilix::songColour(SongKind::Karaoke));
+    EXPECT_EQ(colours["c.zip"], candilix::songColour(SongKind::Karaoke));
+    EXPECT_EQ(colours["d.mp4"], candilix::songColour(SongKind::Video));
+    EXPECT_EQ(colours["e Karaoke.mp4"], candilix::songColour(SongKind::Karaoke));
 }
 
 // A karaoke folder must not make the window wait, and no file may be opened

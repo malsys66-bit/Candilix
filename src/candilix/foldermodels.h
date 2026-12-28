@@ -13,6 +13,8 @@
 #include <memory>
 #include <vector>
 
+#include "candilix/songkind.h"
+
 namespace candilix {
 
 /// The full path of an item. The same number as QFileSystemModel::FilePathRole.
@@ -23,6 +25,7 @@ struct FolderItem {
     qint64 size = 0;
     bool isFolder = false;
     int nameOrder = 0; // place in the list when sorted by name
+    SongKind kind = SongKind::None;
 };
 using FolderItems = QList<FolderItem>;
 

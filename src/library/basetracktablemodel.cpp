@@ -5,6 +5,7 @@
 #include <QMimeData>
 #include <QScreen>
 
+#include "candilix/songkind.h"
 #include "library/coverartcache.h"
 #include "library/dao/trackschema.h"
 #include "library/starrating.h"
@@ -114,6 +115,12 @@ BaseTrackTableModel::BaseTrackTableModel(
             &PlayerInfo::trackChanged,
             this,
             &BaseTrackTableModel::slotTrackChanged);
+    connect(candilix::SongKinds::instance(), &candilix::SongKinds::changed, this, [this] {
+        const int column = fieldIndex(ColumnCache::COLUMN_LIBRARYTABLE_TITLE);
+        if (rowCount() > 0 && column >= 0) {
+            emit dataChanged(index(0, column), index(rowCount() - 1, column), {Qt::ForegroundRole});
+        }
+    });
     CoverArtCache* pCache = CoverArtCache::instance();
     if (pCache) {
         connect(pCache,
@@ -395,6 +402,18 @@ QVariant BaseTrackTableModel::data(
                 missingRaw.canConvert<bool>() &&
                 missingRaw.toBool()) {
             return QVariant::fromValue(m_trackMissingColor);
+        }
+        if (index.column() == fieldIndex(ColumnCache::COLUMN_LIBRARYTABLE_TITLE)) {
+            // Green for music, yellow for karaoke, red for videos
+            const auto kind = candilix::SongKinds::instance()->kind(getTrackLocation(index));
+            if (kind != candilix::SongKind::None) {
+                QColor colour = candilix::songColour(kind);
+                if (s_bApplyPlayedTrackColor &&
+                        rawSiblingValue(index, ColumnCache::COLUMN_LIBRARYTABLE_PLAYED).toBool()) {
+                    colour = colour.darker(165);
+                }
+                return QVariant::fromValue(colour);
+            }
         }
         if (s_bApplyPlayedTrackColor) {
             // Custom text color for played tracks
