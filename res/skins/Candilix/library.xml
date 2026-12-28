@@ -151,11 +151,12 @@
                         <SetVariable name="ConfigKey">[Candilix],video_output</SetVariable>
                       </Template>
                       <VideoDisplayMenu></VideoDisplayMenu>
+                      <VideoEffectsMenu></VideoEffectsMenu>
                       <WidgetGroup><Size>0me,1min</Size></WidgetGroup>
                       <Template src="skins:Candilix/controls/button_2state.xml">
                         <SetVariable name="TooltipId"></SetVariable>
                         <SetVariable name="ObjectName">VideoButton</SetVariable>
-                        <SetVariable name="Size">72f,22f</SetVariable>
+                        <SetVariable name="Size">64f,22f</SetVariable>
                         <SetVariable name="state_0_text">AUTOMIX</SetVariable>
                         <SetVariable name="state_1_text">AUTOMIX</SetVariable>
                         <SetVariable name="ConfigKey">[AutoDJ],enabled</SetVariable>
@@ -163,7 +164,7 @@
                       <PushButton>
                         <TooltipId></TooltipId>
                         <ObjectName>VideoButton</ObjectName>
-                        <Size>72f,22f</Size>
+                        <Size>68f,22f</Size>
                         <NumberStates>1</NumberStates>
                         <State><Number>0</Number><Text>FADE NOW</Text><Alignment>center</Alignment></State>
                         <Connection><ConfigKey>[AutoDJ],fade_now</ConfigKey><ButtonState>LeftButton</ButtonState></Connection>

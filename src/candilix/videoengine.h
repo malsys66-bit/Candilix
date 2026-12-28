@@ -13,6 +13,8 @@
 #include <vector>
 
 #include "candilix/cdgdecoder.h"
+#include "candilix/kaleidoscope.h"
+#include "candilix/videotransition.h"
 #include "control/pollingcontrolproxy.h"
 #include "preferences/usersettings.h"
 #include "track/track_decl.h"
@@ -26,7 +28,8 @@ namespace candilix {
 class VideoOutputWindow;
 
 /// Draws the video or the karaoke lyrics of one song in the background and
-/// follows the time of its deck. Ends by itself if the song has no pictures.
+/// follows the time of its deck. A song without pictures gets a kaleidoscope
+/// if that is wanted.
 class VideoThread : public QThread {
     Q_OBJECT
   public:
@@ -40,6 +43,12 @@ class VideoThread : public QThread {
     /// Lyrics are made in the size in which they are shown, so that the window
     /// doesn't have to enlarge them. An empty size: not shown there.
     void setLyricsSize(bool preview, const QSize& size);
+    /// Whether to draw a kaleidoscope for a song without pictures
+    void setKaleidoscope(bool enabled);
+    void setLevels(const MusicLevels& levels);
+    bool isKaleidoscope() const {
+        return m_isKaleidoscope;
+    }
     bool isKaraoke() const {
         return m_isKaraoke;
     }
@@ -53,9 +62,13 @@ class VideoThread : public QThread {
   private:
     void runVideo();
     void runKaraoke(CdgDecoder* pDecoder);
+    void runKaleidoscope();
 
     const QString m_path;
     std::atomic<bool> m_isKaraoke = false;
+    std::atomic<bool> m_isKaleidoscope = false;
+    bool m_kaleidoscope = false; // wanted
+    MusicLevels m_levels;
     QSize m_sizes[2]; // full, preview
     mutable QMutex m_mutex;
     QWaitCondition m_changed;
@@ -88,6 +101,12 @@ class VideoEngine : public QObject {
     /// Asks Windows to use the second display as an extended desktop.
     static void extendDesktop();
 
+    VideoTransition transition() const;
+    void setTransition(VideoTransition transition);
+    /// A kaleidoscope for songs without video while the second display is on
+    bool kaleidoscopeEnabled() const;
+    void setKaleidoscopeEnabled(bool enabled);
+
   signals:
     void updated();
     void outputChanged();
@@ -108,13 +127,17 @@ class VideoEngine : public QObject {
         PollingControlProxy volume;
         PollingControlProxy orientation;
         bool loaded = false;
+        TrackPointer pTrack;
         QString title;
+        QString artist;
         std::unique_ptr<VideoThread> pVideo;
         double weight = 0;
     };
 
     void updateOutputWindow();
     void paintDeck(QPainter* pPainter, const QRect& rect, const Deck& deck, bool preview) const;
+    void paintKaleidoscope(
+            QPainter* pPainter, const QRect& rect, const Deck& deck, const QImage& image) const;
     void paintIdle(QPainter* pPainter, const QRect& rect, const QString& title) const;
 
     static VideoEngine* s_pInstance;
@@ -126,6 +149,10 @@ class VideoEngine : public QObject {
     QTimer m_timer;
     QString m_lastLoaded;
     bool m_newImage = true;
+    VideoTransition m_transition = VideoTransition::Fade;
+    VideoTransition m_randomTransition = VideoTransition::Wipe;
+    bool m_mixing = false;
+    bool m_kaleidoscope = true;
 };
 
 } // namespace candilix

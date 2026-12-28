@@ -65,17 +65,17 @@ jobs:
 
       - uses: actions/upload-artifact@v7.0.2
         with:
-          name: Candilix DJ 1.0.5 installer
+          name: Candilix DJ 1.0.6 installer
           path: build/*.msi
 
       - uses: actions/upload-artifact@v7.0.2
         with:
-          name: Candilix DJ 1.0.5 no-install version
+          name: Candilix DJ 1.0.6 no-install version
           path: portable
 
       - uses: actions/upload-artifact@v7.0.2
         with:
-          name: Candilix DJ 1.0.5 symbols for freeze reports
+          name: Candilix DJ 1.0.6 symbols for freeze reports
           path: |
             build/**/CandilixDJ.pdb
             build/**/CandilixDJ.exe
@@ -83,6 +83,6 @@ jobs:
       - name: Publish release
         if: startsWith(github.ref, 'refs/tags/')
         shell: bash
-        run: gh release create "$GITHUB_REF_NAME" build/*.msi --title "Candilix DJ 1.0.5" --notes "Based on Mixxx 2.5.7. GNU GPL; the source is this repository."
+        run: gh release create "$GITHUB_REF_NAME" build/*.msi --title "Candilix DJ 1.0.6" --notes "Based on Mixxx 2.5.7. GNU GPL; the source is this repository."
         env:
           GH_TOKEN: ${{ github.token }}

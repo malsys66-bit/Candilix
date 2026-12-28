@@ -44,7 +44,7 @@ WNextSong QHeaderView::section {
 WFileExplorer QToolButton,
 WNextSong QPushButton,
 WNextSong QComboBox,
-#VideoControls WVideoDisplayMenu,
+#VideoControls WVideoMenu,
 WPushButton#VideoButton {
   background-color: #1c1e27;
   color: #d9d6d0;
@@ -65,29 +65,29 @@ WPushButton#VideoButton[pressed="true"] {
 WFileExplorer QToolButton:hover,
 WNextSong QPushButton:hover,
 WNextSong QComboBox:hover,
-#VideoControls WVideoDisplayMenu:hover {
+#VideoControls WVideoMenu:hover {
   border: 1px solid #ff8c24;
 }
 WFileExplorer QMenu,
 WNextSong QMenu,
-WVideoDisplayMenu QMenu {
+WVideoMenu QMenu {
   background-color: #1c1e27;
   color: #d9d6d0;
   border: 1px solid #2d303e;
 }
 WFileExplorer QMenu::item,
 WNextSong QMenu::item,
-WVideoDisplayMenu QMenu::item {
+WVideoMenu QMenu::item {
   padding: 4px 18px;
 }
 WFileExplorer QMenu::item:selected,
 WNextSong QMenu::item:selected,
-WVideoDisplayMenu QMenu::item:selected {
+WVideoMenu QMenu::item:selected {
   background-color: #ff8c24;
   color: #17181d;
 }
 WFileExplorer QMenu::item:disabled,
-WVideoDisplayMenu QMenu::item:disabled {
+WVideoMenu QMenu::item:disabled {
   color: #6f717f;
 }
 #VideoPanel {

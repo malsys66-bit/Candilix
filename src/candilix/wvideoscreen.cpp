@@ -44,14 +44,55 @@ void WVideoScreen::mouseDoubleClickEvent(QMouseEvent*) {
     }
 }
 
-WVideoDisplayMenu::WVideoDisplayMenu(QWidget* pParent)
+WVideoMenu::WVideoMenu(QWidget* pParent)
         : QToolButton(pParent),
           WBaseWidget(this) {
     setPopupMode(QToolButton::InstantPopup);
     setFocusPolicy(Qt::NoFocus);
     setToolButtonStyle(Qt::ToolButtonTextOnly);
-    auto* pMenu = new QMenu(this);
-    setMenu(pMenu);
+    setMenu(new QMenu(this));
+}
+
+WVideoEffectsMenu::WVideoEffectsMenu(QWidget* pParent)
+        : WVideoMenu(pParent) {
+    setText(tr("EFFECTS"));
+    setToolTip(tr("How one video changes to the next, and what songs without video show"));
+    connect(menu(), &QMenu::aboutToShow, this, &WVideoEffectsMenu::slotFillMenu);
+}
+
+void WVideoEffectsMenu::slotFillMenu() {
+    QMenu* pMenu = menu();
+    pMenu->clear();
+    auto* pEngine = VideoEngine::instance();
+    if (!pEngine) {
+        return;
+    }
+    using candilix::VideoTransition;
+    pMenu->addAction(tr("CHANGE FROM ONE VIDEO TO THE NEXT"))->setEnabled(false);
+    QList<VideoTransition> transitions;
+    for (int i = 0; i <= static_cast<int>(VideoTransition::Last); ++i) {
+        transitions.append(static_cast<VideoTransition>(i));
+    }
+    transitions.append(VideoTransition::Random);
+    for (const VideoTransition transition : std::as_const(transitions)) {
+        QAction* pAction = pMenu->addAction(candilix::transitionName(transition));
+        pAction->setCheckable(true);
+        pAction->setChecked(transition == pEngine->transition());
+        connect(pAction, &QAction::triggered, pEngine, [pEngine, transition] {
+            pEngine->setTransition(transition);
+        });
+    }
+    pMenu->addSeparator();
+    pMenu->addAction(tr("SONGS WITHOUT VIDEO"))->setEnabled(false);
+    QAction* pAction = pMenu->addAction(tr("Kaleidoscope and title when 2ND SCREEN is on"));
+    pAction->setCheckable(true);
+    pAction->setChecked(pEngine->kaleidoscopeEnabled());
+    connect(pAction, &QAction::toggled, pEngine, &VideoEngine::setKaleidoscopeEnabled);
+}
+
+WVideoDisplayMenu::WVideoDisplayMenu(QWidget* pParent)
+        : WVideoMenu(pParent) {
+    auto* pMenu = menu();
     connect(pMenu, &QMenu::aboutToShow, this, &WVideoDisplayMenu::slotFillMenu);
     connect(qGuiApp, &QGuiApplication::screenAdded, this, &WVideoDisplayMenu::slotUpdateText);
     connect(qGuiApp,
@@ -68,7 +109,9 @@ WVideoDisplayMenu::WVideoDisplayMenu(QWidget* pParent)
 void WVideoDisplayMenu::slotUpdateText() {
     const auto* pEngine = VideoEngine::instance();
     const QScreen* pScreen = pEngine ? pEngine->outputScreen() : nullptr;
-    setText(pScreen ? describe(pScreen) : tr("One display"));
+    setText(pScreen ? tr("Display %1").arg(QGuiApplication::screens().indexOf(pScreen) + 1)
+                    : tr("One display"));
+    setToolTip(pScreen ? describe(pScreen) : QString());
 }
 
 void WVideoDisplayMenu::slotFillMenu() {

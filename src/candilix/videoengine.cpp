@@ -4,8 +4,10 @@
 #include <QElapsedTimer>
 #include <QFontMetrics>
 #include <QIcon>
+#include <QLinearGradient>
 #include <QPainter>
 #include <QProcess>
+#include <QRandomGenerator>
 #include <QScreen>
 #include <utility>
 
@@ -18,6 +20,7 @@
 #include "moc_videoengine.cpp"
 #include "track/track.h"
 #include "util/logger.h"
+#include "waveform/waveform.h"
 
 namespace candilix {
 
@@ -29,6 +32,10 @@ constexpr int kTickMillis = 16;
 constexpr int kLyricsMillis = 40;
 constexpr QSize kPreviewSize(800, 450);
 const ConfigKey kScreenKey("[Candilix]", "video_screen");
+const ConfigKey kTransitionKey("[Candilix]", "video_transition");
+const ConfigKey kKaleidoscopeKey("[Candilix]", "kaleidoscope");
+constexpr int kKaleidoscopeMillis = 33;
+constexpr int kKaleidoscopeSize = 600;
 const QColor kBackground(0x10, 0x11, 0x16);
 const QColor kOrange(0xFF, 0x8C, 0x24);
 } // namespace
@@ -90,6 +97,72 @@ void VideoThread::run() {
     if (isVideoFile(m_path)) {
         kLogger.info() << "Shows video from" << m_path;
         runVideo();
+        return;
+    }
+    runKaleidoscope();
+}
+
+void VideoThread::setKaleidoscope(bool enabled) {
+    const QMutexLocker lock(&m_mutex);
+    if (m_kaleidoscope != enabled) {
+        m_kaleidoscope = enabled;
+        m_timeChanged = true;
+        m_changed.wakeAll();
+    }
+}
+
+void VideoThread::setLevels(const MusicLevels& levels) {
+    const QMutexLocker lock(&m_mutex);
+    m_levels = levels;
+}
+
+void VideoThread::runKaleidoscope() {
+    std::unique_ptr<Kaleidoscope> pKaleidoscope;
+    QElapsedTimer sinceImage;
+    while (true) {
+        MusicLevels levels;
+        {
+            QMutexLocker lock(&m_mutex);
+            // The time stands still while the song is paused, and so does this
+            while (!m_quit && (!m_timeChanged || (!m_kaleidoscope && !m_isKaleidoscope))) {
+                m_changed.wait(&m_mutex);
+            }
+            while (!m_quit && sinceImage.isValid() && m_kaleidoscope &&
+                    sinceImage.elapsed() < kKaleidoscopeMillis) {
+                m_changed.wait(&m_mutex,
+                        static_cast<unsigned long>(
+                                qMax<qint64>(1, kKaleidoscopeMillis - sinceImage.elapsed())));
+            }
+            if (m_quit) {
+                return;
+            }
+            m_timeChanged = false;
+            levels = m_levels;
+            if (!m_kaleidoscope) {
+                m_isKaleidoscope = false;
+                m_full = QImage();
+                m_preview = QImage();
+            }
+        }
+        if (!m_isKaleidoscope && pKaleidoscope) {
+            pKaleidoscope.reset();
+            sinceImage.invalidate();
+            emit newImage();
+            continue;
+        }
+        if (!pKaleidoscope) {
+            pKaleidoscope = std::make_unique<Kaleidoscope>(static_cast<uint32_t>(qHash(m_path)));
+        }
+        const double seconds = sinceImage.isValid() ? sinceImage.elapsed() / 1000.0 : 0;
+        sinceImage.start();
+        const QImage image = pKaleidoscope->draw(kKaleidoscopeSize, seconds, levels);
+        {
+            const QMutexLocker lock(&m_mutex);
+            m_full = image;
+            m_preview = image;
+        }
+        m_isKaleidoscope = true;
+        emit newImage();
     }
 }
 
@@ -221,6 +294,8 @@ VideoEngine::VideoEngine(UserSettingsPointer pConfig, QObject* pParent)
           m_crossfader(QStringLiteral("[Master]"), QStringLiteral("crossfader")),
           m_pOutput(std::make_unique<ControlPushButton>(ConfigKey("[Candilix]", "video_output"))) {
     s_pInstance = this;
+    m_transition = static_cast<VideoTransition>(m_pConfig->getValue(kTransitionKey, 0));
+    m_kaleidoscope = m_pConfig->getValue(kKaleidoscopeKey, true);
     m_pOutput->setButtonMode(ControlPushButton::TOGGLE);
     connect(m_pOutput.get(), &ControlPushButton::valueChanged, this, [this] {
         updateOutputWindow();
@@ -250,6 +325,8 @@ void VideoEngine::slotTrackChanged(const QString& group, TrackPointer pTrack) {
         }
         pDeck->pVideo.reset();
         pDeck->title.clear();
+        pDeck->artist.clear();
+        pDeck->pTrack = pTrack;
         pDeck->loaded = pTrack != nullptr;
         if (pTrack) {
             m_lastLoaded = group;
@@ -258,7 +335,11 @@ void VideoEngine::slotTrackChanged(const QString& group, TrackPointer pTrack) {
         if (!pTrack) {
             return;
         }
-        pDeck->title = pTrack->getInfo();
+        pDeck->title = pTrack->getTitle();
+        pDeck->artist = pTrack->getArtist();
+        if (pDeck->title.isEmpty()) {
+            pDeck->title = pTrack->getInfo();
+        }
         pDeck->pVideo = std::make_unique<VideoThread>(pTrack->getLocation());
         connect(pDeck->pVideo.get(), &VideoThread::newImage, this, [this] {
             m_newImage = true;
@@ -307,10 +388,38 @@ void VideoEngine::slotTick() {
         if (rate <= 0) {
             continue;
         }
+        const bool kaleidoscope = m_kaleidoscope && m_pWindow && m_pWindow->isVisible() &&
+                pDeck->weight > 0;
+        pDeck->pVideo->setKaleidoscope(kaleidoscope);
+        if (kaleidoscope && pDeck->pVideo->isKaleidoscope()) {
+            MusicLevels levels;
+            const auto pWaveform = pDeck->pTrack ? pDeck->pTrack->getWaveform() : nullptr;
+            const int size = pWaveform ? pWaveform->getDataSize() : 0;
+            // Two values, for left and right, belong together
+            const int at = static_cast<int>(pDeck->position.get() * size / 2) * 2;
+            if (at >= 0 && at + 1 < size && at < pWaveform->getCompletion()) {
+                levels.low = static_cast<float>(pWaveform->getLow(at)) / 255;
+                levels.mid = static_cast<float>(pWaveform->getMid(at)) / 255;
+                levels.high = static_cast<float>(pWaveform->getHigh(at)) / 255;
+            }
+            pDeck->pVideo->setLevels(levels);
+        }
         const double seconds =
                 qMax(0.0, pDeck->position.get()) * pDeck->samples.get() / 2 / rate;
         pDeck->pVideo->setTime(seconds);
     }
+    int visible = 0;
+    for (const auto& pDeck : m_decks) {
+        visible += pDeck->weight > 0 ? 1 : 0;
+    }
+    if (visible > 1 && !m_mixing) {
+        // Another one than last time
+        const int last = static_cast<int>(VideoTransition::Last);
+        const int next = static_cast<int>(m_randomTransition) + 1 +
+                QRandomGenerator::global()->bounded(last);
+        m_randomTransition = static_cast<VideoTransition>(next % (last + 1));
+    }
+    m_mixing = visible > 1;
     if (std::exchange(m_newImage, false)) {
         emit updated();
     }
@@ -319,20 +428,38 @@ void VideoEngine::slotTick() {
 void VideoEngine::paint(QPainter* pPainter, const QRect& rect, bool preview) const {
     pPainter->fillRect(rect, Qt::black);
     pPainter->setRenderHint(QPainter::SmoothPixmapTransform);
+    std::vector<const Deck*> visible;
     double total = 0;
     for (const auto& pDeck : m_decks) {
-        if (pDeck->weight <= 0) {
-            continue;
+        if (pDeck->weight > 0) {
+            visible.push_back(pDeck.get());
         }
+    }
+    if (visible.empty()) {
+        paintIdle(pPainter, rect, QString());
+        return;
+    }
+    const auto draw = [this, preview](const Deck* pDeck) {
+        return [this, preview, pDeck](QPainter* pTarget, const QRect& target) {
+            paintDeck(pTarget, target, *pDeck, preview);
+        };
+    };
+    if (visible.size() == 2) {
+        drawTransition(pPainter,
+                rect,
+                m_transition == VideoTransition::Random ? m_randomTransition : m_transition,
+                visible[1]->weight / (visible[0]->weight + visible[1]->weight),
+                draw(visible[0]),
+                draw(visible[1]));
+        return;
+    }
+    for (const Deck* pDeck : visible) {
         total += pDeck->weight;
         // Each deck covers the ones before it by its share of the volume
         pPainter->setOpacity(pDeck->weight / total);
         paintDeck(pPainter, rect, *pDeck, preview);
     }
     pPainter->setOpacity(1);
-    if (total <= 0) {
-        paintIdle(pPainter, rect, QString());
-    }
 }
 
 void VideoEngine::paintDeck(
@@ -342,7 +469,14 @@ void VideoEngine::paintDeck(
         deck.pVideo->images(preview ? nullptr : &image, preview ? &image : nullptr);
     }
     if (image.isNull()) {
-        paintIdle(pPainter, rect, deck.title);
+        paintIdle(pPainter,
+                rect,
+                deck.artist.isEmpty() ? deck.title
+                                      : deck.artist + QStringLiteral(" - ") + deck.title);
+        return;
+    }
+    if (deck.pVideo->isKaleidoscope()) {
+        paintKaleidoscope(pPainter, rect, deck, image);
         return;
     }
     const bool karaoke = deck.pVideo->isKaraoke();
@@ -359,6 +493,71 @@ void VideoEngine::paintDeck(
         deck.pVideo->setLyricsSize(preview, shape * pPainter->device()->devicePixelRatioF());
     }
     pPainter->drawImage(target, image);
+}
+
+void VideoEngine::paintKaleidoscope(
+        QPainter* pPainter, const QRect& rect, const Deck& deck, const QImage& image) const {
+    const int height = rect.height();
+    QLinearGradient background(rect.topLeft(), rect.bottomLeft());
+    background.setColorAt(0, QColor(0x0B, 0x0B, 0x12));
+    background.setColorAt(1, QColor(0x1C, 0x16, 0x2A));
+    pPainter->fillRect(rect, background);
+
+    // The title is directly below the kaleidoscope, with the artist under it
+    const int titleSize = qMax(9, qMin(height / 13, rect.width() / 18));
+    const int artistSize = titleSize * 6 / 10;
+    const int text = titleSize * 14 / 10 + (deck.artist.isEmpty() ? 0 : artistSize * 15 / 10);
+    const int margin = height / 30;
+    const int size = qMin(rect.width() - 2 * margin, height - text - 3 * margin);
+    if (size < 16) {
+        return;
+    }
+    const int top = rect.top() + (height - size - margin / 2 - text) / 2;
+    const QRect round(rect.center().x() - size / 2, top, size, size);
+    pPainter->drawImage(round, image);
+
+    QFont font = QApplication::font();
+    font.setBold(true);
+    font.setPixelSize(titleSize);
+    pPainter->setFont(font);
+    QRect line(rect.left() + margin,
+            round.bottom() + margin / 2,
+            rect.width() - 2 * margin,
+            titleSize * 14 / 10);
+    pPainter->setPen(kOrange);
+    pPainter->drawText(line,
+            Qt::AlignCenter,
+            QFontMetrics(font).elidedText(deck.title, Qt::ElideRight, line.width()));
+    if (!deck.artist.isEmpty()) {
+        font.setBold(false);
+        font.setPixelSize(artistSize);
+        pPainter->setFont(font);
+        line = QRect(line.left(), line.bottom(), line.width(), artistSize * 15 / 10);
+        pPainter->setPen(QColor(0xE8, 0xE4, 0xDC));
+        pPainter->drawText(line,
+                Qt::AlignCenter,
+                QFontMetrics(font).elidedText(deck.artist, Qt::ElideRight, line.width()));
+    }
+}
+
+VideoTransition VideoEngine::transition() const {
+    return m_transition;
+}
+
+void VideoEngine::setTransition(VideoTransition transition) {
+    m_transition = transition;
+    m_pConfig->setValue(kTransitionKey, static_cast<int>(transition));
+    m_newImage = true;
+}
+
+bool VideoEngine::kaleidoscopeEnabled() const {
+    return m_kaleidoscope;
+}
+
+void VideoEngine::setKaleidoscopeEnabled(bool enabled) {
+    m_kaleidoscope = enabled;
+    m_pConfig->setValue(kKaleidoscopeKey, enabled);
+    m_newImage = true;
 }
 
 void VideoEngine::paintIdle(QPainter* pPainter, const QRect& rect, const QString& title) const {
