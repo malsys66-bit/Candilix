@@ -125,12 +125,12 @@ void VideoThread::runKaraoke(CdgDecoder* pDecoder) {
         if (!changed || (sinceImage.isValid() && sinceImage.elapsed() < kLyricsMillis)) {
             continue;
         }
-        const QImage small = pDecoder->image();
+        const QImage picture = pDecoder->image();
         QImage made[2];
         for (int i = 0; i < 2; ++i) {
             made[i] = sizes[i].isEmpty()
-                    ? small
-                    : small.scaled(sizes[i], Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
+                    ? picture
+                    : picture.scaled(sizes[i], Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
             drawn[i] = sizes[i];
         }
         {
