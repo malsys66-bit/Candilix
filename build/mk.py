@@ -1,0 +1,134 @@
+import re,pathlib,html
+W=pathlib.Path('/home/claude/brand/web'); S=pathlib.Path('/home/claude/www')
+REL='https://github.com/malsys66-bit/candilix/releases/download/downloads/'
+old=(W/'index.html').read_text(); plug=(W/'plugins.html').read_text()
+NAV=(('dj','Candilix DJ'),('plugins','Plugins'),('music','Music'),('about','About'),('manual','Manual'),('donate','Donate'))
+def top(cur): return '<a class="brand" href="./"><img src="assets/logo.png" alt="" width="44" height="44">Candilix</a><nav aria-label="Main">'+''.join(f'<a href="{u}"{" aria-current=page" if u==cur else ""}>{n}</a>' for u,n in NAV)+'</nav>'
+NOTE={'dj':'Candilix DJ is a modified version of Mixxx, and is not made or endorsed by the Mixxx project.','pl':'VST is a trademark of Steinberg Media Technologies GmbH. FL Studio is a trademark of Image-Line. Neither company makes or endorses these plugins.','yt':'YouTube videos load from YouTube only when you press play.'}
+def page(path,title,desc,main,js=(),notes=('dj',),cls=''):
+    url='https://candilix.co.uk/'+path
+    return f'''<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>{title}</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{desc}"><link rel="canonical" href="{url}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:image" content="https://candilix.co.uk/assets/share-film.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#17181d"><link rel="icon" href="assets/logo.png"><link rel="apple-touch-icon" href="assets/logo.png"><link rel="preload" href="assets/bowlby-400.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="home.css"></head><body class="{cls}">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="w top">{top(path)}</header>
+<main id="main">{main}</main>
+<footer><div class="w"><p>© 2026 DJ Candilix AKA Big Mark. <a href="mailto:DJ_Candilix@outlook.com">DJ_Candilix@outlook.com</a></p><p>This site sets no cookies of its own and has no trackers. {' '.join(NOTE[n] for n in notes)}</p></div></footer>
+{''.join(f'<script src="{j}"></script>' for j in js)}
+</body></html>
+'''
+terms=re.search(r'<dialog.*?</dialog>',plug,re.S).group(0)
+for a,b in (('the Candilix Plugin Suite, Candilix Stems or the Candilix AI Pack','the Candilix Plugin Suite, AI Pack, Studio Pack, FM Pro or Session'),('Reggae Keys, Stems and the Candilix Connector are','Reggae Keys, Stems, FM Pro, Session, Strike, EQ, Dub Echo, Strings, Drums, Acid, Pump, Finisher and the Candilix Connector are')):
+    assert a in terms,a; terms=terms.replace(a,b)
+DJBTN=f'<a class="btn" href="{REL}Candilix.DJ.1.1.1.Setup.msi">Download Candilix DJ</a>'
+def pack(t,p,key,btn,small,extra=''): return f'<div class="pack"><h3>{t}</h3><p>{p}</p><button class="btn" type="button" data-get="{key}">{btn}</button>{extra}<small>{small}</small></div>'
+scenes=(('plugins','Get the plugins'),('dj','Meet Candilix DJ'),('music','Play the music'),('about','Meet Big Mark'))
+home=f'''<section class="film" aria-label="Film: a music studio, a DJ booth, a packed club and a night street"><video id="film" muted loop playsinline data-src="assets/film.mp4" poster="assets/film-poster.jpg" width="1280" height="720" aria-hidden="true" tabindex="-1"></video>
+<div class="rooms">{''.join(f'<a class="room" href="{u}" data-scene="{i}"><span class="btn">{t}</span></a>' for i,(u,t) in enumerate(scenes))}</div>
+<button class="pause" id="pause" type="button" aria-label="Pause the film"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path class="pa" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="pl" d="M8 5l11 7-11 7z"/></svg></button></section>
+<section class="w intro"><h1>Genres Bow to No One</h1><div><p>Candilix is the home of DJ Candilix AKA Big Mark: music from Manchester, and the software that came out of making it. There's a DJ program for playing out and a rack of plugins for producing. Both are free.</p><div class="row"><a class="btn" href="#download">Go to the downloads</a><a class="btn line" href="music">Hear the music</a></div></div></section>
+<div class="check" aria-hidden="true"></div>
+<section class="w feature"><img src="assets/dj/clean.webp" width="1600" height="900" alt="Candilix DJ with two songs loaded, a kaleidoscope picture in the middle and the next song list" loading="lazy"><div><h2>Candilix DJ</h2><p>Mix music, music videos and karaoke on a Windows PC, and send the pictures to a TV or projector. It suggests the next song by tempo and key, and Automix can run the night by itself.</p><a class="btn line" href="dj">See what it does</a></div></section>
+<section class="w feature flip"><img src="assets/apex.webp" width="1500" height="1000" alt="Candilix APEX Pro, a synth with wooden sides, orange dials and a keyboard" loading="lazy"><div><h2>Thirty plugins</h2><p>Synths, drums, basses, effects and a stem splitter, made for FL Studio on Windows. Use them in anything you make, including music you sell.</p><a class="btn line" href="plugins">See the plugins</a></div></section>
+<section class="get" id="download"><div class="w"><h2>Download</h2><div class="packs"><div class="pack"><h3>Candilix DJ 1.1.1</h3><p>The DJ program. For 64-bit Windows 10 and 11.</p>{DJBTN}<small>129 MB installer. <a href="manual#install">How to install it</a></small></div>{pack('Plugin Suite 1.1','Fifteen plugins and the APEX Pro app. The best place to start.','suite','Download the plugins','289 MB zip. <a href="plugins#download">Four more packs</a>')}</div>
+<p class="warn">Windows shows a blue warning because the installers aren't digitally signed. If you got yours from this page, click <b>More info</b>, then <b>Run anyway</b>.</p></div></section>
+<section class="about"><div class="w"><h2>Big Mark, from Manchester</h2><div><p>I'm a DJ, songwriter and producer, and I don't stick to one style. One week it's two-tone ska and roots reggae. The next it's soul, funk and disco, or some smooth G-Funk for the drive home.</p><div class="row"><a class="btn" href="about">More about me</a><a class="btn line" href="mailto:DJ_Candilix@outlook.com">Email me</a></div></div></div></section>{terms}'''
+(S/'index.html').write_text(page('','Candilix: free DJ software, plugins and music from Manchester','Free DJ software and music plugins for Windows, and the music of DJ Candilix AKA Big Mark.',home,('film.js','downloads.js'),('dj','pl'),'home'))
+def feat(img,w,h,alt,t,*p): return f'<li><div class="cap"><img src="assets/dj/{img}.webp" width="{w}" height="{h}" alt="{alt}" loading="lazy"></div><h3>{t}</h3>'+''.join(f'<p>{x}</p>' for x in p)+'</li>'
+from PIL import Image
+def f2(img,alt,t,*p): w,h=Image.open(S/f'assets/dj/{img}.webp').size; return feat(img,w,h,alt,t,*p)
+dj=f'''<section class="w head"><h1>Candilix DJ</h1><p>Free DJ software for Windows. Music, video and karaoke, from the first song to the last dance.</p><div class="row" style="margin-top:26px">{DJBTN}<a class="btn line" href="manual">Read the manual</a></div><p class="fine">Version 1.1.1, 129 MB, for 64-bit Windows 10 and 11.</p></section>
+<section class="w"><img class="wide" src="assets/dj/clean.webp" width="1600" height="900" alt="The Candilix DJ screen: waveforms, two decks, a mixer, folders, a kaleidoscope and the next song list"></section>
+<section class="w list"><h2>What it does for you</h2><ul class="grid two">
+{f2('next2','The Next Song list with match, tempo, key and reason','Picks the next song','It checks your whole collection against the song that is playing and lists the best matches by tempo and key, with the reason for each.')}
+{f2('second','The second screen showing a kaleidoscope and the song title','Fills the big screen','Videos and karaoke words go to a second screen. When a song has no video, a kaleidoscope moves to the beat with the title underneath.')}
+{f2('msgdlg','The message window with party backgrounds','Says happy birthday','Type a message, choose a background for a birthday, wedding, engagement or venue, and show it between songs.')}
+{f2('skins','Eight colour schemes for Candilix DJ','Suits the room','Eight skins, from dark club colours to a light one for daytime.')}
+{f2('controllers','The list of DJ controllers','Knows your controller','Layouts for 160 DJ controllers are built in. Plug in a match and it sets itself up.')}
+{f2('files2','The folders window with songs in green, karaoke in yellow and videos in red','Shows your folders','Browse your drives as you do in Windows and drag songs onto a deck. Music is green, karaoke is yellow and video is red.')}
+</ul></section>
+<section class="get"><div class="w split"><div><h2>Get Candilix DJ</h2><p>It plays MP3, FLAC, WAV, MP4 and CDG karaoke, and Automix finds good points to blend one song into the next.</p></div><div><div class="row">{DJBTN.replace('class="btn"','class="btn dark"')}<a class="btn line" href="donate">Support it</a></div><p class="warn">Windows shows a blue warning because the installer isn't digitally signed. If you got yours from this page, click <b>More info</b>, then <b>Run anyway</b>.</p></div></div></section>
+<section class="info"><div class="w"><h2>Free, and open source</h2><div class="cols"><div><h3>What it costs</h3><p>Nothing. Candilix DJ is run on a not-for-profit basis. <a href="donate">Donations</a> are voluntary and go towards running costs, equipment and testing.</p></div><div><h3>Where it comes from</h3><p>It is built on Mixxx 2.5.7 and uses the same licence, the GNU GPL. The <a href="https://github.com/malsys66-bit/candilix/tree/candilix">source code is on GitHub</a>.</p></div></div></div></section>'''
+(S/'dj.html').write_text(page('dj','Candilix DJ: free DJ software for Windows','Mix music, video and karaoke, with next-song suggestions, Automix, a second screen and 160 controller layouts.',dj))
+# plugins
+grids=re.search(r'<section class="w list">.*?</section>',plug,re.S).group(0)
+more=lambda t,items:f'<h3 class="grp">{t}</h3><ul class="grid">'+''.join(f'<li class="txt"><h3>{a}</h3><p>{b}</p></li>' for a,b in items)+'</ul>'
+extra=more('In the Studio Pack',(('Strike','Plucks, mallets, steel pans and bells, worked out note by note with no samples.'),('Drums','Sixteen drums made from scratch, 72 beats and a song builder.'),('Acid','An acid bass machine with a 16-step sequencer.'),('Strings','A 1970s style string ensemble with the famous swirl.'),('Dub Echo','Tape echo, spring reverb and shimmer. Hold Throw to catch one word.'),('EQ','Cuts only when a sound turns harsh or boomy.'),('Pump','Pumping, gating and wobble in time with your song.'),('Finisher','Warmth, glue and loudness for a finished track, with one-button mastering.')))+more('On their own',(('FM Pro','A six-operator FM synth with 19 original sounds. It also opens .syx banks.'),('Session','Real recorded instruments and drum kits, and it plays any SFZ soundbank.')))
+grids=grids.replace('</section>',extra+'</section>')
+info=re.search(r'<section class="info">.*?</section>',plug,re.S).group(0)
+sha={l.split()[1]:l.split()[0] for l in open('/tmp/sha.txt')}
+det=re.search(r'<details>.*?</details>',info,re.S).group(0)
+newdet=re.sub(r'<p>Many of these.*?</p>',f'<p>Many of these plugins are open source, under the GNU GPL or AGPL. <a href="{REL}Candilix-Plugins-Source-Code.zip">Download the source code</a> (103 MB zip).</p>',det,count=1,flags=re.S)
+newdet=re.sub(r'(<p>[^<]*(<b>)?SHA-256.*)</details>',''.join(f'<p>SHA-256, {n}:<br><code>{h}</code></p>' for n,h in sha.items() if n.endswith('.zip') and 'Source' not in n)+'</details>',newdet,flags=re.S)
+newdet=newdet.replace('Full credits are in the manual.','The Studio Pack, FM Pro and Session credits are in the READ ME inside each zip. Full credits for the rest are in the manual.')
+info=info.replace(det,newdet)
+pl=f'''<section class="w head"><h1>Thirty plugins. All free.</h1><p>Made for FL Studio on Windows 10 and 11, by DJ Candilix. Use them in anything, including music you sell.</p></section>
+<section class="get" id="download"><div class="w"><h2>Get them</h2><div class="packs">
+{pack('Plugin Suite 1.1','Fifteen plugins and the APEX Pro app. Install this first.','suite','Download the suite','289 MB zip')}
+{pack('AI Pack 1.1','Adds DnB, Reggae and Stems, and updates APEX Pro, Rack, Talkbox 3 and VoxSong. Its AI button lets you describe a sound in words.','pack','Download the AI Pack','209 MB zip')}
+{pack('Studio Pack 1.3','Eight more plugins for drums, bass, strings and mastering, and the newest APEX Pro. Install it after the other two.','studio','Download the Studio Pack','38 MB zip')}
+{pack('FM Pro 1.1','A six-operator FM synth. Works on its own.','fm','Download FM Pro','4 MB zip')}
+{pack('Session 1.1','Real pianos, strings, guitars and drum kits. It comes in two parts: install 1.0, then the 1.1 update.','session','Download part 1','286 MB and 167 MB zips','<button class="btn line second" type="button" data-get="session2">Download part 2</button>')}
+</div><ol><li>Right-click each zip, choose <b>Extract All</b>, then run the Setup file inside.</li><li>In FL Studio, go to <b>Options &gt; Manage plugins &gt; Find installed plugins</b>.</li></ol><p style="margin-top:22px"><a class="btn line" href="{REL}Candilix-Plugins-Manual.pdf">Open the user manual (PDF)</a></p><p class="warn">The manual covers the Plugin Suite and the AI Pack. The others have a READ ME inside the zip.</p></div></section>
+{grids}{info}{terms}'''
+(S/'plugins.html').write_text(page('plugins','Free plugins for FL Studio, by Candilix','Thirty free synths, drums and effects for FL Studio on Windows.',pl,('downloads.js',),('pl',)))
+# music
+hero=re.search(r'<section class="hero">.*?</section>',old,re.S).group(0).replace('<h1>Genres Bow to No One</h1>','<h1>Music</h1>')
+rest=re.search(r'<section class="music".*?</section>',old,re.S).group(0)
+(S/'music.html').write_text(page('music','Music by DJ Candilix AKA Big Mark','Ska, reggae, soul, funk, disco and UK G-Funk from Manchester. Watch the videos and play the groove machine.',rest.replace('<h2>Pick a sleeve</h2>','<h1>Pick a sleeve</h1>')+hero.replace('<h1>Music</h1>','<h2>Join in</h2>'),('synth.js','site.js'),('yt',)))
+ab=re.search(r'<section class="about".*?</section>',old,re.S).group(0)
+abp=re.findall(r'<p.*?</p>',ab,re.S)
+(S/'about.html').write_text(page('about','About Big Mark, DJ Candilix','A DJ, songwriter and producer from Manchester.',f'''<section class="w aboutpg"><img src="assets/street.jpg" width="1280" height="720" alt="A figure in an orange cap and headphones walking past a record shop in the rain"><h1>Big Mark, from Manchester</h1><div class="txtcol">{''.join(abp)}</div><div class="row"><a class="btn" href="music">Hear the music</a><a class="btn line" href="https://www.youtube.com/@markl4491">YouTube</a><a class="btn line" href="https://soundcloud.com/user-134023347">SoundCloud</a></div></section>''',(),()))
+# existing pages: shared menu
+for f in ('manual','donate'):
+    p=(S/f'{f}.html').read_text(); p=re.sub(r'<div class="w top">.*?</nav></div>',lambda m:'<header class="w top">'+top(f)+'</header>',p,count=1,flags=re.S); (S/f'{f}.html').write_text(p)
+p=(S/'404.html').read_text(); p=re.sub(r'<div class="w top">.*?</nav></div>',lambda m:'<header class="w top">'+re.sub(r'(href|src)="(?!mailto)(?:\./)?',r'\1="/',top(''))+'</header>',p,count=1,flags=re.S).replace('<a class="btn" href="/manual">Go to the manual</a>','<a class="btn" href="/">Go to the front page</a>'); (S/'404.html').write_text(p)
+(S/'_headers').write_text((W/'_headers').read_text().replace("font-src 'self';","font-src 'self'; media-src 'self' blob:;"))
+(S/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>https://candilix.co.uk/{u}</loc></url>' for u in ('',*[n[0] for n in NAV]))+'</urlset>')
+js=(W/'downloads.js').read_text().split('\n')
+(S/'downloads.js').write_text(f'''// The plugin downloads: one place for names and addresses.
+const FILES = "{REL}";
+const LINKS = {{ suite: "Candilix-Plugin-Suite-1.1.zip", pack: "Candilix-AI-Pack-1.1.zip", studio: "Candilix-Studio-Pack-1.3.zip", fm: "Candilix-FM-Pro-1.1.zip", session: "Candilix-Session-1.0.zip", session2: "Candilix-Session-1.1-Update.zip" }};
+const NAMES = {{ suite: "Candilix Plugin Suite 1.1, 289 MB", pack: "Candilix AI Pack 1.1, 209 MB", studio: "Candilix Studio Pack 1.3, 38 MB", fm: "Candilix FM Pro 1.1, 4 MB", session: "Candilix Session, part 1, 286 MB", session2: "Candilix Session, part 2, 167 MB" }};
+'''+'\n'.join(l for l in js if l.startswith(('const box','document.querySelectorAll("[data-get','ok.onchange','go.onclick')))+'\n')
+(S/'film.js').write_text('''// The links ride along with the scenes: this repeats the film camera's own path.
+const v = document.getElementById("film"), rooms = [...document.querySelectorAll(".room")], pause = document.getElementById("pause"), box = v.parentElement;
+const T = 20, W = 8, still = matchMedia("(prefers-reduced-motion: reduce)");
+let stopped = still.matches, held = false;
+const cam = t => { const u = 4 * t / T; return [W * (u - .8 * Math.sin(2 * Math.PI * u) / (2 * Math.PI)), -7.2 + 2.1 * (.5 + .5 * Math.cos(2 * Math.PI * u))]; };
+function place() {
+  const w = box.clientWidth, h = box.clientHeight, vw = Math.max(w, h * 16 / 9), [cx, cy] = cam(v.currentTime % T);
+  rooms.forEach((a, i) => {
+    let d = i * W - cx; d -= 4 * W * Math.round(d / (4 * W));
+    const s = vw * (33 / 36) / (1.5 - cy), x = w / 2 + d * s, half = W / 2 * s;
+    a.style.width = 2 * half + "px"; a.style.transform = `translateX(${x - half}px)`; a.style.visibility = x + half < 0 || x - half > w ? "hidden" : "visible";
+  });
+}
+const sync = () => { if (!v.src) return; stopped || held ? v.pause() : v.play().catch(() => {}); box.classList.toggle("off", stopped); pause.setAttribute("aria-label", stopped ? "Play the film" : "Pause the film"); };
+// Load the whole film first, so it loops without a gap and can jump to any scene in every browser.
+fetch(v.dataset.src).then(r => r.ok ? r.blob() : Promise.reject()).then(b => { v.src = URL.createObjectURL(b); sync(); }).catch(() => { v.src = v.dataset.src; sync(); });
+(function loop() { place(); requestAnimationFrame(loop); })();
+pause.onclick = () => { stopped = !stopped; sync(); };
+// Hold the film while someone aims at a button, or reaches one with the Tab key.
+rooms.forEach((a, i) => { const b = a.firstElementChild;
+  b.onpointerenter = e => { if (e.pointerType === "mouse") { held = true; sync(); } }; b.onpointerleave = () => { held = false; sync(); };
+  a.onfocus = () => { if (a.matches(":focus-visible")) { held = true; v.currentTime = i * T / 4; sync(); } }; a.onblur = () => { held = false; sync(); };
+});
+new IntersectionObserver(([e]) => { if (!e.isIntersecting) v.pause(); else sync(); }).observe(box);
+''')
+(S/'home.css').write_text('''/* front page film */
+.home .top{padding:12px 0}.film{position:relative;overflow:hidden;background:#000;height:min(56.25vw,100svh - 190px);min-height:min(440px,70svh)}.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.rooms{position:absolute;inset:0}.room{position:absolute;top:0;left:0;height:100%;display:flex;align-items:flex-end;justify-content:center;padding-bottom:clamp(22px,4.5vh,46px);text-decoration:none;outline-offset:-8px;will-change:transform}.room .btn{font-size:clamp(18px,1.6vw,23px);min-height:56px;padding:12px 28px;box-shadow:0 10px 30px #000a;white-space:nowrap}.room:hover .btn{background:#ffa552}
+.pause{position:absolute;right:16px;top:16px;width:48px;height:48px;border:0;border-radius:50%;background:#17181dcc;color:#fff;cursor:pointer;display:grid;place-items:center}.pause:hover{background:#17181d}.pause svg{fill:currentColor}.pl,.off .pa{display:none}.off .pl{display:block}
+.intro{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(20px,5vw,72px);align-items:center;padding:clamp(34px,5vw,76px) 0 clamp(48px,6vw,90px)}.intro h1{font-size:clamp(42px,6.8vw,92px)}.intro p{font-size:20px;margin-bottom:24px}
+.feature{display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(24px,5vw,64px);align-items:center;padding:clamp(48px,6vw,88px) 0}.feature+.feature{padding-top:0}.feature img{border-radius:6px;box-shadow:0 24px 60px #0008}.feature p{margin:18px 0 24px;color:var(--soft);font-size:19px}.flip{grid-template-columns:1fr 1.45fr}.flip img{order:2}
+.warn{margin:26px 0 0;max-width:70ch}.pack small a{color:var(--ink)}.get .btn.line:hover{background:#17181d1f}.pack .btn.line:hover{background:var(--raised)}
+.fine{font-size:16px!important;margin-top:14px!important}.wide{border-radius:6px;box-shadow:0 24px 60px #0008;width:100%}.grid.two{grid-template-columns:1fr 1fr;gap:44px 34px}.cap{position:relative;aspect-ratio:16/9;background:#0c0d10;border-radius:4px;overflow:hidden}.cap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}.cap img[src*=skins]{object-fit:contain}.grid.two h3{font-size:24px;margin-top:16px}.grid.two p{max-width:56ch}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:24px clamp(24px,5vw,64px);align-items:end}.split p{font-size:19px;margin:0}.split .warn{font-size:17px;margin-top:20px}.split h2{margin-bottom:14px}
+#download .packs{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.txt{border-top:3px solid var(--orange);padding-top:4px}.pack .second{margin-top:10px}
+.aboutpg{padding-bottom:80px}.aboutpg img{width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:6px}.aboutpg h1{font-size:clamp(38px,6.4vw,82px);margin:36px 0 22px}.txtcol p{font-size:20px;max-width:66ch}.txtcol+.row{margin-top:26px}.music h1{font-size:clamp(40px,7vw,86px)}.hero h2{margin-bottom:28px}
+.top nav{flex-wrap:wrap}
+@media(max-width:860px){.intro,.feature,.split,.grid.two{grid-template-columns:minmax(0,1fr)}.flip img{order:0}.film{height:64svh}}
+@media(max-width:560px){.top nav{gap:0}.top nav a{padding:10px 9px;font-size:16px}}
+''')
+st=(S/'style.css').read_text()
+if 'home nav' not in st: (S/'style.css').write_text(st+'\n/* home nav */.top nav{flex-wrap:wrap}@media(max-width:560px){.top nav{gap:0}.top nav a{padding:10px 9px;font-size:16px}}\n')
