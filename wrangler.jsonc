@@ -1,0 +1,7 @@
+{
+  // candilix.co.uk: the site is the "public" folder, with no server code.
+  "name": "purple-paper-e129",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": { "directory": "./public", "not_found_handling": "404-page" }
+}
