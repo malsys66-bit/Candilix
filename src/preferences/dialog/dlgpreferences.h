@@ -65,6 +65,7 @@ class DlgPreferences : public QDialog, public Ui::DlgPreferencesDlg {
   public slots:
     void changePage(QTreeWidgetItem* pCurrent, QTreeWidgetItem* pPrevious);
     void showSoundHardwarePage();
+    void showControllerPage();
     void slotButtonPressed(QAbstractButton* pButton);
   signals:
     void closeDlg();

@@ -12,7 +12,7 @@
 #define MIXXX_ICON_PATH ":/images/icons/scalable/apps/mixxx.svg"
 #define MIXXX_LOGO_PATH ":/images/mixxx_logo.svg"
 
-#define CANDILIX_VERSION        "1.0.9"
+#define CANDILIX_VERSION        "1.1.0"
 #define CANDILIX_CONTACT_URL    "mailto:DJ_Candilix@outlook.com"
 #define MIXXX_WEBSITE_URL       "https://www.mixxx.org"
 #define MIXXX_WEBSITE_SHORT_URL "www.mixxx.org"

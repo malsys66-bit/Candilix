@@ -6,19 +6,19 @@
 #ExplorerFiles,
 #NextSongList,
 WFileExplorer QLineEdit {
-  background-color: #0f1015;
-  alternate-background-color: #0c0c10;
-  color: #d9d6d0;
-  border: 1px solid #1c1e27;
-  selection-color: #ffffff;
-  selection-background-color: #30404c;
+  background-color: @list;
+  alternate-background-color: @list2;
+  color: @text;
+  border: 1px solid @button;
+  selection-color: @onselected;
+  selection-background-color: @selected;
   outline: none;
 }
 #ExplorerFolders:focus,
 #ExplorerFiles:focus,
 #NextSongList:focus,
 WFileExplorer QLineEdit:focus {
-  border: 1px solid #ff8c24;
+  border: 1px solid @accent;
 }
 #ExplorerFolders::item,
 #ExplorerFiles::item,
@@ -27,17 +27,17 @@ WFileExplorer QLineEdit:focus {
 }
 #ExplorerFolders::item:selected,
 #ExplorerFiles::item:selected {
-  background-color: #30404c;
-  color: #ffffff;
+  background-color: @selected;
+  color: @onselected;
 }
 #ExplorerFound {
-  color: #9b9ca8;
+  color: @dim;
   padding: 1px 4px;
 }
 WFileExplorer QHeaderView::section,
 WNextSong QHeaderView::section {
-  background-color: #1c1e27;
-  color: #9b9ca8;
+  background-color: @header;
+  color: @dim;
   border: 0px;
   padding: 2px 4px;
 }
@@ -45,10 +45,11 @@ WFileExplorer QToolButton,
 WNextSong QPushButton,
 WNextSong QComboBox,
 #VideoControls WVideoMenu,
+WSkinMenu,
 WPushButton#VideoButton {
-  background-color: #1c1e27;
-  color: #d9d6d0;
-  border: 1px solid #2d303e;
+  background-color: @button;
+  color: @text;
+  border: 1px solid @edge;
   border-radius: 2px;
   padding: 2px 6px;
   font-weight: bold;
@@ -59,21 +60,22 @@ WPushButton#VideoButton {
 }
 WPushButton#VideoButton[displayValue="1"],
 WPushButton#VideoButton[pressed="true"] {
-  background-color: #ff8c24;
-  color: #17181d;
+  background-color: @accent;
+  color: @onaccent;
 }
 WFileExplorer QToolButton:hover,
 WNextSong QPushButton:hover,
 WNextSong QComboBox:hover,
-#VideoControls WVideoMenu:hover {
-  border: 1px solid #ff8c24;
+#VideoControls WVideoMenu:hover,
+WSkinMenu:hover {
+  border: 1px solid @accent;
 }
 WFileExplorer QMenu,
 WNextSong QMenu,
 WVideoMenu QMenu {
-  background-color: #1c1e27;
-  color: #d9d6d0;
-  border: 1px solid #2d303e;
+  background-color: @button;
+  color: @text;
+  border: 1px solid @edge;
 }
 WFileExplorer QMenu::item,
 WNextSong QMenu::item,
@@ -83,35 +85,36 @@ WVideoMenu QMenu::item {
 WFileExplorer QMenu::item:selected,
 WNextSong QMenu::item:selected,
 WVideoMenu QMenu::item:selected {
-  background-color: #ff8c24;
-  color: #17181d;
+  background-color: @accent;
+  color: @onaccent;
 }
 WFileExplorer QMenu::item:disabled,
 WVideoMenu QMenu::item:disabled {
-  color: #6f717f;
+  color: @off;
 }
 #VideoPanel {
-  background-color: #101116;
+  background-color: @panel;
   padding: 0px 3px;
 }
 #ExplorerBox {
   padding: 2px;
 }
 #NextSongList::item:selected {
-  background-color: #30404c;
+  background-color: @selected;
+  color: @onselected;
 }
 WNextSong QComboBox QAbstractItemView {
-  background-color: #1c1e27;
-  color: #d9d6d0;
-  selection-background-color: #ff8c24;
-  selection-color: #17181d;
+  background-color: @button;
+  color: @text;
+  selection-background-color: @accent;
+  selection-color: @onaccent;
 }
 #NextSongTitle {
-  color: #ff8c24;
+  color: @title;
   font-weight: bold;
 }
 #NextSongPlaying {
-  color: #9b9ca8;
+  color: @dim;
 }
 #NextSongBox {
   padding: 2px;
@@ -121,19 +124,67 @@ WNextSong QComboBox QAbstractItemView {
 #ExplorerSplitter::handle,
 WFileExplorer QSplitter,
 WFileExplorer QSplitter::handle {
-  background-color: #14151b;
+  background-color: @panel;
   border: 0px;
 }
 #ExplorerSplitter::handle:hover,
 WFileExplorer QSplitter::handle:hover {
-  background-color: #ff8c24;
+  background-color: @accent;
 }
 
 #VideoControls WVideoMenu[on="true"] {
-  background-color: #ff8c24;
-  color: #17181d;
+  background-color: @accent;
+  color: @onaccent;
 }
 #VideoControls WVideoMenu {
   padding: 2px 9px 2px 3px;
   margin: 0px 1px;
+}
+
+/************** Readable buttons and labels ****************/
+
+/* A button that is on: the accent colour, like the buttons under the video */
+#GuiToggleButton[displayValue="1"],
+#SkinSettingsToggle[displayValue="1"] {
+  background-color: @accent;
+  color: @onaccent;
+}
+#GuiToggleButton[displayValue="0"],
+#SkinSettingsToggle[displayValue="0"],
+#MainMenu,
+#MainMenu::item,
+#SamplerBpm,
+#SamplerBpmMini,
+WEffectSelector:!editable,
+WEffectSelector:!editable:on,
+WEffectChainPresetSelector:!editable,
+WEffectChainPresetSelector:!editable:on,
+#fadeModeCombobox:!editable,
+#fadeModeCombobox:!editable:on,
+WBeatSpinBox {
+  color: @text;
+}
+#MixerMainHeadphone #KnobLabel,
+#MixerMainHeadphone #FxAssignButtons WPushButton[displayValue="0"],
+#FxAssignButtons WPushButton[displayValue="0"],
+#LatencyLabel,
+#FxUnitLabel,
+#KnobLabel,
+#FxKnobLabel,
+#FxButtonLabel,
+WTrackTableViewHeader {
+  color: @dim;
+}
+#GuiToggleButton,
+#SkinSettingsToggle {
+  font-weight: bold;
+}
+WSkinMenu {
+  padding: 1px 12px 1px 6px;
+  margin: 0px 4px;
+}
+WPushButton#PlayDeck[displayValue="0"],
+WPushButton#PlayDeckMini[displayValue="0"],
+WPushButton#PlaySampler[displayValue="0"] {
+  background-color: @button;
 }

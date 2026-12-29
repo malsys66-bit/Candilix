@@ -64,6 +64,8 @@ class MixxxMainWindow : public QMainWindow {
     void slotFileLoadSongPlayer(int deck);
     /// show the preferences dialog
     void slotOptionsPreferences();
+    /// the window with all DJ controllers
+    void slotShowControllers();
     /// show the about dialog
     void slotHelpAbout();
     // show keywheel

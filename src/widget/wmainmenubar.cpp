@@ -252,22 +252,6 @@ void WMainMenuBar::initialize() {
             ConfigKey(kSkinGroup, QStringLiteral("show_settings")));
     pViewMenu->addAction(pViewShowSkinSettings);
 
-    // Microphone Section
-    QString showMicrophoneTitle = tr("Show Microphone Section");
-    QString showMicrophoneText = tr("Show the microphone section of the Candilix DJ interface.") +
-            " " + mayNotBeSupported;
-    auto* pViewShowMicrophone = new QAction(showMicrophoneTitle, this);
-    pViewShowMicrophone->setCheckable(true);
-    pViewShowMicrophone->setShortcut(
-        QKeySequence(m_pKbdConfig->getValue(
-            ConfigKey("[KeyboardShortcuts]", "ViewMenu_ShowMicrophone"),
-            tr("Ctrl+2", "Menubar|View|Show Microphone Section"))));
-    pViewShowMicrophone->setStatusTip(showMicrophoneText);
-    pViewShowMicrophone->setWhatsThis(buildWhatsThis(showMicrophoneTitle, showMicrophoneText));
-    createVisibilityControl(pViewShowMicrophone,
-            ConfigKey(kSkinGroup, QStringLiteral("show_microphones")));
-    pViewMenu->addAction(pViewShowMicrophone);
-
 #ifdef __VINYLCONTROL__
     QString showVinylControlTitle = tr("Show Vinyl Control Section");
     QString showVinylControlText = tr("Show the vinyl control section of the Candilix DJ interface.") +
@@ -503,6 +487,11 @@ void WMainMenuBar::initialize() {
     pOptionsPreferences->setMenuRole(QAction::PreferencesRole);
     connect(pOptionsPreferences, &QAction::triggered, this, &WMainMenuBar::showPreferences);
     pOptionsMenu->addAction(pOptionsPreferences);
+
+    auto* pOptionsControllers = new QAction(tr("&DJ Controllers..."), this);
+    pOptionsControllers->setMenuRole(QAction::NoRole);
+    connect(pOptionsControllers, &QAction::triggered, this, &WMainMenuBar::showControllers);
+    pOptionsMenu->addAction(pOptionsControllers);
 
     addMenu(pOptionsMenu);
 

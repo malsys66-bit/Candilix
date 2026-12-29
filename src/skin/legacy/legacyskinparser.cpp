@@ -9,9 +9,11 @@
 #include <QtDebug>
 #include <QtGlobal>
 
+#include "candilix/songkind.h"
 #include "candilix/wdeckdroparea.h"
 #include "candilix/wfileexplorer.h"
 #include "candilix/wnextsong.h"
+#include "candilix/wskinmenu.h"
 #include "candilix/wvideoscreen.h"
 #include "control/controlobject.h"
 #include "controllers/controllerlearningeventfilter.h"
@@ -334,6 +336,10 @@ QWidget* LegacySkinParser::parseSkin(const QString& skinPath, QWidget* pParent) 
 
     m_pContext = std::make_unique<SkinContext>(m_pConfig, skinPath + "/skin.xml");
     m_pContext->setSkinBasePath(skinPath);
+    // Candilix: the colours of the song titles have to be readable on a light skin
+    candilix::setLightSkin(skinPath.endsWith(QLatin1String("Candilix")) &&
+            m_pConfig->getValueString(ConfigKey("[Config]", "Scheme")) ==
+                    QLatin1String("Daylight"));
 
     if (m_pParent) {
         qDebug() << "ERROR: Somehow a parent already exists -- you are probably re-using a LegacySkinParser which is not advisable!";
@@ -643,6 +649,11 @@ QList<QWidget*> LegacySkinParser::parseNode(const QDomElement& node) {
         auto* pEffectsMenu = new WVideoEffectsMenu(m_pParent);
         commonWidgetSetup(node, pEffectsMenu, false);
         result = wrapWidget(pEffectsMenu);
+    } else if (nodeName == "SkinMenu") {
+        auto* pSkinMenu = new WSkinMenu(
+                m_pParent, m_pConfig, getSchemeList(m_pContext->getSkinBasePath()));
+        commonWidgetSetup(node, pSkinMenu, false);
+        result = wrapWidget(pSkinMenu);
     } else if (nodeName == "LibrarySidebar") {
         result = wrapWidget(parseLibrarySidebar(node));
     } else if (nodeName == "Library") {

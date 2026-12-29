@@ -177,11 +177,11 @@
       <!-- Waveform & Overview colors -->
       <!-- This is a hack to have a grey background in empty decks.
           When a track is loaded the bg gets darker for better contrast -->
-      <SetVariable name="BgColorOverview_12">#1d1e25</SetVariable>
-      <SetVariable name="BgColorOverview_34">#1a222b</SetVariable>
+      <SetVariable name="BgColorOverview_12">#1e1f24</SetVariable>
+      <SetVariable name="BgColorOverview_34">#1a2129</SetVariable>
       <SetVariable name="BgColorOverview_SamPre">rgba(15, 15, 15, 20)</SetVariable>
       <SetVariable name="BgColorWaveform_12">#101116</SetVariable>
-      <SetVariable name="BgColorWaveform_34">#10161c</SetVariable>
+      <SetVariable name="BgColorWaveform_34">#151920</SetVariable>
       <SetVariable name="SignalColor_12">#ff8c24</SetVariable>
       <SetVariable name="SignalColor_34">#6fb1d8</SetVariable>
 
@@ -199,12 +199,12 @@
       <SetVariable name="BeatColor">#999</SetVariable>
       <SetVariable name="PlayPosColor">#ffffff</SetVariable>
       <SetVariable name="CueColor">#ff5a3c</SetVariable>
-      <SetVariable name="LoopColor">#ffd08a</SetVariable>
-      <SetVariable name="IntroOutroColor">#3d6f92</SetVariable>
+      <SetVariable name="LoopColor">#ffc692</SetVariable>
+      <SetVariable name="IntroOutroColor">#3d6177</SetVariable>
       <SetVariable name="PlayedOverlayColor">#dd151515</SetVariable>
       <SetVariable name="EndOfTrackColor">#f856e7</SetVariable>
-      <SetVariable name="SlipBorderOutlineColor">#ffcf9c</SetVariable>
-      <SetVariable name="PassthroughLabelColor">#b24c12</SetVariable>
+      <SetVariable name="SlipBorderOutlineColor">#ffc692</SetVariable>
+      <SetVariable name="PassthroughLabelColor">#ff8c24</SetVariable>
       <SetVariable name="OverviewFontSizeDeck">13</SetVariable>
       <SetVariable name="OverviewFontSizeDeckMini">11</SetVariable>
       <SetVariable name="OverviewFontSizeSampler">10</SetVariable>
@@ -236,11 +236,11 @@
       <SetVariable name="ArcRoundCaps">true</SetVariable>
       <!-- Arc Colors -->
       <SetVariable name="ArcColorEq">#ff8c24</SetVariable>
-      <SetVariable name="ArcColorGain">#ffcf9c</SetVariable>
+      <SetVariable name="ArcColorGain">#ffc692</SetVariable>
       <SetVariable name="ArcColorFx12Quick">#ff8c24</SetVariable>
       <SetVariable name="ArcColorFx34">#6fb1d8</SetVariable>
-      <SetVariable name="ArcColorFxParameter">#9b9ca8</SetVariable>
-      <SetVariable name="ArcColorGainLow">#b45f14</SetVariable>
+      <SetVariable name="ArcColorFxParameter">#b9bac6</SetVariable>
+      <SetVariable name="ArcColorGainLow">#b26219</SetVariable>
       <SetVariable name="ArcColorMstBal">#ff5a3c</SetVariable>
       <SetVariable name="ArcColorFxMix">#ff5a3c</SetVariable>
       <!-- Knob pointers = suffix for indicator image url -->
@@ -257,12 +257,1009 @@
       <SetVariable name="BarBgColor">#0c0d10</SetVariable>
       <SetVariable name="BarColorVolume">#ff8c24</SetVariable>
       <SetVariable name="BarColorCrossfader">#ff8c24</SetVariable>
-      <SetVariable name="BarColorPitch">#9b9ca8</SetVariable>
+      <SetVariable name="BarColorPitch">#b9bac6</SetVariable>
       <SetVariable name="BarWidth">2</SetVariable>
       <SetVariable name="BarMarginVolume">8,8</SetVariable>
       <SetVariable name="BarMarginPitch">7,8</SetVariable>
       <SetVariable name="BarMarginPitchSampler">5,5</SetVariable>
       <SetVariable name="BarMarginCrossfader">7,7</SetVariable>
+      <SetVariable name="RgbLow">#ff8c24</SetVariable>
+      <SetVariable name="RgbMid">#ffe0b0</SetVariable>
+      <SetVariable name="RgbHigh">#6fb1d8</SetVariable>
+    </Scheme><!-- PaleMoon -->
+    <Scheme>
+      <Name>Neon Nights</Name>
+      <!-- Mix any of the existing button, knob, slider or style theme subsets.
+        The button templates for example link to skins:Candilix/BtnTheme/buttons/btn_...
+
+        BtnScheme     borders / background images for pushbuttons, spinboxes,
+                      effect selector, AutoDJ fade mode selector.
+                      If 'BtnSize' variable is undefined it links to transparent
+                      dummy icons like btn_embedded__active.svg
+              Note:   Icons for buttons that have images set in xml already are set
+                      in the respective style-[theme].qss
+        KnobScheme    guess what
+        SliderScheme  ...exactly!
+        StyleScheme   icons & backgrounds for library, splitters, spinnies,
+                      VU meter, default cover art etc. -->
+      <LaunchImageStyle>
+        LaunchImage {
+          background-color: #1b0f2b;
+        }
+        QLabel {
+          image: url(skins:Candilix/neon/style/mixxx_logo.svg);
+          padding: 0;
+          margin: 0px 2px 0px 2px;
+          border: none;
+          min-width: 160px;
+          max-width: 160px;
+          min-height: 40px;
+          max-height: 40px;
+        }
+        QProgressBar {
+          background: url(skins:Candilix/neon/style/progressbar_bg.svg);
+          border: none;
+          min-width: 164px;
+          max-width: 164px;
+          min-height: 5px;
+          max-height: 5px;
+        }
+        QProgressBar::chunk {
+          background: url(skins:Candilix/neon/style/progressbar.svg);
+        }
+      </LaunchImageStyle>
+
+      <Style src="skins:Candilix/style_neon.qss"/>
+
+      <SetVariable name="BtnScheme">neon</SetVariable>
+      <SetVariable name="KnobScheme">neon</SetVariable>
+      <SetVariable name="SliderScheme">neon</SetVariable>
+      <SetVariable name="StyleScheme">neon</SetVariable>
+
+      <!-- Waveform & Overview colors -->
+      <!-- This is a hack to have a grey background in empty decks.
+          When a track is loaded the bg gets darker for better contrast -->
+      <SetVariable name="BgColorOverview_12">#231a2b</SetVariable>
+      <SetVariable name="BgColorOverview_34">#192034</SetVariable>
+      <SetVariable name="BgColorOverview_SamPre">rgba(15, 15, 15, 20)</SetVariable>
+      <SetVariable name="BgColorWaveform_12">#150b1d</SetVariable>
+      <SetVariable name="BgColorWaveform_34">#171628</SetVariable>
+      <SetVariable name="SignalColor_12">#ff5cc8</SetVariable>
+      <SetVariable name="SignalColor_34">#3fe0ff</SetVariable>
+
+      <!-- Only named colors are accepted, see w3 color chart
+          https://www.w3.org/wiki/CSS/Properties/color/keywords -->
+      <SetVariable name="SignalHighColor">lightsteelblue</SetVariable><!-- #0000cd -->
+      <SetVariable name="SignalMidColor">navajowhite</SetVariable><!-- #006400 -->
+      <SetVariable name="SignalLowColor">darkorange</SetVariable><!-- #ff4500 -->
+
+      <SetVariable name="DimBrightThresholdOverview">127</SetVariable>
+      <SetVariable name="DimBrightThresholdWaveform">105</SetVariable>
+      <SetVariable name="DimBrightThresholdHotcueBtn">105</SetVariable>
+
+      <SetVariable name="AxesColor">#999</SetVariable>
+      <SetVariable name="BeatColor">#999</SetVariable>
+      <SetVariable name="PlayPosColor">#ffffff</SetVariable>
+      <SetVariable name="CueColor">#ff5a3c</SetVariable>
+      <SetVariable name="LoopColor">#ffaee4</SetVariable>
+      <SetVariable name="IntroOutroColor">#237b8c</SetVariable>
+      <SetVariable name="PlayedOverlayColor">#dd151515</SetVariable>
+      <SetVariable name="EndOfTrackColor">#f856e7</SetVariable>
+      <SetVariable name="SlipBorderOutlineColor">#ffaee4</SetVariable>
+      <SetVariable name="PassthroughLabelColor">#ff5cc8</SetVariable>
+      <SetVariable name="OverviewFontSizeDeck">13</SetVariable>
+      <SetVariable name="OverviewFontSizeDeckMini">11</SetVariable>
+      <SetVariable name="OverviewFontSizeSampler">10</SetVariable>
+      <SetVariable name="OverviewFontSizePreview">9</SetVariable>
+
+      <!-- Set the button icons used by templates in LateNight/controls/button...xml
+           There, those border icons are stacked on top of the additional icons set in css.
+           Other buttons that use text (like vinyl controls and Fx assign button) are styled
+           in css via
+              border-width: 2px;
+              border-image: url(skins:Candilix/path/to/btn_icon.svg) 2 2 2 2;
+        Example themes: (in PaleMoon only the embedded style is used)
+        * elevated: domed buttons that stand out, with a 3D border and a drop shadow
+        * embedded: slightly domed buttons that seem leveled with surface and a surrounding groove
+       -->
+      <!-- Buttons in top-level containers like mixer, rate controls, collapsed FxUnits etc. -->
+      <SetVariable name="TopRegion_BtnType">embedded</SetVariable>
+      <!-- Buttons in subregions like transport row, mic/aux units etc. -->
+      <SetVariable name="SubRegion_BtnType">embedded</SetVariable>
+
+      <!-- Knob settings -->
+      <SetVariable name="PotiMinAngle">-130</SetVariable>
+      <SetVariable name="PotiMaxAngle">130</SetVariable>
+      <!-- Arc Settings -->
+      <SetVariable name="ArcRadiusBig">14.5</SetVariable>
+      <SetVariable name="ArcRadiusCompact">12.5</SetVariable>
+      <SetVariable name="ArcRadiusSmall">12.0</SetVariable>
+      <SetVariable name="ArcThicknessBig">2</SetVariable>
+      <SetVariable name="ArcRoundCaps">true</SetVariable>
+      <!-- Arc Colors -->
+      <SetVariable name="ArcColorEq">#ff5cc8</SetVariable>
+      <SetVariable name="ArcColorGain">#ffaee4</SetVariable>
+      <SetVariable name="ArcColorFx12Quick">#ff5cc8</SetVariable>
+      <SetVariable name="ArcColorFx34">#3fe0ff</SetVariable>
+      <SetVariable name="ArcColorFxParameter">#b9bac6</SetVariable>
+      <SetVariable name="ArcColorGainLow">#b2408c</SetVariable>
+      <SetVariable name="ArcColorMstBal">#ff5a3c</SetVariable>
+      <SetVariable name="ArcColorFxMix">#ff5a3c</SetVariable>
+      <!-- Knob pointers = suffix for indicator image url -->
+      <SetVariable name="KnobColorEq">grey</SetVariable>
+      <SetVariable name="KnobColorQuickEffect">green</SetVariable>
+      <SetVariable name="KnobColorFx12">green</SetVariable>
+      <SetVariable name="KnobColorFx34">blue</SetVariable>
+      <SetVariable name="KnobColorFxParameter">grey</SetVariable>
+      <!-- Size of the small EQ kill indicators:
+          svg is 6x6 px, set size to '0f,0f' to hide them -->
+      <SetVariable name="EqKillDotSize">9f,9f</SetVariable>
+
+      <!-- Slider bar settings -->
+      <SetVariable name="BarBgColor">#0c0d10</SetVariable>
+      <SetVariable name="BarColorVolume">#ff5cc8</SetVariable>
+      <SetVariable name="BarColorCrossfader">#ff5cc8</SetVariable>
+      <SetVariable name="BarColorPitch">#b9bac6</SetVariable>
+      <SetVariable name="BarWidth">2</SetVariable>
+      <SetVariable name="BarMarginVolume">8,8</SetVariable>
+      <SetVariable name="BarMarginPitch">7,8</SetVariable>
+      <SetVariable name="BarMarginPitchSampler">5,5</SetVariable>
+      <SetVariable name="BarMarginCrossfader">7,7</SetVariable>
+      <SetVariable name="RgbLow">#ff5cc8</SetVariable>
+      <SetVariable name="RgbMid">#c9a6ff</SetVariable>
+      <SetVariable name="RgbHigh">#3fe0ff</SetVariable>
+    </Scheme><!-- PaleMoon -->
+    <Scheme>
+      <Name>Ocean Blue</Name>
+      <!-- Mix any of the existing button, knob, slider or style theme subsets.
+        The button templates for example link to skins:Candilix/BtnTheme/buttons/btn_...
+
+        BtnScheme     borders / background images for pushbuttons, spinboxes,
+                      effect selector, AutoDJ fade mode selector.
+                      If 'BtnSize' variable is undefined it links to transparent
+                      dummy icons like btn_embedded__active.svg
+              Note:   Icons for buttons that have images set in xml already are set
+                      in the respective style-[theme].qss
+        KnobScheme    guess what
+        SliderScheme  ...exactly!
+        StyleScheme   icons & backgrounds for library, splitters, spinnies,
+                      VU meter, default cover art etc. -->
+      <LaunchImageStyle>
+        LaunchImage {
+          background-color: #0d1c30;
+        }
+        QLabel {
+          image: url(skins:Candilix/ocean/style/mixxx_logo.svg);
+          padding: 0;
+          margin: 0px 2px 0px 2px;
+          border: none;
+          min-width: 160px;
+          max-width: 160px;
+          min-height: 40px;
+          max-height: 40px;
+        }
+        QProgressBar {
+          background: url(skins:Candilix/ocean/style/progressbar_bg.svg);
+          border: none;
+          min-width: 164px;
+          max-width: 164px;
+          min-height: 5px;
+          max-height: 5px;
+        }
+        QProgressBar::chunk {
+          background: url(skins:Candilix/ocean/style/progressbar.svg);
+        }
+      </LaunchImageStyle>
+
+      <Style src="skins:Candilix/style_ocean.qss"/>
+
+      <SetVariable name="BtnScheme">ocean</SetVariable>
+      <SetVariable name="KnobScheme">ocean</SetVariable>
+      <SetVariable name="SliderScheme">ocean</SetVariable>
+      <SetVariable name="StyleScheme">ocean</SetVariable>
+
+      <!-- Waveform & Overview colors -->
+      <!-- This is a hack to have a grey background in empty decks.
+          When a track is loaded the bg gets darker for better contrast -->
+      <SetVariable name="BgColorOverview_12">#19222c</SetVariable>
+      <SetVariable name="BgColorOverview_34">#172435</SetVariable>
+      <SetVariable name="BgColorOverview_SamPre">rgba(15, 15, 15, 20)</SetVariable>
+      <SetVariable name="BgColorWaveform_12">#0a141f</SetVariable>
+      <SetVariable name="BgColorWaveform_34">#111c2a</SetVariable>
+      <SetVariable name="SignalColor_12">#33d1f0</SetVariable>
+      <SetVariable name="SignalColor_34">#8fb4ff</SetVariable>
+
+      <!-- Only named colors are accepted, see w3 color chart
+          https://www.w3.org/wiki/CSS/Properties/color/keywords -->
+      <SetVariable name="SignalHighColor">lightsteelblue</SetVariable><!-- #0000cd -->
+      <SetVariable name="SignalMidColor">navajowhite</SetVariable><!-- #006400 -->
+      <SetVariable name="SignalLowColor">darkorange</SetVariable><!-- #ff4500 -->
+
+      <SetVariable name="DimBrightThresholdOverview">127</SetVariable>
+      <SetVariable name="DimBrightThresholdWaveform">105</SetVariable>
+      <SetVariable name="DimBrightThresholdHotcueBtn">105</SetVariable>
+
+      <SetVariable name="AxesColor">#999</SetVariable>
+      <SetVariable name="BeatColor">#999</SetVariable>
+      <SetVariable name="PlayPosColor">#ffffff</SetVariable>
+      <SetVariable name="CueColor">#ff5a3c</SetVariable>
+      <SetVariable name="LoopColor">#99e8f8</SetVariable>
+      <SetVariable name="IntroOutroColor">#4f638c</SetVariable>
+      <SetVariable name="PlayedOverlayColor">#dd151515</SetVariable>
+      <SetVariable name="EndOfTrackColor">#f856e7</SetVariable>
+      <SetVariable name="SlipBorderOutlineColor">#99e8f8</SetVariable>
+      <SetVariable name="PassthroughLabelColor">#33d1f0</SetVariable>
+      <SetVariable name="OverviewFontSizeDeck">13</SetVariable>
+      <SetVariable name="OverviewFontSizeDeckMini">11</SetVariable>
+      <SetVariable name="OverviewFontSizeSampler">10</SetVariable>
+      <SetVariable name="OverviewFontSizePreview">9</SetVariable>
+
+      <!-- Set the button icons used by templates in LateNight/controls/button...xml
+           There, those border icons are stacked on top of the additional icons set in css.
+           Other buttons that use text (like vinyl controls and Fx assign button) are styled
+           in css via
+              border-width: 2px;
+              border-image: url(skins:Candilix/path/to/btn_icon.svg) 2 2 2 2;
+        Example themes: (in PaleMoon only the embedded style is used)
+        * elevated: domed buttons that stand out, with a 3D border and a drop shadow
+        * embedded: slightly domed buttons that seem leveled with surface and a surrounding groove
+       -->
+      <!-- Buttons in top-level containers like mixer, rate controls, collapsed FxUnits etc. -->
+      <SetVariable name="TopRegion_BtnType">embedded</SetVariable>
+      <!-- Buttons in subregions like transport row, mic/aux units etc. -->
+      <SetVariable name="SubRegion_BtnType">embedded</SetVariable>
+
+      <!-- Knob settings -->
+      <SetVariable name="PotiMinAngle">-130</SetVariable>
+      <SetVariable name="PotiMaxAngle">130</SetVariable>
+      <!-- Arc Settings -->
+      <SetVariable name="ArcRadiusBig">14.5</SetVariable>
+      <SetVariable name="ArcRadiusCompact">12.5</SetVariable>
+      <SetVariable name="ArcRadiusSmall">12.0</SetVariable>
+      <SetVariable name="ArcThicknessBig">2</SetVariable>
+      <SetVariable name="ArcRoundCaps">true</SetVariable>
+      <!-- Arc Colors -->
+      <SetVariable name="ArcColorEq">#33d1f0</SetVariable>
+      <SetVariable name="ArcColorGain">#99e8f8</SetVariable>
+      <SetVariable name="ArcColorFx12Quick">#33d1f0</SetVariable>
+      <SetVariable name="ArcColorFx34">#8fb4ff</SetVariable>
+      <SetVariable name="ArcColorFxParameter">#b9bac6</SetVariable>
+      <SetVariable name="ArcColorGainLow">#2492a8</SetVariable>
+      <SetVariable name="ArcColorMstBal">#ff5a3c</SetVariable>
+      <SetVariable name="ArcColorFxMix">#ff5a3c</SetVariable>
+      <!-- Knob pointers = suffix for indicator image url -->
+      <SetVariable name="KnobColorEq">grey</SetVariable>
+      <SetVariable name="KnobColorQuickEffect">green</SetVariable>
+      <SetVariable name="KnobColorFx12">green</SetVariable>
+      <SetVariable name="KnobColorFx34">blue</SetVariable>
+      <SetVariable name="KnobColorFxParameter">grey</SetVariable>
+      <!-- Size of the small EQ kill indicators:
+          svg is 6x6 px, set size to '0f,0f' to hide them -->
+      <SetVariable name="EqKillDotSize">9f,9f</SetVariable>
+
+      <!-- Slider bar settings -->
+      <SetVariable name="BarBgColor">#0c0d10</SetVariable>
+      <SetVariable name="BarColorVolume">#33d1f0</SetVariable>
+      <SetVariable name="BarColorCrossfader">#33d1f0</SetVariable>
+      <SetVariable name="BarColorPitch">#b9bac6</SetVariable>
+      <SetVariable name="BarWidth">2</SetVariable>
+      <SetVariable name="BarMarginVolume">8,8</SetVariable>
+      <SetVariable name="BarMarginPitch">7,8</SetVariable>
+      <SetVariable name="BarMarginPitchSampler">5,5</SetVariable>
+      <SetVariable name="BarMarginCrossfader">7,7</SetVariable>
+      <SetVariable name="RgbLow">#33d1f0</SetVariable>
+      <SetVariable name="RgbMid">#d6f6ff</SetVariable>
+      <SetVariable name="RgbHigh">#8fb4ff</SetVariable>
+    </Scheme><!-- PaleMoon -->
+    <Scheme>
+      <Name>Ruby Red</Name>
+      <!-- Mix any of the existing button, knob, slider or style theme subsets.
+        The button templates for example link to skins:Candilix/BtnTheme/buttons/btn_...
+
+        BtnScheme     borders / background images for pushbuttons, spinboxes,
+                      effect selector, AutoDJ fade mode selector.
+                      If 'BtnSize' variable is undefined it links to transparent
+                      dummy icons like btn_embedded__active.svg
+              Note:   Icons for buttons that have images set in xml already are set
+                      in the respective style-[theme].qss
+        KnobScheme    guess what
+        SliderScheme  ...exactly!
+        StyleScheme   icons & backgrounds for library, splitters, spinnies,
+                      VU meter, default cover art etc. -->
+      <LaunchImageStyle>
+        LaunchImage {
+          background-color: #210f14;
+        }
+        QLabel {
+          image: url(skins:Candilix/ruby/style/mixxx_logo.svg);
+          padding: 0;
+          margin: 0px 2px 0px 2px;
+          border: none;
+          min-width: 160px;
+          max-width: 160px;
+          min-height: 40px;
+          max-height: 40px;
+        }
+        QProgressBar {
+          background: url(skins:Candilix/ruby/style/progressbar_bg.svg);
+          border: none;
+          min-width: 164px;
+          max-width: 164px;
+          min-height: 5px;
+          max-height: 5px;
+        }
+        QProgressBar::chunk {
+          background: url(skins:Candilix/ruby/style/progressbar.svg);
+        }
+      </LaunchImageStyle>
+
+      <Style src="skins:Candilix/style_ruby.qss"/>
+
+      <SetVariable name="BtnScheme">ruby</SetVariable>
+      <SetVariable name="KnobScheme">ruby</SetVariable>
+      <SetVariable name="SliderScheme">ruby</SetVariable>
+      <SetVariable name="StyleScheme">ruby</SetVariable>
+
+      <!-- Waveform & Overview colors -->
+      <!-- This is a hack to have a grey background in empty decks.
+          When a track is loaded the bg gets darker for better contrast -->
+      <SetVariable name="BgColorOverview_12">#261b1c</SetVariable>
+      <SetVariable name="BgColorOverview_34">#2f1d17</SetVariable>
+      <SetVariable name="BgColorOverview_SamPre">rgba(15, 15, 15, 20)</SetVariable>
+      <SetVariable name="BgColorWaveform_12">#180c0e</SetVariable>
+      <SetVariable name="BgColorWaveform_34">#241413</SetVariable>
+      <SetVariable name="SignalColor_12">#ff6470</SetVariable>
+      <SetVariable name="SignalColor_34">#ffb56b</SetVariable>
+
+      <!-- Only named colors are accepted, see w3 color chart
+          https://www.w3.org/wiki/CSS/Properties/color/keywords -->
+      <SetVariable name="SignalHighColor">lightsteelblue</SetVariable><!-- #0000cd -->
+      <SetVariable name="SignalMidColor">navajowhite</SetVariable><!-- #006400 -->
+      <SetVariable name="SignalLowColor">darkorange</SetVariable><!-- #ff4500 -->
+
+      <SetVariable name="DimBrightThresholdOverview">127</SetVariable>
+      <SetVariable name="DimBrightThresholdWaveform">105</SetVariable>
+      <SetVariable name="DimBrightThresholdHotcueBtn">105</SetVariable>
+
+      <SetVariable name="AxesColor">#999</SetVariable>
+      <SetVariable name="BeatColor">#999</SetVariable>
+      <SetVariable name="PlayPosColor">#ffffff</SetVariable>
+      <SetVariable name="CueColor">#ff5a3c</SetVariable>
+      <SetVariable name="LoopColor">#ffb2b8</SetVariable>
+      <SetVariable name="IntroOutroColor">#8c643b</SetVariable>
+      <SetVariable name="PlayedOverlayColor">#dd151515</SetVariable>
+      <SetVariable name="EndOfTrackColor">#f856e7</SetVariable>
+      <SetVariable name="SlipBorderOutlineColor">#ffb2b8</SetVariable>
+      <SetVariable name="PassthroughLabelColor">#ff6470</SetVariable>
+      <SetVariable name="OverviewFontSizeDeck">13</SetVariable>
+      <SetVariable name="OverviewFontSizeDeckMini">11</SetVariable>
+      <SetVariable name="OverviewFontSizeSampler">10</SetVariable>
+      <SetVariable name="OverviewFontSizePreview">9</SetVariable>
+
+      <!-- Set the button icons used by templates in LateNight/controls/button...xml
+           There, those border icons are stacked on top of the additional icons set in css.
+           Other buttons that use text (like vinyl controls and Fx assign button) are styled
+           in css via
+              border-width: 2px;
+              border-image: url(skins:Candilix/path/to/btn_icon.svg) 2 2 2 2;
+        Example themes: (in PaleMoon only the embedded style is used)
+        * elevated: domed buttons that stand out, with a 3D border and a drop shadow
+        * embedded: slightly domed buttons that seem leveled with surface and a surrounding groove
+       -->
+      <!-- Buttons in top-level containers like mixer, rate controls, collapsed FxUnits etc. -->
+      <SetVariable name="TopRegion_BtnType">embedded</SetVariable>
+      <!-- Buttons in subregions like transport row, mic/aux units etc. -->
+      <SetVariable name="SubRegion_BtnType">embedded</SetVariable>
+
+      <!-- Knob settings -->
+      <SetVariable name="PotiMinAngle">-130</SetVariable>
+      <SetVariable name="PotiMaxAngle">130</SetVariable>
+      <!-- Arc Settings -->
+      <SetVariable name="ArcRadiusBig">14.5</SetVariable>
+      <SetVariable name="ArcRadiusCompact">12.5</SetVariable>
+      <SetVariable name="ArcRadiusSmall">12.0</SetVariable>
+      <SetVariable name="ArcThicknessBig">2</SetVariable>
+      <SetVariable name="ArcRoundCaps">true</SetVariable>
+      <!-- Arc Colors -->
+      <SetVariable name="ArcColorEq">#ff6470</SetVariable>
+      <SetVariable name="ArcColorGain">#ffb2b8</SetVariable>
+      <SetVariable name="ArcColorFx12Quick">#ff6470</SetVariable>
+      <SetVariable name="ArcColorFx34">#ffb56b</SetVariable>
+      <SetVariable name="ArcColorFxParameter">#b9bac6</SetVariable>
+      <SetVariable name="ArcColorGainLow">#b2464e</SetVariable>
+      <SetVariable name="ArcColorMstBal">#ff5a3c</SetVariable>
+      <SetVariable name="ArcColorFxMix">#ff5a3c</SetVariable>
+      <!-- Knob pointers = suffix for indicator image url -->
+      <SetVariable name="KnobColorEq">grey</SetVariable>
+      <SetVariable name="KnobColorQuickEffect">green</SetVariable>
+      <SetVariable name="KnobColorFx12">green</SetVariable>
+      <SetVariable name="KnobColorFx34">blue</SetVariable>
+      <SetVariable name="KnobColorFxParameter">grey</SetVariable>
+      <!-- Size of the small EQ kill indicators:
+          svg is 6x6 px, set size to '0f,0f' to hide them -->
+      <SetVariable name="EqKillDotSize">9f,9f</SetVariable>
+
+      <!-- Slider bar settings -->
+      <SetVariable name="BarBgColor">#0c0d10</SetVariable>
+      <SetVariable name="BarColorVolume">#ff6470</SetVariable>
+      <SetVariable name="BarColorCrossfader">#ff6470</SetVariable>
+      <SetVariable name="BarColorPitch">#b9bac6</SetVariable>
+      <SetVariable name="BarWidth">2</SetVariable>
+      <SetVariable name="BarMarginVolume">8,8</SetVariable>
+      <SetVariable name="BarMarginPitch">7,8</SetVariable>
+      <SetVariable name="BarMarginPitchSampler">5,5</SetVariable>
+      <SetVariable name="BarMarginCrossfader">7,7</SetVariable>
+      <SetVariable name="RgbLow">#ff6470</SetVariable>
+      <SetVariable name="RgbMid">#ffd9c9</SetVariable>
+      <SetVariable name="RgbHigh">#ffb56b</SetVariable>
+    </Scheme><!-- PaleMoon -->
+    <Scheme>
+      <Name>Emerald</Name>
+      <!-- Mix any of the existing button, knob, slider or style theme subsets.
+        The button templates for example link to skins:Candilix/BtnTheme/buttons/btn_...
+
+        BtnScheme     borders / background images for pushbuttons, spinboxes,
+                      effect selector, AutoDJ fade mode selector.
+                      If 'BtnSize' variable is undefined it links to transparent
+                      dummy icons like btn_embedded__active.svg
+              Note:   Icons for buttons that have images set in xml already are set
+                      in the respective style-[theme].qss
+        KnobScheme    guess what
+        SliderScheme  ...exactly!
+        StyleScheme   icons & backgrounds for library, splitters, spinnies,
+                      VU meter, default cover art etc. -->
+      <LaunchImageStyle>
+        LaunchImage {
+          background-color: #0d211a;
+        }
+        QLabel {
+          image: url(skins:Candilix/emerald/style/mixxx_logo.svg);
+          padding: 0;
+          margin: 0px 2px 0px 2px;
+          border: none;
+          min-width: 160px;
+          max-width: 160px;
+          min-height: 40px;
+          max-height: 40px;
+        }
+        QProgressBar {
+          background: url(skins:Candilix/emerald/style/progressbar_bg.svg);
+          border: none;
+          min-width: 164px;
+          max-width: 164px;
+          min-height: 5px;
+          max-height: 5px;
+        }
+        QProgressBar::chunk {
+          background: url(skins:Candilix/emerald/style/progressbar.svg);
+        }
+      </LaunchImageStyle>
+
+      <Style src="skins:Candilix/style_emerald.qss"/>
+
+      <SetVariable name="BtnScheme">emerald</SetVariable>
+      <SetVariable name="KnobScheme">emerald</SetVariable>
+      <SetVariable name="SliderScheme">emerald</SetVariable>
+      <SetVariable name="StyleScheme">emerald</SetVariable>
+
+      <!-- Waveform & Overview colors -->
+      <!-- This is a hack to have a grey background in empty decks.
+          When a track is loaded the bg gets darker for better contrast -->
+      <SetVariable name="BgColorOverview_12">#1b2622</SetVariable>
+      <SetVariable name="BgColorOverview_34">#242b1b</SetVariable>
+      <SetVariable name="BgColorOverview_SamPre">rgba(15, 15, 15, 20)</SetVariable>
+      <SetVariable name="BgColorWaveform_12">#0c1814</SetVariable>
+      <SetVariable name="BgColorWaveform_34">#182117</SetVariable>
+      <SetVariable name="SignalColor_12">#3fe39a</SetVariable>
+      <SetVariable name="SignalColor_34">#ffd257</SetVariable>
+
+      <!-- Only named colors are accepted, see w3 color chart
+          https://www.w3.org/wiki/CSS/Properties/color/keywords -->
+      <SetVariable name="SignalHighColor">lightsteelblue</SetVariable><!-- #0000cd -->
+      <SetVariable name="SignalMidColor">navajowhite</SetVariable><!-- #006400 -->
+      <SetVariable name="SignalLowColor">darkorange</SetVariable><!-- #ff4500 -->
+
+      <SetVariable name="DimBrightThresholdOverview">127</SetVariable>
+      <SetVariable name="DimBrightThresholdWaveform">105</SetVariable>
+      <SetVariable name="DimBrightThresholdHotcueBtn">105</SetVariable>
+
+      <SetVariable name="AxesColor">#999</SetVariable>
+      <SetVariable name="BeatColor">#999</SetVariable>
+      <SetVariable name="PlayPosColor">#ffffff</SetVariable>
+      <SetVariable name="CueColor">#ff5a3c</SetVariable>
+      <SetVariable name="LoopColor">#9ff1cc</SetVariable>
+      <SetVariable name="IntroOutroColor">#8c7430</SetVariable>
+      <SetVariable name="PlayedOverlayColor">#dd151515</SetVariable>
+      <SetVariable name="EndOfTrackColor">#f856e7</SetVariable>
+      <SetVariable name="SlipBorderOutlineColor">#9ff1cc</SetVariable>
+      <SetVariable name="PassthroughLabelColor">#3fe39a</SetVariable>
+      <SetVariable name="OverviewFontSizeDeck">13</SetVariable>
+      <SetVariable name="OverviewFontSizeDeckMini">11</SetVariable>
+      <SetVariable name="OverviewFontSizeSampler">10</SetVariable>
+      <SetVariable name="OverviewFontSizePreview">9</SetVariable>
+
+      <!-- Set the button icons used by templates in LateNight/controls/button...xml
+           There, those border icons are stacked on top of the additional icons set in css.
+           Other buttons that use text (like vinyl controls and Fx assign button) are styled
+           in css via
+              border-width: 2px;
+              border-image: url(skins:Candilix/path/to/btn_icon.svg) 2 2 2 2;
+        Example themes: (in PaleMoon only the embedded style is used)
+        * elevated: domed buttons that stand out, with a 3D border and a drop shadow
+        * embedded: slightly domed buttons that seem leveled with surface and a surrounding groove
+       -->
+      <!-- Buttons in top-level containers like mixer, rate controls, collapsed FxUnits etc. -->
+      <SetVariable name="TopRegion_BtnType">embedded</SetVariable>
+      <!-- Buttons in subregions like transport row, mic/aux units etc. -->
+      <SetVariable name="SubRegion_BtnType">embedded</SetVariable>
+
+      <!-- Knob settings -->
+      <SetVariable name="PotiMinAngle">-130</SetVariable>
+      <SetVariable name="PotiMaxAngle">130</SetVariable>
+      <!-- Arc Settings -->
+      <SetVariable name="ArcRadiusBig">14.5</SetVariable>
+      <SetVariable name="ArcRadiusCompact">12.5</SetVariable>
+      <SetVariable name="ArcRadiusSmall">12.0</SetVariable>
+      <SetVariable name="ArcThicknessBig">2</SetVariable>
+      <SetVariable name="ArcRoundCaps">true</SetVariable>
+      <!-- Arc Colors -->
+      <SetVariable name="ArcColorEq">#3fe39a</SetVariable>
+      <SetVariable name="ArcColorGain">#9ff1cc</SetVariable>
+      <SetVariable name="ArcColorFx12Quick">#3fe39a</SetVariable>
+      <SetVariable name="ArcColorFx34">#ffd257</SetVariable>
+      <SetVariable name="ArcColorFxParameter">#b9bac6</SetVariable>
+      <SetVariable name="ArcColorGainLow">#2c9f6c</SetVariable>
+      <SetVariable name="ArcColorMstBal">#ff5a3c</SetVariable>
+      <SetVariable name="ArcColorFxMix">#ff5a3c</SetVariable>
+      <!-- Knob pointers = suffix for indicator image url -->
+      <SetVariable name="KnobColorEq">grey</SetVariable>
+      <SetVariable name="KnobColorQuickEffect">green</SetVariable>
+      <SetVariable name="KnobColorFx12">green</SetVariable>
+      <SetVariable name="KnobColorFx34">blue</SetVariable>
+      <SetVariable name="KnobColorFxParameter">grey</SetVariable>
+      <!-- Size of the small EQ kill indicators:
+          svg is 6x6 px, set size to '0f,0f' to hide them -->
+      <SetVariable name="EqKillDotSize">9f,9f</SetVariable>
+
+      <!-- Slider bar settings -->
+      <SetVariable name="BarBgColor">#0c0d10</SetVariable>
+      <SetVariable name="BarColorVolume">#3fe39a</SetVariable>
+      <SetVariable name="BarColorCrossfader">#3fe39a</SetVariable>
+      <SetVariable name="BarColorPitch">#b9bac6</SetVariable>
+      <SetVariable name="BarWidth">2</SetVariable>
+      <SetVariable name="BarMarginVolume">8,8</SetVariable>
+      <SetVariable name="BarMarginPitch">7,8</SetVariable>
+      <SetVariable name="BarMarginPitchSampler">5,5</SetVariable>
+      <SetVariable name="BarMarginCrossfader">7,7</SetVariable>
+      <SetVariable name="RgbLow">#3fe39a</SetVariable>
+      <SetVariable name="RgbMid">#e4ffd6</SetVariable>
+      <SetVariable name="RgbHigh">#ffd257</SetVariable>
+    </Scheme><!-- PaleMoon -->
+    <Scheme>
+      <Name>Midnight Gold</Name>
+      <!-- Mix any of the existing button, knob, slider or style theme subsets.
+        The button templates for example link to skins:Candilix/BtnTheme/buttons/btn_...
+
+        BtnScheme     borders / background images for pushbuttons, spinboxes,
+                      effect selector, AutoDJ fade mode selector.
+                      If 'BtnSize' variable is undefined it links to transparent
+                      dummy icons like btn_embedded__active.svg
+              Note:   Icons for buttons that have images set in xml already are set
+                      in the respective style-[theme].qss
+        KnobScheme    guess what
+        SliderScheme  ...exactly!
+        StyleScheme   icons & backgrounds for library, splitters, spinnies,
+                      VU meter, default cover art etc. -->
+      <LaunchImageStyle>
+        LaunchImage {
+          background-color: #121110;
+        }
+        QLabel {
+          image: url(skins:Candilix/gold/style/mixxx_logo.svg);
+          padding: 0;
+          margin: 0px 2px 0px 2px;
+          border: none;
+          min-width: 160px;
+          max-width: 160px;
+          min-height: 40px;
+          max-height: 40px;
+        }
+        QProgressBar {
+          background: url(skins:Candilix/gold/style/progressbar_bg.svg);
+          border: none;
+          min-width: 164px;
+          max-width: 164px;
+          min-height: 5px;
+          max-height: 5px;
+        }
+        QProgressBar::chunk {
+          background: url(skins:Candilix/gold/style/progressbar.svg);
+        }
+      </LaunchImageStyle>
+
+      <Style src="skins:Candilix/style_gold.qss"/>
+
+      <SetVariable name="BtnScheme">gold</SetVariable>
+      <SetVariable name="KnobScheme">gold</SetVariable>
+      <SetVariable name="SliderScheme">gold</SetVariable>
+      <SetVariable name="StyleScheme">gold</SetVariable>
+
+      <!-- Waveform & Overview colors -->
+      <!-- This is a hack to have a grey background in empty decks.
+          When a track is loaded the bg gets darker for better contrast -->
+      <SetVariable name="BgColorOverview_12">#1d1c1b</SetVariable>
+      <SetVariable name="BgColorOverview_34">#202020</SetVariable>
+      <SetVariable name="BgColorOverview_SamPre">rgba(15, 15, 15, 20)</SetVariable>
+      <SetVariable name="BgColorWaveform_12">#0f0e0c</SetVariable>
+      <SetVariable name="BgColorWaveform_34">#181716</SetVariable>
+      <SetVariable name="SignalColor_12">#f0c75e</SetVariable>
+      <SetVariable name="SignalColor_34">#b9c7d6</SetVariable>
+
+      <!-- Only named colors are accepted, see w3 color chart
+          https://www.w3.org/wiki/CSS/Properties/color/keywords -->
+      <SetVariable name="SignalHighColor">lightsteelblue</SetVariable><!-- #0000cd -->
+      <SetVariable name="SignalMidColor">navajowhite</SetVariable><!-- #006400 -->
+      <SetVariable name="SignalLowColor">darkorange</SetVariable><!-- #ff4500 -->
+
+      <SetVariable name="DimBrightThresholdOverview">127</SetVariable>
+      <SetVariable name="DimBrightThresholdWaveform">105</SetVariable>
+      <SetVariable name="DimBrightThresholdHotcueBtn">105</SetVariable>
+
+      <SetVariable name="AxesColor">#999</SetVariable>
+      <SetVariable name="BeatColor">#999</SetVariable>
+      <SetVariable name="PlayPosColor">#ffffff</SetVariable>
+      <SetVariable name="CueColor">#ff5a3c</SetVariable>
+      <SetVariable name="LoopColor">#f8e3ae</SetVariable>
+      <SetVariable name="IntroOutroColor">#666d76</SetVariable>
+      <SetVariable name="PlayedOverlayColor">#dd151515</SetVariable>
+      <SetVariable name="EndOfTrackColor">#f856e7</SetVariable>
+      <SetVariable name="SlipBorderOutlineColor">#f8e3ae</SetVariable>
+      <SetVariable name="PassthroughLabelColor">#f0c75e</SetVariable>
+      <SetVariable name="OverviewFontSizeDeck">13</SetVariable>
+      <SetVariable name="OverviewFontSizeDeckMini">11</SetVariable>
+      <SetVariable name="OverviewFontSizeSampler">10</SetVariable>
+      <SetVariable name="OverviewFontSizePreview">9</SetVariable>
+
+      <!-- Set the button icons used by templates in LateNight/controls/button...xml
+           There, those border icons are stacked on top of the additional icons set in css.
+           Other buttons that use text (like vinyl controls and Fx assign button) are styled
+           in css via
+              border-width: 2px;
+              border-image: url(skins:Candilix/path/to/btn_icon.svg) 2 2 2 2;
+        Example themes: (in PaleMoon only the embedded style is used)
+        * elevated: domed buttons that stand out, with a 3D border and a drop shadow
+        * embedded: slightly domed buttons that seem leveled with surface and a surrounding groove
+       -->
+      <!-- Buttons in top-level containers like mixer, rate controls, collapsed FxUnits etc. -->
+      <SetVariable name="TopRegion_BtnType">embedded</SetVariable>
+      <!-- Buttons in subregions like transport row, mic/aux units etc. -->
+      <SetVariable name="SubRegion_BtnType">embedded</SetVariable>
+
+      <!-- Knob settings -->
+      <SetVariable name="PotiMinAngle">-130</SetVariable>
+      <SetVariable name="PotiMaxAngle">130</SetVariable>
+      <!-- Arc Settings -->
+      <SetVariable name="ArcRadiusBig">14.5</SetVariable>
+      <SetVariable name="ArcRadiusCompact">12.5</SetVariable>
+      <SetVariable name="ArcRadiusSmall">12.0</SetVariable>
+      <SetVariable name="ArcThicknessBig">2</SetVariable>
+      <SetVariable name="ArcRoundCaps">true</SetVariable>
+      <!-- Arc Colors -->
+      <SetVariable name="ArcColorEq">#f0c75e</SetVariable>
+      <SetVariable name="ArcColorGain">#f8e3ae</SetVariable>
+      <SetVariable name="ArcColorFx12Quick">#f0c75e</SetVariable>
+      <SetVariable name="ArcColorFx34">#b9c7d6</SetVariable>
+      <SetVariable name="ArcColorFxParameter">#b9bac6</SetVariable>
+      <SetVariable name="ArcColorGainLow">#a88b42</SetVariable>
+      <SetVariable name="ArcColorMstBal">#ff5a3c</SetVariable>
+      <SetVariable name="ArcColorFxMix">#ff5a3c</SetVariable>
+      <!-- Knob pointers = suffix for indicator image url -->
+      <SetVariable name="KnobColorEq">grey</SetVariable>
+      <SetVariable name="KnobColorQuickEffect">green</SetVariable>
+      <SetVariable name="KnobColorFx12">green</SetVariable>
+      <SetVariable name="KnobColorFx34">blue</SetVariable>
+      <SetVariable name="KnobColorFxParameter">grey</SetVariable>
+      <!-- Size of the small EQ kill indicators:
+          svg is 6x6 px, set size to '0f,0f' to hide them -->
+      <SetVariable name="EqKillDotSize">9f,9f</SetVariable>
+
+      <!-- Slider bar settings -->
+      <SetVariable name="BarBgColor">#0c0d10</SetVariable>
+      <SetVariable name="BarColorVolume">#f0c75e</SetVariable>
+      <SetVariable name="BarColorCrossfader">#f0c75e</SetVariable>
+      <SetVariable name="BarColorPitch">#b9bac6</SetVariable>
+      <SetVariable name="BarWidth">2</SetVariable>
+      <SetVariable name="BarMarginVolume">8,8</SetVariable>
+      <SetVariable name="BarMarginPitch">7,8</SetVariable>
+      <SetVariable name="BarMarginPitchSampler">5,5</SetVariable>
+      <SetVariable name="BarMarginCrossfader">7,7</SetVariable>
+      <SetVariable name="RgbLow">#f0c75e</SetVariable>
+      <SetVariable name="RgbMid">#fff3cf</SetVariable>
+      <SetVariable name="RgbHigh">#b9c7d6</SetVariable>
+    </Scheme><!-- PaleMoon -->
+    <Scheme>
+      <Name>Daylight</Name>
+      <!-- Mix any of the existing button, knob, slider or style theme subsets.
+        The button templates for example link to skins:Candilix/BtnTheme/buttons/btn_...
+
+        BtnScheme     borders / background images for pushbuttons, spinboxes,
+                      effect selector, AutoDJ fade mode selector.
+                      If 'BtnSize' variable is undefined it links to transparent
+                      dummy icons like btn_embedded__active.svg
+              Note:   Icons for buttons that have images set in xml already are set
+                      in the respective style-[theme].qss
+        KnobScheme    guess what
+        SliderScheme  ...exactly!
+        StyleScheme   icons & backgrounds for library, splitters, spinnies,
+                      VU meter, default cover art etc. -->
+      <LaunchImageStyle>
+        LaunchImage {
+          background-color: #e9ebf0;
+        }
+        QLabel {
+          image: url(skins:Candilix/daylight/style/mixxx_logo.svg);
+          padding: 0;
+          margin: 0px 2px 0px 2px;
+          border: none;
+          min-width: 160px;
+          max-width: 160px;
+          min-height: 40px;
+          max-height: 40px;
+        }
+        QProgressBar {
+          background: url(skins:Candilix/daylight/style/progressbar_bg.svg);
+          border: none;
+          min-width: 164px;
+          max-width: 164px;
+          min-height: 5px;
+          max-height: 5px;
+        }
+        QProgressBar::chunk {
+          background: url(skins:Candilix/daylight/style/progressbar.svg);
+        }
+      </LaunchImageStyle>
+
+      <Style src="skins:Candilix/style_daylight.qss"/>
+
+      <SetVariable name="BtnScheme">daylight</SetVariable>
+      <SetVariable name="KnobScheme">daylight</SetVariable>
+      <SetVariable name="SliderScheme">daylight</SetVariable>
+      <SetVariable name="StyleScheme">daylight</SetVariable>
+
+      <!-- Waveform & Overview colors -->
+      <!-- This is a hack to have a grey background in empty decks.
+          When a track is loaded the bg gets darker for better contrast -->
+      <SetVariable name="BgColorOverview_12">#22242b</SetVariable>
+      <SetVariable name="BgColorOverview_34">#192431</SetVariable>
+      <SetVariable name="BgColorOverview_SamPre">rgba(15, 15, 15, 20)</SetVariable>
+      <SetVariable name="BgColorWaveform_12">#14161d</SetVariable>
+      <SetVariable name="BgColorWaveform_34">#171d27</SetVariable>
+      <SetVariable name="SignalColor_12">#ff8a1f</SetVariable>
+      <SetVariable name="SignalColor_34">#4aa3e8</SetVariable>
+
+      <!-- Only named colors are accepted, see w3 color chart
+          https://www.w3.org/wiki/CSS/Properties/color/keywords -->
+      <SetVariable name="SignalHighColor">lightsteelblue</SetVariable><!-- #0000cd -->
+      <SetVariable name="SignalMidColor">navajowhite</SetVariable><!-- #006400 -->
+      <SetVariable name="SignalLowColor">darkorange</SetVariable><!-- #ff4500 -->
+
+      <SetVariable name="DimBrightThresholdOverview">127</SetVariable>
+      <SetVariable name="DimBrightThresholdWaveform">105</SetVariable>
+      <SetVariable name="DimBrightThresholdHotcueBtn">105</SetVariable>
+
+      <SetVariable name="AxesColor">#999</SetVariable>
+      <SetVariable name="BeatColor">#999</SetVariable>
+      <SetVariable name="PlayPosColor">#ffffff</SetVariable>
+      <SetVariable name="CueColor">#ff5a3c</SetVariable>
+      <SetVariable name="LoopColor">#ffc48f</SetVariable>
+      <SetVariable name="IntroOutroColor">#295a80</SetVariable>
+      <SetVariable name="PlayedOverlayColor">#dd151515</SetVariable>
+      <SetVariable name="EndOfTrackColor">#f856e7</SetVariable>
+      <SetVariable name="SlipBorderOutlineColor">#ffc48f</SetVariable>
+      <SetVariable name="PassthroughLabelColor">#ff8a1f</SetVariable>
+      <SetVariable name="OverviewFontSizeDeck">13</SetVariable>
+      <SetVariable name="OverviewFontSizeDeckMini">11</SetVariable>
+      <SetVariable name="OverviewFontSizeSampler">10</SetVariable>
+      <SetVariable name="OverviewFontSizePreview">9</SetVariable>
+
+      <!-- Set the button icons used by templates in LateNight/controls/button...xml
+           There, those border icons are stacked on top of the additional icons set in css.
+           Other buttons that use text (like vinyl controls and Fx assign button) are styled
+           in css via
+              border-width: 2px;
+              border-image: url(skins:Candilix/path/to/btn_icon.svg) 2 2 2 2;
+        Example themes: (in PaleMoon only the embedded style is used)
+        * elevated: domed buttons that stand out, with a 3D border and a drop shadow
+        * embedded: slightly domed buttons that seem leveled with surface and a surrounding groove
+       -->
+      <!-- Buttons in top-level containers like mixer, rate controls, collapsed FxUnits etc. -->
+      <SetVariable name="TopRegion_BtnType">embedded</SetVariable>
+      <!-- Buttons in subregions like transport row, mic/aux units etc. -->
+      <SetVariable name="SubRegion_BtnType">embedded</SetVariable>
+
+      <!-- Knob settings -->
+      <SetVariable name="PotiMinAngle">-130</SetVariable>
+      <SetVariable name="PotiMaxAngle">130</SetVariable>
+      <!-- Arc Settings -->
+      <SetVariable name="ArcRadiusBig">14.5</SetVariable>
+      <SetVariable name="ArcRadiusCompact">12.5</SetVariable>
+      <SetVariable name="ArcRadiusSmall">12.0</SetVariable>
+      <SetVariable name="ArcThicknessBig">2</SetVariable>
+      <SetVariable name="ArcRoundCaps">true</SetVariable>
+      <!-- Arc Colors -->
+      <SetVariable name="ArcColorEq">#ff8a1f</SetVariable>
+      <SetVariable name="ArcColorGain">#b26116</SetVariable>
+      <SetVariable name="ArcColorFx12Quick">#ff8a1f</SetVariable>
+      <SetVariable name="ArcColorFx34">#4aa3e8</SetVariable>
+      <SetVariable name="ArcColorFxParameter">#5a6070</SetVariable>
+      <SetVariable name="ArcColorGainLow">#b26116</SetVariable>
+      <SetVariable name="ArcColorMstBal">#ff5a3c</SetVariable>
+      <SetVariable name="ArcColorFxMix">#ff5a3c</SetVariable>
+      <!-- Knob pointers = suffix for indicator image url -->
+      <SetVariable name="KnobColorEq">grey</SetVariable>
+      <SetVariable name="KnobColorQuickEffect">green</SetVariable>
+      <SetVariable name="KnobColorFx12">green</SetVariable>
+      <SetVariable name="KnobColorFx34">blue</SetVariable>
+      <SetVariable name="KnobColorFxParameter">grey</SetVariable>
+      <!-- Size of the small EQ kill indicators:
+          svg is 6x6 px, set size to '0f,0f' to hide them -->
+      <SetVariable name="EqKillDotSize">9f,9f</SetVariable>
+
+      <!-- Slider bar settings -->
+      <SetVariable name="BarBgColor">#0c0d10</SetVariable>
+      <SetVariable name="BarColorVolume">#ff8a1f</SetVariable>
+      <SetVariable name="BarColorCrossfader">#ff8a1f</SetVariable>
+      <SetVariable name="BarColorPitch">#5a6070</SetVariable>
+      <SetVariable name="BarWidth">2</SetVariable>
+      <SetVariable name="BarMarginVolume">8,8</SetVariable>
+      <SetVariable name="BarMarginPitch">7,8</SetVariable>
+      <SetVariable name="BarMarginPitchSampler">5,5</SetVariable>
+      <SetVariable name="BarMarginCrossfader">7,7</SetVariable>
+      <SetVariable name="RgbLow">#ff8a1f</SetVariable>
+      <SetVariable name="RgbMid">#ffe0b0</SetVariable>
+      <SetVariable name="RgbHigh">#4aa3e8</SetVariable>
+    </Scheme><!-- PaleMoon -->
+    <Scheme>
+      <Name>High Contrast</Name>
+      <!-- Mix any of the existing button, knob, slider or style theme subsets.
+        The button templates for example link to skins:Candilix/BtnTheme/buttons/btn_...
+
+        BtnScheme     borders / background images for pushbuttons, spinboxes,
+                      effect selector, AutoDJ fade mode selector.
+                      If 'BtnSize' variable is undefined it links to transparent
+                      dummy icons like btn_embedded__active.svg
+              Note:   Icons for buttons that have images set in xml already are set
+                      in the respective style-[theme].qss
+        KnobScheme    guess what
+        SliderScheme  ...exactly!
+        StyleScheme   icons & backgrounds for library, splitters, spinnies,
+                      VU meter, default cover art etc. -->
+      <LaunchImageStyle>
+        LaunchImage {
+          background-color: #000000;
+        }
+        QLabel {
+          image: url(skins:Candilix/contrast/style/mixxx_logo.svg);
+          padding: 0;
+          margin: 0px 2px 0px 2px;
+          border: none;
+          min-width: 160px;
+          max-width: 160px;
+          min-height: 40px;
+          max-height: 40px;
+        }
+        QProgressBar {
+          background: url(skins:Candilix/contrast/style/progressbar_bg.svg);
+          border: none;
+          min-width: 164px;
+          max-width: 164px;
+          min-height: 5px;
+          max-height: 5px;
+        }
+        QProgressBar::chunk {
+          background: url(skins:Candilix/contrast/style/progressbar.svg);
+        }
+      </LaunchImageStyle>
+
+      <Style src="skins:Candilix/style_contrast.qss"/>
+
+      <SetVariable name="BtnScheme">contrast</SetVariable>
+      <SetVariable name="KnobScheme">contrast</SetVariable>
+      <SetVariable name="SliderScheme">contrast</SetVariable>
+      <SetVariable name="StyleScheme">contrast</SetVariable>
+
+      <!-- Waveform & Overview colors -->
+      <!-- This is a hack to have a grey background in empty decks.
+          When a track is loaded the bg gets darker for better contrast -->
+      <SetVariable name="BgColorOverview_12">#0f0f0f</SetVariable>
+      <SetVariable name="BgColorOverview_34">#08171a</SetVariable>
+      <SetVariable name="BgColorOverview_SamPre">rgba(15, 15, 15, 20)</SetVariable>
+      <SetVariable name="BgColorWaveform_12">#000000</SetVariable>
+      <SetVariable name="BgColorWaveform_34">#040b0d</SetVariable>
+      <SetVariable name="SignalColor_12">#ffe600</SetVariable>
+      <SetVariable name="SignalColor_34">#4fe3ff</SetVariable>
+
+      <!-- Only named colors are accepted, see w3 color chart
+          https://www.w3.org/wiki/CSS/Properties/color/keywords -->
+      <SetVariable name="SignalHighColor">lightsteelblue</SetVariable><!-- #0000cd -->
+      <SetVariable name="SignalMidColor">navajowhite</SetVariable><!-- #006400 -->
+      <SetVariable name="SignalLowColor">darkorange</SetVariable><!-- #ff4500 -->
+
+      <SetVariable name="DimBrightThresholdOverview">127</SetVariable>
+      <SetVariable name="DimBrightThresholdWaveform">105</SetVariable>
+      <SetVariable name="DimBrightThresholdHotcueBtn">105</SetVariable>
+
+      <SetVariable name="AxesColor">#999</SetVariable>
+      <SetVariable name="BeatColor">#999</SetVariable>
+      <SetVariable name="PlayPosColor">#ffffff</SetVariable>
+      <SetVariable name="CueColor">#ff5a3c</SetVariable>
+      <SetVariable name="LoopColor">#fff280</SetVariable>
+      <SetVariable name="IntroOutroColor">#2b7d8c</SetVariable>
+      <SetVariable name="PlayedOverlayColor">#dd151515</SetVariable>
+      <SetVariable name="EndOfTrackColor">#f856e7</SetVariable>
+      <SetVariable name="SlipBorderOutlineColor">#fff280</SetVariable>
+      <SetVariable name="PassthroughLabelColor">#ffe600</SetVariable>
+      <SetVariable name="OverviewFontSizeDeck">13</SetVariable>
+      <SetVariable name="OverviewFontSizeDeckMini">11</SetVariable>
+      <SetVariable name="OverviewFontSizeSampler">10</SetVariable>
+      <SetVariable name="OverviewFontSizePreview">9</SetVariable>
+
+      <!-- Set the button icons used by templates in LateNight/controls/button...xml
+           There, those border icons are stacked on top of the additional icons set in css.
+           Other buttons that use text (like vinyl controls and Fx assign button) are styled
+           in css via
+              border-width: 2px;
+              border-image: url(skins:Candilix/path/to/btn_icon.svg) 2 2 2 2;
+        Example themes: (in PaleMoon only the embedded style is used)
+        * elevated: domed buttons that stand out, with a 3D border and a drop shadow
+        * embedded: slightly domed buttons that seem leveled with surface and a surrounding groove
+       -->
+      <!-- Buttons in top-level containers like mixer, rate controls, collapsed FxUnits etc. -->
+      <SetVariable name="TopRegion_BtnType">embedded</SetVariable>
+      <!-- Buttons in subregions like transport row, mic/aux units etc. -->
+      <SetVariable name="SubRegion_BtnType">embedded</SetVariable>
+
+      <!-- Knob settings -->
+      <SetVariable name="PotiMinAngle">-130</SetVariable>
+      <SetVariable name="PotiMaxAngle">130</SetVariable>
+      <!-- Arc Settings -->
+      <SetVariable name="ArcRadiusBig">14.5</SetVariable>
+      <SetVariable name="ArcRadiusCompact">12.5</SetVariable>
+      <SetVariable name="ArcRadiusSmall">12.0</SetVariable>
+      <SetVariable name="ArcThicknessBig">2</SetVariable>
+      <SetVariable name="ArcRoundCaps">true</SetVariable>
+      <!-- Arc Colors -->
+      <SetVariable name="ArcColorEq">#ffe600</SetVariable>
+      <SetVariable name="ArcColorGain">#fff280</SetVariable>
+      <SetVariable name="ArcColorFx12Quick">#ffe600</SetVariable>
+      <SetVariable name="ArcColorFx34">#4fe3ff</SetVariable>
+      <SetVariable name="ArcColorFxParameter">#b9bac6</SetVariable>
+      <SetVariable name="ArcColorGainLow">#b2a100</SetVariable>
+      <SetVariable name="ArcColorMstBal">#ff5a3c</SetVariable>
+      <SetVariable name="ArcColorFxMix">#ff5a3c</SetVariable>
+      <!-- Knob pointers = suffix for indicator image url -->
+      <SetVariable name="KnobColorEq">grey</SetVariable>
+      <SetVariable name="KnobColorQuickEffect">green</SetVariable>
+      <SetVariable name="KnobColorFx12">green</SetVariable>
+      <SetVariable name="KnobColorFx34">blue</SetVariable>
+      <SetVariable name="KnobColorFxParameter">grey</SetVariable>
+      <!-- Size of the small EQ kill indicators:
+          svg is 6x6 px, set size to '0f,0f' to hide them -->
+      <SetVariable name="EqKillDotSize">9f,9f</SetVariable>
+
+      <!-- Slider bar settings -->
+      <SetVariable name="BarBgColor">#0c0d10</SetVariable>
+      <SetVariable name="BarColorVolume">#ffe600</SetVariable>
+      <SetVariable name="BarColorCrossfader">#ffe600</SetVariable>
+      <SetVariable name="BarColorPitch">#b9bac6</SetVariable>
+      <SetVariable name="BarWidth">2</SetVariable>
+      <SetVariable name="BarMarginVolume">8,8</SetVariable>
+      <SetVariable name="BarMarginPitch">7,8</SetVariable>
+      <SetVariable name="BarMarginPitchSampler">5,5</SetVariable>
+      <SetVariable name="BarMarginCrossfader">7,7</SetVariable>
+      <SetVariable name="RgbLow">#ffe600</SetVariable>
+      <SetVariable name="RgbMid">#ffffff</SetVariable>
+      <SetVariable name="RgbHigh">#4fe3ff</SetVariable>
     </Scheme><!-- PaleMoon -->
 
   </Schemes>
@@ -416,7 +1413,6 @@
 
                         <Template src="skins:Candilix/fx_rack.xml"/>
                         <Template src="skins:Candilix/samplers_rack.xml"/>
-                        <Template src="skins:Candilix/mic_aux_rack.xml"/>
 
                         <SingletonContainer>
                           <ObjectName>LibrarySingleton</ObjectName>

@@ -6,6 +6,6 @@
     </linearGradient>
   </defs>
   <rect x=".5" y="6" width="20" height="8" rx="4" ry="4" fill="#0f1015"/>
-  <circle transform="scale(-1,1)" cx="-4.5" cy="10" r="4" fill="#707280"/>
+  <circle transform="scale(-1,1)" cx="-4.5" cy="10" r="4" fill="#c7c9d1"/>
   <ellipse transform="matrix(-.500007 -.866021 -.86603 .499993 0 0)" cx="-10.9102" cy="1.10293" rx="3.50174" ry="3.50178" fill="none" stroke="url(#a)" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.00001"/>
 </svg>

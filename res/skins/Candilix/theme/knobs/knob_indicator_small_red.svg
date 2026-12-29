@@ -33,11 +33,11 @@
        gradientTransform="matrix(1.2573,0,0,0.86853,-274.59,-533.44)"
        gradientUnits="userSpaceOnUse">
       <stop
-         stop-color="#f18100"
+         stop-color="#f17300"
          offset="0"
          id="stop2" />
       <stop
-         stop-color="#b66100"
+         stop-color="#b65700"
          offset="1"
          id="stop4" />
     </linearGradient>
@@ -56,23 +56,23 @@
        gradientTransform="matrix(0.077812,0,0,0.07615674,-11.052125,-22.036072)"
        gradientUnits="userSpaceOnUse">
       <stop
-         stop-color="#fcfcfd"
+         stop-color="#f7f7f8"
          stop-opacity=".94902"
          offset="0"
          id="stop10"
-         style="stop-color:#ff9a26;stop-opacity:1" />
+         style="stop-color:#ff8d26;stop-opacity:1" />
       <stop
-         stop-color="#ffac4e"
+         stop-color="#ffa24e"
          stop-opacity=".81961"
          offset=".61062"
          id="stop12"
-         style="stop-color:#dd7600;stop-opacity:1" />
+         style="stop-color:#dd6900;stop-opacity:1" />
       <stop
-         stop-color="#ff9d2d"
+         stop-color="#ff912d"
          stop-opacity="0"
          offset="1"
          id="stop14"
-         style="stop-color:#b66100;stop-opacity:0.45502645" />
+         style="stop-color:#b65700;stop-opacity:0.45502645" />
     </radialGradient>
     <radialGradient
        fy="355.35999"
@@ -84,13 +84,13 @@
        gradientTransform="matrix(0.69980946,-0.00367881,0.00393052,0.76229507,108.75351,85.820703)"
        gradientUnits="userSpaceOnUse">
       <stop
-         stop-color="#fefefe"
+         stop-color="#f7f7f8"
          stop-opacity=".94901961"
          offset="0"
          id="stop10-6" />
       <stop
-         style="stop-color:#888b98;stop-opacity:1"
-         stop-color="#9d9fa9"
+         style="stop-color:#999ba6;stop-opacity:1"
+         stop-color="#adafb8"
          stop-opacity=".02352941"
          offset="1"
          id="stop14-7" />
@@ -115,23 +115,23 @@
        gradientUnits="userSpaceOnUse"
        xlink:href="#f">
       <stop
-         stop-color="#fcfcfd"
+         stop-color="#f7f7f8"
          stop-opacity=".94902"
          offset="0"
          id="stop10-5"
-         style="stop-color:#ff9a26;stop-opacity:1" />
+         style="stop-color:#ff8d26;stop-opacity:1" />
       <stop
-         stop-color="#ffac4e"
+         stop-color="#ffa24e"
          stop-opacity=".81961"
          offset=".61062"
          id="stop12-5"
-         style="stop-color:#dd7600;stop-opacity:1" />
+         style="stop-color:#dd6900;stop-opacity:1" />
       <stop
-         stop-color="#ff9d2d"
+         stop-color="#ff912d"
          stop-opacity="0"
          offset="1"
          id="stop14-3"
-         style="stop-color:#b66100;stop-opacity:0.45502645" />
+         style="stop-color:#b65700;stop-opacity:0.45502645" />
     </radialGradient>
     <radialGradient
        id="f-6"
@@ -141,23 +141,23 @@
        gradientTransform="matrix(0.07408271,0,0,0.07250678,-9.683718,-21.030291)"
        gradientUnits="userSpaceOnUse">
       <stop
-         stop-color="#fcfcfd"
+         stop-color="#f7f7f8"
          stop-opacity=".94902"
          offset="0"
          id="stop10-2"
-         style="stop-color:#ff9a26;stop-opacity:0.55555558" />
+         style="stop-color:#ff8d26;stop-opacity:0.55555558" />
       <stop
-         stop-color="#ffac4e"
+         stop-color="#ffa24e"
          stop-opacity=".81961"
          offset="0.40000001"
          id="stop12-9"
-         style="stop-color:#dd7600;stop-opacity:0.55555558" />
+         style="stop-color:#dd6900;stop-opacity:0.55555558" />
       <stop
-         stop-color="#ff9d2d"
+         stop-color="#ff912d"
          stop-opacity="0"
          offset="1"
          id="stop14-1"
-         style="stop-color:#8c4b00;stop-opacity:0.49206349" />
+         style="stop-color:#8c4300;stop-opacity:0.49206349" />
     </radialGradient>
     <radialGradient
        gradientUnits="userSpaceOnUse"
@@ -167,23 +167,23 @@
        cx="366.94"
        id="f-7-2">
       <stop
-         style="stop-color:#ff9a26;stop-opacity:1"
+         style="stop-color:#ff8d26;stop-opacity:1"
          id="stop10-5-7"
          offset="0"
          stop-opacity=".94902"
-         stop-color="#fcfcfd" />
+         stop-color="#f7f7f8" />
       <stop
-         style="stop-color:#b36813;stop-opacity:1"
+         style="stop-color:#c65e00;stop-opacity:1"
          id="stop12-0"
          offset=".61062"
          stop-opacity=".81961"
-         stop-color="#ffac4e" />
+         stop-color="#ffa24e" />
       <stop
-         style="stop-color:#b36813;stop-opacity:0.45490196"
+         style="stop-color:#c65e00;stop-opacity:0.45490196"
          id="stop14-3-9"
          offset="1"
          stop-opacity="0"
-         stop-color="#ff9d2d" />
+         stop-color="#ff912d" />
     </radialGradient>
     <radialGradient
        id="a-5"
@@ -196,7 +196,7 @@
        fx="366.94"
        fy="355.35999">
       <stop
-         stop-color="#ee9733"
+         stop-color="#ff8b22"
          stop-opacity=".95055"
          offset="0"
          id="stop2-6"
@@ -206,7 +206,7 @@
          id="stop865"
          offset="0.85094851"
          stop-opacity=".95055"
-         stop-color="#ee9733" />
+         stop-color="#ff8b22" />
       <stop
          stop-color="#ff2d2d"
          stop-opacity="0"

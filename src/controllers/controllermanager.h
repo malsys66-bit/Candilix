@@ -70,6 +70,8 @@ class ControllerManager : public QObject {
 
   private:
     void updateControllerList();
+    /// The layout file for a controller that was never set up, if there is just one
+    QString findLayout(Controller* pController);
     void startPolling();
     void stopPolling();
     void pollIfAnyControllersOpen();

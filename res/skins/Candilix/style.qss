@@ -176,9 +176,9 @@ WSearchLineEdit::item:selected,
   WEffectChainPresetButton QMenu QCheckBox::indicator {
     /* Note that the border is added to the base size of 0.7em x 0.7em
        set in default.qss */
-    border: 1px solid #2b2e3b;
+    border: 1px solid #333;
     border-radius: 1px;
-    background-color: #000000;
+    background-color: #000;
     /* remove OS focus indicator */
     outline: none;
   }
@@ -192,7 +192,7 @@ WSearchLineEdit::item:selected,
   WTrackMenu QMenu QCheckBox::indicator:disabled:unchecked,
   WTrackMenu QMenu QCheckBox::indicator:disabled:checked,
   WTrackMenu QMenu QCheckBox::indicator:indeterminate {
-    background-color: #1c1e27;
+    background-color: #222;
   }
   WSearchRelatedTracksMenu #SearchSelectedAction::indicator {
     border: 0px;
@@ -317,7 +317,7 @@ WRecordingDuration {
 
 WTrackTableViewHeader::item {
   /* Don't set a font size to pick up the system font size. */
-  border-bottom: 1px solid #000000;
+  border-bottom: 1px solid #000;
   }
   WTrackTableViewHeader::section {
     height: 1.1em;
@@ -352,7 +352,7 @@ WTrackTableViewHeader::item {
   font-family: "Boxy Bold";
   font-family: "Pixel Intv";
   font-size: 13px;
-  color: #ededef;
+  color: #eee;
   */
 }
 
@@ -669,7 +669,7 @@ WEffectChainPresetSelector {
   WEffectChainPresetSelector QAbstractScrollArea,
   WSearchLineEdit QAbstractScrollArea,
   #fadeModeCombobox QAbstractScrollArea {
-    border: 1px solid #393d4f;
+    border: 1px solid #444;
     border-radius: 2px;
     padding: 0px;
     margin: 0px;
@@ -682,7 +682,7 @@ WEffectChainPresetSelector {
     padding-left: 5px;	*/
     padding: 0px;
     margin: 0px;
-    color: #ededef;
+    color: #eee;
   }
   /* hovered items */
   WEffectSelector::item:selected,
@@ -969,11 +969,11 @@ WLibrarySidebar {
 }
 
 #TEST {
-  background-color: #78410a;
+  background-color: #456113;
 }
 
 #TEST1 {
-  background-color: #78410a;
+  background-color: #456113;
 }
 
 #TEST2 {
@@ -985,19 +985,19 @@ WLibrarySidebar {
 }
 
 #TEST4 {
-  background-color: #1b3f59;
+  background-color: #134561;
 }
 
 #TEST33 {
-  background-color: #2b2e3b;
+  background-color: #333;
 }
 
 #TEST66 {
-  background-color: #5f616d;
+  background-color: #666;
 }
 
 #TEST99 {
-  background-color: #9294a0;
+  background-color: #999;
 }
 
 #SET_FULL_MIXER {
@@ -1012,35 +1012,35 @@ WLibrarySidebar {
   }
 
 #SET_COMPACT {
-  background-color: #e47200;
+  background-color: #00cc00;
   }
   #IS_COMPACT {
-    background-color: #ab5600;
+    background-color: #009900;
   }
 
 #SET_MINI {
-  background-color: #1474b8;
+  background-color: #0000cc;
   }
   #IS_MINI {
-    background-color: #0f578a;
+    background-color: #000099;
   }
 
 #Spacer00 {
-  background-color: #000000;
+  background-color: #000;
 }
 
 #Spacer0f {
-  background-color: #0f1015;
+  background-color: #0f0f0f;
 }
 
 #Spacer1e {
-  background-color: #191b23;
+  background-color: #1e1e1e;
 }
 
 #Spacer58 {
-  background-color: #4a4f66;
+  background-color: #585858;
 }
 
 #Border58 {
-  border: 1px solid #4a4f66;
+  border: 1px solid #585858;
 }

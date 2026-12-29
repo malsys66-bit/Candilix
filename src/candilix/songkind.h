@@ -17,6 +17,9 @@ enum class SongKind {
 /// Green for music, yellow for karaoke, red for videos
 QColor songColour(SongKind kind);
 
+/// Darker shades for a light skin
+void setLightSkin(bool light);
+
 /// Decides by the name alone. A sound file may still have lyrics in a .cdg
 /// file next to it.
 SongKind kindFromName(const QString& path);

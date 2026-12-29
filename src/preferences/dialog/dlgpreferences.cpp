@@ -310,6 +310,15 @@ void DlgPreferences::showSoundHardwarePage() {
     contentsTreeWidget->setCurrentItem(m_soundPage.pTreeItem);
 }
 
+void DlgPreferences::showControllerPage() {
+    for (const PreferencesPage& page : std::as_const(m_allPages)) {
+        if (page.pDlg == m_pControllersDlg) {
+            contentsTreeWidget->setCurrentItem(page.pTreeItem);
+            break;
+        }
+    }
+}
+
 bool DlgPreferences::eventFilter(QObject* o, QEvent* e) {
     // Send a close signal if dialog is closing
     if (e->type() == QEvent::Hide) {

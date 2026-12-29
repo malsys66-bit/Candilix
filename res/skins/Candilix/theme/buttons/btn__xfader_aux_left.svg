@@ -6,6 +6,6 @@
     </linearGradient>
   </defs>
   <rect x="1.1740101e-5" y="4.0000052" width="29.5294" height="16" rx="8" ry="8" fill="#0f1015" stroke-width="2"/>
-  <circle transform="scale(-1,1)" cx="-8.0000114" cy="12.000006" r="8" fill="#707280" stroke-width="2"/>
+  <circle transform="scale(-1,1)" cx="-8.0000114" cy="12.000006" r="8" fill="#c7c9d1" stroke-width="2"/>
   <ellipse transform="matrix(-.50000716 -.86602127 -.86602958 .49999276 0 0)" cx="-14.392266" cy="-.92819202" rx="7.0034776" ry="7.0035634" fill="none" stroke="url(#a)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.00002"/>
 </svg>

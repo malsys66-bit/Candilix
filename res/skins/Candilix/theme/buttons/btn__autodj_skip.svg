@@ -1,8 +1,8 @@
 <svg width="64" height="40" version="1.1" viewBox="0 0 8.4667 5.2917" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="a" x1="9.315" x2="9.315" y1="14.726" y2="1.0256" gradientTransform="matrix(.26458 0 0 .26458 0 291.71)" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#6d707e" offset="0"/>
-      <stop stop-color="#9395a1" offset="1"/>
+      <stop stop-color="#c6c7d0" offset="0"/>
+      <stop stop-color="#dadbe0" offset="1"/>
     </linearGradient>
   </defs>
   <g transform="translate(0 -291.71)" fill="url(#a)" stroke-width=".26458">

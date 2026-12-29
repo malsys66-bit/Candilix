@@ -3,10 +3,12 @@
 #include <QSet>
 #include <QThread>
 
+#include "candilix/controllermatch.h"
 #include "controllers/controller.h"
 #include "controllers/controllerlearningeventfilter.h"
 #include "controllers/controllermappinginfoenumerator.h"
 #include "controllers/defs_controllers.h"
+#include "controllers/midi/midicontroller.h"
 #include "moc_controllermanager.cpp"
 #include "util/cmdlineargs.h"
 #include "util/compatibility/qmutex.h"
@@ -240,6 +242,28 @@ QString ControllerManager::getConfiguredMappingFileForDevice(const QString& name
     return m_pConfig->getValueString(ConfigKey(kSettingsGroup, sanitizeDeviceName(name)));
 }
 
+QString ControllerManager::findLayout(Controller* pController) {
+    const QString folder = resourceMappingsPath(m_pConfig);
+    if (qobject_cast<MidiController*>(pController)) {
+        const auto known = candilix::knownControllers(folder);
+        const int index = candilix::findController(pController->getName(), known);
+        return index < 0 ? QString() : QFileInfo(known[index].path).fileName();
+    }
+    // HID and bulk devices are told by their USB numbers
+    QString found;
+    MappingInfoEnumerator enumerator(folder);
+    const auto mappings = enumerator.getMappingsByExtension(pController->mappingExtension());
+    for (const MappingInfo& mapping : mappings) {
+        if (pController->matchMapping(mapping)) {
+            if (!found.isEmpty()) {
+                return {}; // more than one: the DJ has to choose
+            }
+            found = QFileInfo(mapping.getPath()).fileName();
+        }
+    }
+    return found;
+}
+
 void ControllerManager::slotSetUpDevices() {
     qDebug() << "ControllerManager: Setting up devices";
 
@@ -256,6 +280,18 @@ void ControllerManager::slotSetUpDevices() {
 
         // The filename for this device name.
         QString deviceName = sanitizeDeviceName(name);
+
+        // Candilix: a controller seen for the first time gets its layout by itself
+        const ConfigKey enabledKey("[Controller]", deviceName);
+        if (!m_pConfig->exists(enabledKey) &&
+                getConfiguredMappingFileForDevice(deviceName).isEmpty()) {
+            const QString layout = findLayout(pController);
+            if (!layout.isEmpty()) {
+                qInfo() << "First time with controller" << name << "- using" << layout;
+                m_pConfig->set(ConfigKey(kSettingsGroup, deviceName), layout);
+                m_pConfig->setValue(enabledKey, 1);
+            }
+        }
 
         // Check if device is enabled
         if (!m_pConfig->getValue(ConfigKey("[Controller]", deviceName), 0)) {

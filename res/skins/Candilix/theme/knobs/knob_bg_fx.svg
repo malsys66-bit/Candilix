@@ -18,11 +18,11 @@
       <stop
          id="stop2"
          offset="0"
-         stop-color="#0e0f14" />
+         stop-color="#0f1013" />
       <stop
          id="stop4"
          offset="1"
-         stop-color="#565964" />
+         stop-color="#656774" />
     </linearGradient>
     <linearGradient
        gradientUnits="userSpaceOnUse"
@@ -35,11 +35,11 @@
       <stop
          id="stop7"
          offset="0"
-         stop-color="#191b23" />
+         stop-color="#1b1c22" />
       <stop
          id="stop9"
          offset="1"
-         stop-color="#333647" />
+         stop-color="#31333e" />
     </linearGradient>
     <linearGradient
        gradientTransform="matrix(-0.16649667,-1.0580923,1.0580923,-0.16649667,3.227828,43.322923)"
@@ -61,11 +61,11 @@
       <stop
          id="stop7-6"
          offset="0"
-         stop-color="#0e0f14" />
+         stop-color="#0f1013" />
       <stop
          id="stop9-7"
          offset="1"
-         stop-color="#565964" />
+         stop-color="#656774" />
     </linearGradient>
     <filter
        height="1.0960201"
@@ -82,7 +82,7 @@
   <path
      id="path14"
      style="color:#000000;font-variant-ligatures:normal;font-variant-position:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-alternates:normal;font-feature-settings:normal;text-indent:0;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;text-transform:none;text-orientation:mixed;dominant-baseline:auto;white-space:normal;shape-padding:0;isolation:auto;mix-blend-mode:normal;solid-color:#000000;fill:#000000;fill-opacity:1;stroke-width:0.861274;color-rendering:auto;image-rendering:auto;shape-rendering:auto"
-     dominant-baseline="auto"
+    
      d="M 13.848306,2.2809438 C 12.46197,2.1833937 11.034473,2.3615662 9.6387086,2.8493354 4.0089948,4.666854 0.93410165,10.77722 2.8022691,16.426025 4.6705551,22.075186 10.773717,25.103337 16.359723,23.152283 21.989436,21.334765 25.066077,15.226148 23.19791,9.5773426 21.796266,5.3391748 18.010707,2.5738328 13.848306,2.2809438 Z" />
   <g
      style="opacity:0.49300005"
@@ -90,29 +90,29 @@
      id="g26-7">
     <path
        d="m 270.69379,536.40673 c 20.01433,60.04489 85.31772,92.31846 145.17067,71.75942 60.21816,-19.46338 93.09981,-84.46428 73.08548,-144.50917 C 410.65308,312.55652 235.42949,418.7094 270.69379,536.40673 Z"
-       dominant-baseline="auto"
+      
        style="color:#000000;font-variant-ligatures:normal;font-variant-position:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-alternates:normal;font-feature-settings:normal;text-indent:0;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;text-transform:none;text-orientation:mixed;dominant-baseline:auto;white-space:normal;shape-padding:0;opacity:1;isolation:auto;mix-blend-mode:normal;solid-color:#000000;color-rendering:auto;image-rendering:auto;shape-rendering:auto"
        id="path24-5" />
   </g>
   <g
-     style="opacity:0.93999999;fill:#08090b"
+     style="opacity:0.93999999;fill:#09090b"
      transform="matrix(0.09255934,0.02588823,-0.02588823,0.09255934,-8.6438862,-42.31336)"
      id="g30-3">
     <path
        d="m 270.69379,536.40673 c 20.01433,60.04489 85.31772,92.31846 145.17067,71.75942 60.21816,-19.46338 93.09981,-84.46428 73.08548,-144.50917 -20.01433,-60.04488 -85.31957,-92.31785 -145.17252,-71.7588 -60.21816,19.46339 -93.09796,84.46366 -73.08363,144.50855 z"
-       dominant-baseline="auto"
-       style="color:#000000;font-variant-ligatures:normal;font-variant-position:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-alternates:normal;font-feature-settings:normal;text-indent:0;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;text-transform:none;text-orientation:mixed;dominant-baseline:auto;white-space:normal;shape-padding:0;opacity:1;isolation:auto;mix-blend-mode:normal;solid-color:#000000;fill:#08090b;color-rendering:auto;image-rendering:auto;shape-rendering:auto"
+      
+       style="color:#000000;font-variant-ligatures:normal;font-variant-position:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-alternates:normal;font-feature-settings:normal;text-indent:0;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;text-transform:none;text-orientation:mixed;dominant-baseline:auto;white-space:normal;shape-padding:0;opacity:1;isolation:auto;mix-blend-mode:normal;solid-color:#000000;fill:#09090b;color-rendering:auto;image-rendering:auto;shape-rendering:auto"
        id="path28-5" />
   </g>
   <path
      id="path34"
-     style="color:#000000;font-variant-ligatures:normal;font-variant-position:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-alternates:normal;font-feature-settings:normal;text-indent:0;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;text-transform:none;text-orientation:mixed;dominant-baseline:auto;white-space:normal;shape-padding:0;opacity:0.746;isolation:auto;mix-blend-mode:normal;solid-color:#000000;fill:#474c63;fill-opacity:1;stroke-width:0.875;color-rendering:auto;image-rendering:auto;shape-rendering:auto"
-     dominant-baseline="auto"
+     style="color:#000000;font-variant-ligatures:normal;font-variant-position:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-alternates:normal;font-feature-settings:normal;text-indent:0;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;text-transform:none;text-orientation:mixed;dominant-baseline:auto;white-space:normal;shape-padding:0;opacity:0.746;isolation:auto;mix-blend-mode:normal;solid-color:#000000;fill:#434654;fill-opacity:1;stroke-width:0.875;color-rendering:auto;image-rendering:auto;shape-rendering:auto"
+    
      d="m 3.1080641,15.002006 c 0.2698709,1.276177 0.7991753,2.51832 1.599658,3.651898 3.0934604,4.610901 9.4011229,5.808147 14.0161769,2.664054 4.615345,-3.144292 5.772272,-9.433384 2.569597,-13.9703693 C 18.200036,2.7366874 11.893501,1.537412 7.2784458,4.6815045 3.8158775,7.0404454 2.2977878,11.170346 3.1080641,15.002006 Z" />
   <path
      d="M 11.265504,3.7369244 A 9.6464461,9.7224311 8.0144789 1 1 14.734496,22.852949 9.6464461,9.7224311 8.0144789 1 1 11.265504,3.7369244 Z"
      id="path36-1"
-     style="opacity:1;fill:#20222d;fill-opacity:1;stroke-width:0.949742" />
+     style="opacity:1;fill:#22242b;fill-opacity:1;stroke-width:0.949742" />
   <path
      transform="matrix(0.875,0,0,0.8781038,-4.4997993,-3.6823803)"
      d="M 9.1115125,22.795856 A 11.451207,11.541409 89.071998 1 1 30.888027,15.200519 11.451207,11.541409 89.071998 1 1 9.1115125,22.795856 Z"

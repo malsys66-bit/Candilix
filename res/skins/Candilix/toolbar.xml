@@ -71,15 +71,6 @@
           </Template>
 
           <Template src="skins:Candilix/controls/button_2state_persist.xml">
-            <SetVariable name="TooltipId">show_microphone</SetVariable>
-            <SetVariable name="ObjectName">GuiToggleButton</SetVariable>
-            <SetVariable name="Size">61f,20f</SetVariable>
-            <SetVariable name="state_0_text">MIC/AUX</SetVariable>
-            <SetVariable name="state_1_text">MIC/AUX</SetVariable>
-            <SetVariable name="ConfigKey">[Skin],show_microphones</SetVariable>
-          </Template>
-
-          <Template src="skins:Candilix/controls/button_2state_persist.xml">
             <SetVariable name="ObjectName">GuiToggleButton</SetVariable>
             <SetVariable name="Size">46f,20f</SetVariable>
             <SetVariable name="state_0_text">FILES</SetVariable>
@@ -349,6 +340,8 @@
         <ObjectName>ToolbarSeparator</ObjectName>
         <Size>12f,9min</Size>
       </WidgetGroup>
+
+      <SkinMenu></SkinMenu>
 
       <PushButton>
         <Size>80f,20f</Size>

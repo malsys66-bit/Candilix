@@ -32,8 +32,11 @@
 #ifdef __BROADCAST__
 #include "broadcast/broadcastmanager.h"
 #endif
+#include "candilix/controllerdialog.h"
 #include "candilix/videoengine.h"
 #include "control/controlindicatortimer.h"
+#include "controllers/controller.h"
+#include "controllers/controllermanager.h"
 #include "library/library.h"
 #include "library/library_prefs.h"
 #ifdef __ENGINEPRIME__
@@ -816,6 +819,11 @@ void MixxxMainWindow::connectMenuBar() {
             &MixxxMainWindow::slotOptionsPreferences,
             Qt::UniqueConnection);
     connect(m_pMenuBar,
+            &WMainMenuBar::showControllers,
+            this,
+            &MixxxMainWindow::slotShowControllers,
+            Qt::UniqueConnection);
+    connect(m_pMenuBar,
             &WMainMenuBar::loadTrackToDeck,
             this,
             &MixxxMainWindow::slotFileLoadSongPlayer,
@@ -1087,6 +1095,26 @@ void MixxxMainWindow::slotOptionsPreferences() {
     m_pPrefDlg->show();
     m_pPrefDlg->raise();
     m_pPrefDlg->activateWindow();
+}
+
+void MixxxMainWindow::slotShowControllers() {
+    QStringList lines;
+    const auto controllers =
+            m_pCoreServices->getControllerManager()->getControllerList(false, true);
+    for (const Controller* pController : controllers) {
+        lines.append(pController->isOpen()
+                        ? tr("%1: ready").arg(pController->getName())
+                        : tr("%1: not in use. Choose its layout in Controller settings.")
+                                  .arg(pController->getName()));
+    }
+    const QString folder = m_pCoreServices->getSettings()->getResourcePath() +
+            QStringLiteral("/controllers");
+    auto* pDialog = new ControllerDialog(this, lines, candilix::knownControllers(folder));
+    connect(pDialog, &ControllerDialog::openSettings, this, [this] {
+        slotOptionsPreferences();
+        m_pPrefDlg->showControllerPage();
+    });
+    pDialog->show();
 }
 
 void MixxxMainWindow::slotNoVinylControlInputConfigured() {

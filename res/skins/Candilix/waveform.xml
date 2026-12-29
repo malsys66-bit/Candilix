@@ -24,9 +24,9 @@
             <SignalHighColor></SignalHighColor>
             <SignalMidColor></SignalMidColor>
             <SignalLowColor></SignalLowColor>
-            <SignalRGBHighColor>#6fb1d8</SignalRGBHighColor>
-            <SignalRGBMidColor>#ffe0b0</SignalRGBMidColor>
-            <SignalRGBLowColor>#ff8c24</SignalRGBLowColor>
+            <SignalRGBHighColor><Variable name="RgbHigh"/></SignalRGBHighColor>
+            <SignalRGBMidColor><Variable name="RgbMid"/></SignalRGBMidColor>
+            <SignalRGBLowColor><Variable name="RgbLow"/></SignalRGBLowColor>
             <BeatColor><Variable name="BeatColor"/></BeatColor>
             <AxesColor><Variable name="AxesColor"/></AxesColor>
             <BeatHighlightColor></BeatHighlightColor>

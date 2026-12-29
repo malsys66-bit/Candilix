@@ -386,6 +386,10 @@ void DlgPrefSound::addPath(const AudioOutput& output) {
 }
 
 void DlgPrefSound::addPath(const AudioInput& input) {
+    // Candilix DJ has no microphone section
+    if (input.getType() == AudioPathType::Microphone) {
+        return;
+    }
     if (soundItemAlreadyExists(input, *inputTab)) {
         return;
     }
@@ -886,10 +890,6 @@ void DlgPrefSound::micMonitorModeComboBoxChanged(int value) {
 }
 
 void DlgPrefSound::checkLatencyCompensation() {
-    EngineMixer::MicMonitorMode configuredMicMonitorMode =
-            static_cast<EngineMixer::MicMonitorMode>(
-                    static_cast<int>(m_pMicMonitorMode->get()));
-
     // Do not clear the SoundManagerConfig on startup, from slotApply, or from slotUpdate
     if (!m_bSkipConfigClear) {
         m_config.clearInputs();
@@ -898,54 +898,12 @@ void DlgPrefSound::checkLatencyCompensation() {
 
     emit writePaths(&m_config);
 
-    if (m_config.hasMicInputs() && !m_config.hasExternalRecordBroadcast()) {
-        micMonitorModeComboBox->setEnabled(true);
-        if (configuredMicMonitorMode == EngineMixer::MicMonitorMode::DirectMonitor) {
-            latencyCompensationSpinBox->setEnabled(true);
-            const QString lineBreak("<br/>");
-            const QString kMicMonitorHintTrString =
-                    tr("Refer to the Mixxx User Manual for details.");
-            // TODO(Be): Make the "User Manual" text link to the manual.
-            if (m_pLatencyCompensation->get() == 0.0) {
-                latencyCompensationWarningLabel->setText(kWarningIconHtmlString +
-                        tr("Microphone inputs are out of time in the record & "
-                           "broadcast signal compared to what you hear.") +
-                        lineBreak +
-                        tr("Measure round trip latency and enter it above for "
-                           "Microphone Latency Compensation to align "
-                           "microphone timing.") +
-                        lineBreak +
-                        coloredLinkString(
-                                m_pLinkColor,
-                                kMicMonitorHintTrString,
-                                MIXXX_MANUAL_MIC_MONITOR_MODES_URL) +
-                        "</html>");
-                latencyCompensationWarningLabel->show();
-            } else if (m_bLatencyChanged) {
-                latencyCompensationWarningLabel->setText(kWarningIconHtmlString +
-                        tr("Configured latency has changed.") + lineBreak +
-                        tr("Remeasure round trip latency and enter it above "
-                           "for Microphone Latency Compensation to align "
-                           "microphone timing.") +
-                        lineBreak +
-                        coloredLinkString(
-                                m_pLinkColor,
-                                kMicMonitorHintTrString,
-                                MIXXX_MANUAL_MIC_MONITOR_MODES_URL) +
-                        "</html>");
-                latencyCompensationWarningLabel->show();
-            } else {
-                latencyCompensationWarningLabel->hide();
-            }
-        } else {
-            latencyCompensationSpinBox->setEnabled(false);
-            latencyCompensationWarningLabel->hide();
-        }
-    } else {
-        micMonitorModeComboBox->setEnabled(false);
-        latencyCompensationSpinBox->setEnabled(false);
-        latencyCompensationWarningLabel->hide();
-    }
+    // Candilix DJ has no microphone section, so there is nothing to compensate
+    micMonitorModeLabel->hide();
+    micMonitorModeComboBox->hide();
+    latencyCompensationLabel->hide();
+    latencyCompensationSpinBox->hide();
+    latencyCompensationWarningLabel->hide();
 }
 
 bool DlgPrefSound::okayToClose() const {

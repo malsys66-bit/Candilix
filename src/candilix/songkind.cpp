@@ -12,9 +12,26 @@ namespace candilix {
 
 namespace {
 constexpr int kMaxKnown = 200000;
+bool s_lightSkin = false;
 } // namespace
 
+void setLightSkin(bool light) {
+    s_lightSkin = light;
+}
+
 QColor songColour(SongKind kind) {
+    if (s_lightSkin) {
+        switch (kind) {
+        case SongKind::Music:
+            return QColor(0x0B, 0x6B, 0x2B);
+        case SongKind::Karaoke:
+            return QColor(0x80, 0x5C, 0x00);
+        case SongKind::Video:
+            return QColor(0xB8, 0x12, 0x1F);
+        case SongKind::None:
+            return {};
+        }
+    }
     switch (kind) {
     case SongKind::Music:
         return QColor(0x5B, 0xE3, 0x7D);

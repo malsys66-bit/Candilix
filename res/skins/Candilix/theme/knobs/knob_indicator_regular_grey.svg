@@ -34,13 +34,13 @@
        gradientTransform="matrix(0.69980946,-0.00367881,0.00393052,0.76229507,108.75351,85.820703)"
        gradientUnits="userSpaceOnUse">
       <stop
-         stop-color="#fefefe"
+         stop-color="#f7f7f8"
          stop-opacity=".94901961"
          offset="0"
          id="stop10" />
       <stop
-         style="stop-color:#888b98;stop-opacity:0.16931216"
-         stop-color="#9d9fa9"
+         style="stop-color:#999ba6;stop-opacity:0.16931216"
+         stop-color="#adafb8"
          stop-opacity=".02352941"
          offset="1"
          id="stop14" />
@@ -67,11 +67,11 @@
       <stop
          id="stop2"
          offset="0"
-         stop-color="#191b23" />
+         stop-color="#1b1c22" />
       <stop
          id="stop4"
          offset="1"
-         stop-color="#333647" />
+         stop-color="#31333e" />
     </linearGradient>
     <linearGradient
        gradientUnits="userSpaceOnUse"
@@ -84,11 +84,11 @@
       <stop
          id="stop7"
          offset="0"
-         stop-color="#0e0f14" />
+         stop-color="#0f1013" />
       <stop
          id="stop9"
          offset="1"
-         stop-color="#565964" />
+         stop-color="#656774" />
     </linearGradient>
     <radialGradient
        xlink:href="#d-3"
@@ -102,19 +102,19 @@
          id="stop5-6"
          offset="0"
          stop-opacity=".94901961"
-         stop-color="#f5bd85" />
+         stop-color="#ffba7c" />
       <stop
-         style="stop-color:#dd6e00;stop-opacity:1"
+         style="stop-color:#dd6900;stop-opacity:1"
          id="stop7-7"
          offset=".54692036"
          stop-opacity=".81961"
-         stop-color="#ffbf80" />
+         stop-color="#ffbc80" />
       <stop
-         style="stop-color:#b35a00;stop-opacity:0.4509804"
+         style="stop-color:#b35500;stop-opacity:0.4509804"
          id="stop9-5"
          offset="1"
          stop-opacity="0"
-         stop-color="#e97602" />
+         stop-color="#eb7000" />
     </radialGradient>
     <linearGradient
        gradientUnits="userSpaceOnUse"
@@ -127,11 +127,11 @@
       <stop
          id="stop12-6"
          offset="0"
-         stop-color="#da7006" />
+         stop-color="#e06a00" />
       <stop
          id="stop14-7"
          offset="1"
-         stop-color="#844200" />
+         stop-color="#843f00" />
     </linearGradient>
     <filter
        style="color-interpolation-filters:sRGB"
@@ -146,7 +146,7 @@
      d="m 17.309704,6.9472657 0.01953,6.8964843 c 7.77e-4,0.689172 0.276853,1.179881 0.758656,1.570312 0.482287,0.390825 1.127815,0.541246 1.867187,0.541246 0.703131,0 1.348346,-0.09195 1.857422,-0.457261 0.509076,-0.365309 0.806399,-0.88929 0.87389,-1.558594 l 0.0039,-0.04297 v -0.04101 l 0.002,-6.8515627 C 20.169753,6.3462161 19.847674,6.3199505 17.309704,6.9472657 Z"
      id="path19" />
   <path
-     style="fill:#797c8b;fill-opacity:1;stroke:none;stroke-width:1.6;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+     style="fill:#8a8c99;fill-opacity:1;stroke:none;stroke-width:1.6;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
      d="m 19.981484,5.2213298 c 1.108,0 1.862266,0.1852928 1.862266,1.2932926 v 6.9388696 c 0,1.108 -0.73575,1.701689 -1.84375,1.701689 -1.108,0 -1.84375,-0.593689 -1.84375,-1.701689 V 6.5146224 c 0,-1.108 0.717234,-1.2932926 1.825234,-1.2932926 z"
      id="rect825" />
   <path
