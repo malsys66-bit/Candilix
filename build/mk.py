@@ -4,7 +4,7 @@ REL='https://github.com/malsys66-bit/candilix/releases/download/downloads/'
 old=(W/'index.html').read_text(); plug=(W/'plugins.html').read_text()
 NAV=(('dj','Candilix DJ'),('plugins','Plugins'),('music','Music'),('about','About'),('manual','Manual'),('donate','Donate'))
 def top(cur): return '<a class="brand" href="./"><img src="assets/logo.png" alt="" width="44" height="44">Candilix</a><nav aria-label="Main">'+''.join(f'<a href="{u}"{" aria-current=page" if u==cur else ""}>{n}</a>' for u,n in NAV)+'</nav>'
-NOTE={'dj':'Candilix DJ is a modified version of Mixxx, and is not made or endorsed by the Mixxx project.','pl':'VST is a trademark of Steinberg Media Technologies GmbH. FL Studio is a trademark of Image-Line. Neither company makes or endorses these plugins.','yt':'YouTube videos load from YouTube only when you press play.'}
+NOTE={'ai':'The people and places in the film are AI-generated.','dj':'Candilix DJ is a modified version of Mixxx, and is not made or endorsed by the Mixxx project.','pl':'VST is a trademark of Steinberg Media Technologies GmbH. FL Studio is a trademark of Image-Line. Neither company makes or endorses these plugins.','yt':'YouTube videos load from YouTube only when you press play.'}
 def page(path,title,desc,main,js=(),notes=('dj',),cls=''):
     url='https://candilix.co.uk/'+path
     return f'''<!DOCTYPE html>
@@ -22,9 +22,9 @@ for a,b in (('the Candilix Plugin Suite, Candilix Stems or the Candilix AI Pack'
 DJBTN=f'<a class="btn" href="{REL}Candilix.DJ.1.1.1.Setup.msi">Download Candilix DJ</a>'
 def pack(t,p,key,btn,small,extra=''): return f'<div class="pack"><h3>{t}</h3><p>{p}</p><button class="btn" type="button" data-get="{key}">{btn}</button>{extra}<small>{small}</small></div>'
 scenes=(('plugins','Get the plugins'),('dj','Meet Candilix DJ'),('music','Play the music'),('about','Meet Big Mark'))
-home=f'''<section class="film" aria-label="Film: a music studio, a DJ booth, a packed club and a night street"><video id="film" muted loop playsinline data-src="assets/film.mp4" poster="assets/film-poster.jpg" width="1280" height="720" aria-hidden="true" tabindex="-1"></video>
+home=f'''<section class="film" aria-label="Film with music by DJ Candilix: a music studio, a DJ booth, a packed club and a rainy night street"><video id="film" muted loop playsinline data-src="assets/film.mp4" data-small="assets/film-small.mp4" poster="assets/film-poster.jpg" width="1600" height="900" aria-hidden="true" tabindex="-1"></video>
 <div class="rooms">{''.join(f'<a class="room" href="{u}" data-scene="{i}"><span class="btn">{t}</span></a>' for i,(u,t) in enumerate(scenes))}</div>
-<button class="pause" id="pause" type="button" aria-label="Pause the film"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path class="pa" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="pl" d="M8 5l11 7-11 7z"/></svg></button></section>
+<button class="pause" id="pause" type="button" aria-label="Pause the film"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path class="pa" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="pl" d="M8 5l11 7-11 7z"/></svg></button><button class="sound" id="sound" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16 8.5a5 5 0 010 7M18.5 6a8.500 8.500 0 010 12" fill="none" stroke="currentColor" stroke-width="2"/><path class="mu" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>Turn sound on</b></button><p class="song">Song: <span id="song">Smooth Glide</span></p></section>
 <section class="w intro"><h1>Genres Bow to No One</h1><div><p>Candilix is the home of DJ Candilix AKA Big Mark: music from Manchester, and the software that came out of making it. There's a DJ program for playing out and a rack of plugins for producing. Both are free.</p><div class="row"><a class="btn" href="#download">Go to the downloads</a><a class="btn line" href="music">Hear the music</a></div></div></section>
 <div class="check" aria-hidden="true"></div>
 <section class="w feature"><img src="assets/dj/clean.webp" width="1600" height="900" alt="Candilix DJ with two songs loaded, a kaleidoscope picture in the middle and the next song list" loading="lazy"><div><h2>Candilix DJ</h2><p>Mix music, music videos and karaoke on a Windows PC, and send the pictures to a TV or projector. It suggests the next song by tempo and key, and Automix can run the night by itself.</p><a class="btn line" href="dj">See what it does</a></div></section>
@@ -32,7 +32,7 @@ home=f'''<section class="film" aria-label="Film: a music studio, a DJ booth, a p
 <section class="get" id="download"><div class="w"><h2>Download</h2><div class="packs"><div class="pack"><h3>Candilix DJ 1.1.1</h3><p>The DJ program. For 64-bit Windows 10 and 11.</p>{DJBTN}<small>129 MB installer. <a href="manual#install">How to install it</a></small></div>{pack('Plugin Suite 1.1','Fifteen plugins and the APEX Pro app. The best place to start.','suite','Download the plugins','289 MB zip. <a href="plugins#download">Four more packs</a>')}</div>
 <p class="warn">Windows shows a blue warning because the installers aren't digitally signed. If you got yours from this page, click <b>More info</b>, then <b>Run anyway</b>.</p></div></section>
 <section class="about"><div class="w"><h2>Big Mark, from Manchester</h2><div><p>I'm a DJ, songwriter and producer, and I don't stick to one style. One week it's two-tone ska and roots reggae. The next it's soul, funk and disco, or some smooth G-Funk for the drive home.</p><div class="row"><a class="btn" href="about">More about me</a><a class="btn line" href="mailto:DJ_Candilix@outlook.com">Email me</a></div></div></div></section>{terms}'''
-(S/'index.html').write_text(page('','Candilix: free DJ software, plugins and music from Manchester','Free DJ software and music plugins for Windows, and the music of DJ Candilix AKA Big Mark.',home,('film.js','downloads.js'),('dj','pl'),'home'))
+(S/'index.html').write_text(page('','Candilix: free DJ software, plugins and music from Manchester','Free DJ software and music plugins for Windows, and the music of DJ Candilix AKA Big Mark.',home,('film.js','downloads.js'),('ai','dj','pl'),'home'))
 def feat(img,w,h,alt,t,*p): return f'<li><div class="cap"><img src="assets/dj/{img}.webp" width="{w}" height="{h}" alt="{alt}" loading="lazy"></div><h3>{t}</h3>'+''.join(f'<p>{x}</p>' for x in p)+'</li>'
 from PIL import Image
 def f2(img,alt,t,*p): w,h=Image.open(S/f'assets/dj/{img}.webp').size; return feat(img,w,h,alt,t,*p)
@@ -77,7 +77,7 @@ rest=re.search(r'<section class="music".*?</section>',old,re.S).group(0)
 (S/'music.html').write_text(page('music','Music by DJ Candilix AKA Big Mark','Ska, reggae, soul, funk, disco and UK G-Funk from Manchester. Watch the videos and play the groove machine.',rest.replace('<h2>Pick a sleeve</h2>','<h1>Pick a sleeve</h1>')+hero.replace('<h1>Music</h1>','<h2>Join in</h2>'),('synth.js','site.js'),('yt',)))
 ab=re.search(r'<section class="about".*?</section>',old,re.S).group(0)
 abp=re.findall(r'<p.*?</p>',ab,re.S)
-(S/'about.html').write_text(page('about','About Big Mark, DJ Candilix','A DJ, songwriter and producer from Manchester.',f'''<section class="w aboutpg"><img src="assets/street.jpg" width="1280" height="720" alt="A figure in an orange cap and headphones walking past a record shop in the rain"><h1>Big Mark, from Manchester</h1><div class="txtcol">{''.join(abp)}</div><div class="row"><a class="btn" href="music">Hear the music</a><a class="btn line" href="https://www.youtube.com/@markl4491">YouTube</a><a class="btn line" href="https://soundcloud.com/user-134023347">SoundCloud</a></div></section>''',(),()))
+(S/'about.html').write_text(page('about','About Big Mark, DJ Candilix','A DJ, songwriter and producer from Manchester.',f'''<section class="w aboutpg"><img src="assets/street.jpg" width="1280" height="720" alt="A record shop with a Big Mark neon sign on a rainy night"><h1>Big Mark, from Manchester</h1><div class="txtcol">{''.join(abp)}</div><div class="row"><a class="btn" href="music">Hear the music</a><a class="btn line" href="https://www.youtube.com/@markl4491">YouTube</a><a class="btn line" href="https://soundcloud.com/user-134023347">SoundCloud</a></div></section>''',(),('ai',)))
 # existing pages: shared menu
 for f in ('manual','donate'):
     p=(S/f'{f}.html').read_text(); p=re.sub(r'<div class="w top">.*?</nav></div>',lambda m:'<header class="w top">'+top(f)+'</header>',p,count=1,flags=re.S); (S/f'{f}.html').write_text(p)
@@ -91,26 +91,38 @@ const LINKS = {{ suite: "Candilix-Plugin-Suite-1.1.zip", pack: "Candilix-AI-Pack
 const NAMES = {{ suite: "Candilix Plugin Suite 1.1, 289 MB", pack: "Candilix AI Pack 1.1, 209 MB", studio: "Candilix Studio Pack 1.3, 38 MB", fm: "Candilix FM Pro 1.1, 4 MB", session: "Candilix Session, part 1, 286 MB", session2: "Candilix Session, part 2, 167 MB" }};
 '''+'\n'.join(l for l in js if l.startswith(('const box','document.querySelectorAll("[data-get','ok.onchange','go.onclick')))+'\n')
 (S/'film.js').write_text('''// The links ride along with the scenes: this repeats the film camera's own path.
-const v = document.getElementById("film"), rooms = [...document.querySelectorAll(".room")], pause = document.getElementById("pause"), box = v.parentElement;
-const T = 20, W = 8, still = matchMedia("(prefers-reduced-motion: reduce)");
-let stopped = still.matches, held = false;
-const cam = t => { const u = 4 * t / T; return [W * (u - .8 * Math.sin(2 * Math.PI * u) / (2 * Math.PI)), -7.2 + 2.1 * (.5 + .5 * Math.cos(2 * Math.PI * u))]; };
+const v = document.getElementById("film"), rooms = [...document.querySelectorAll(".room")], pause = document.getElementById("pause"), sound = document.getElementById("sound"), song = document.getElementById("song"), box = v.parentElement;
+const T = 40, SONGS = ["Smooth Glide", "Take Me Slow", "Midnight Caravan", "I'm Still Here"], still = matchMedia("(prefers-reduced-motion: reduce)");
+let stopped = still.matches, held = false, now = -1;
+const cam = t => { const u = 4 * t / T; return u - .8 * Math.sin(2 * Math.PI * u) / (2 * Math.PI); };
 function place() {
-  const w = box.clientWidth, h = box.clientHeight, vw = Math.max(w, h * 16 / 9), [cx, cy] = cam(v.currentTime % T);
+  const w = box.clientWidth, h = box.clientHeight, vw = Math.max(w, h * 16 / 9), t = v.currentTime % T, c = cam(t);
   rooms.forEach((a, i) => {
-    let d = i * W - cx; d -= 4 * W * Math.round(d / (4 * W));
-    const s = vw * (33 / 36) / (1.5 - cy), x = w / 2 + d * s, half = W / 2 * s;
+    let d = i - c; d -= 4 * Math.round(d / 4);
+    const x = w / 2 + d * vw * 1.1, half = vw * .54;
     a.style.width = 2 * half + "px"; a.style.transform = `translateX(${x - half}px)`; a.style.visibility = x + half < 0 || x - half > w ? "hidden" : "visible";
   });
+  const k = Math.round(4 * t / T) % 4; if (k !== now) { now = k; song.textContent = SONGS[k]; }
 }
-const sync = () => { if (!v.src) return; stopped || held ? v.pause() : v.play().catch(() => {}); box.classList.toggle("off", stopped); pause.setAttribute("aria-label", stopped ? "Play the film" : "Pause the film"); };
-// Load the whole film first, so it loops without a gap and can jump to any scene in every browser.
-fetch(v.dataset.src).then(r => r.ok ? r.blob() : Promise.reject()).then(b => { v.src = URL.createObjectURL(b); sync(); }).catch(() => { v.src = v.dataset.src; sync(); });
+const sync = () => {
+  if (v.src) stopped || held ? v.pause() : v.play().catch(() => {});
+  box.classList.toggle("off", stopped); pause.setAttribute("aria-label", stopped ? "Play the film" : "Pause the film");
+  box.classList.toggle("loud", !v.muted); sound.setAttribute("aria-pressed", String(!v.muted)); sound.querySelector("b").textContent = v.muted ? "Turn sound on" : "Turn sound off";
+};
+// Browsers that need it get the whole film first, so it loops and jumps to scenes everywhere.
+(async () => {
+  const url = innerWidth < 760 ? v.dataset.small : v.dataset.src;
+  try { const r = await fetch(url, { headers: { Range: "bytes=0-1" } });
+    if (r.status === 206) v.src = url; else v.src = URL.createObjectURL(await r.blob());
+  } catch (e) { v.src = url; }
+  sync();
+})();
 (function loop() { place(); requestAnimationFrame(loop); })();
 pause.onclick = () => { stopped = !stopped; sync(); };
-// Hold the film while someone aims at a button, or reaches one with the Tab key.
+sound.onclick = () => { v.muted = !v.muted; v.volume = .8; if (!v.muted) stopped = false; sync(); };
+// With the sound off, hold the film while someone aims at a button. The Tab key always holds it.
 rooms.forEach((a, i) => { const b = a.firstElementChild;
-  b.onpointerenter = e => { if (e.pointerType === "mouse") { held = true; sync(); } }; b.onpointerleave = () => { held = false; sync(); };
+  b.onpointerenter = e => { if (e.pointerType === "mouse" && v.muted) { held = true; sync(); } }; b.onpointerleave = () => { held = false; sync(); };
   a.onfocus = () => { if (a.matches(":focus-visible")) { held = true; v.currentTime = i * T / 4; sync(); } }; a.onblur = () => { held = false; sync(); };
 });
 new IntersectionObserver(([e]) => { if (!e.isIntersecting) v.pause(); else sync(); }).observe(box);
@@ -119,6 +131,7 @@ new IntersectionObserver(([e]) => { if (!e.isIntersecting) v.pause(); else sync(
 .home .top{padding:12px 0}.film{position:relative;overflow:hidden;background:#000;height:min(56.25vw,100svh - 190px);min-height:min(440px,70svh)}.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%}
 .rooms{position:absolute;inset:0}.room{position:absolute;top:0;left:0;height:100%;display:flex;align-items:flex-end;justify-content:center;padding-bottom:clamp(22px,4.5vh,46px);text-decoration:none;outline-offset:-8px;will-change:transform}.room .btn{font-size:clamp(18px,1.6vw,23px);min-height:56px;padding:12px 28px;box-shadow:0 10px 30px #000a;white-space:nowrap}.room:hover .btn{background:#ffa552}
 .pause{position:absolute;right:16px;top:16px;width:48px;height:48px;border:0;border-radius:50%;background:#17181dcc;color:#fff;cursor:pointer;display:grid;place-items:center}.pause:hover{background:#17181d}.pause svg{fill:currentColor}.pl,.off .pa{display:none}.off .pl{display:block}
+.sound{position:absolute;right:76px;top:16px;height:48px;border:0;border-radius:24px;padding:0 20px 0 14px;background:var(--orange);color:#17181d;font:16px Lato,Arial;cursor:pointer;display:flex;align-items:center;gap:8px}.sound:hover{background:#ffa552}.sound svg{fill:currentColor}.sound .on,.loud .mu{display:none}.loud .on{display:block}.loud .sound{background:#17181dcc;color:#fff}.song{position:absolute;left:16px;top:16px;margin:0;padding:11px 16px;border-radius:24px;background:#17181dcc;font-size:16px;display:none}.loud .song{display:block}
 .intro{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(20px,5vw,72px);align-items:center;padding:clamp(34px,5vw,76px) 0 clamp(48px,6vw,90px)}.intro h1{font-size:clamp(42px,6.8vw,92px)}.intro p{font-size:20px;margin-bottom:24px}
 .feature{display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(24px,5vw,64px);align-items:center;padding:clamp(48px,6vw,88px) 0}.feature+.feature{padding-top:0}.feature img{border-radius:6px;box-shadow:0 24px 60px #0008}.feature p{margin:18px 0 24px;color:var(--soft);font-size:19px}.flip{grid-template-columns:1fr 1.45fr}.flip img{order:2}
 .warn{margin:26px 0 0;max-width:70ch}.pack small a{color:var(--ink)}.get .btn.line:hover{background:#17181d1f}.pack .btn.line:hover{background:var(--raised)}
@@ -128,7 +141,7 @@ new IntersectionObserver(([e]) => { if (!e.isIntersecting) v.pause(); else sync(
 .aboutpg{padding-bottom:80px}.aboutpg img{width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:6px}.aboutpg h1{font-size:clamp(38px,6.4vw,82px);margin:36px 0 22px}.txtcol p{font-size:20px;max-width:66ch}.txtcol+.row{margin-top:26px}.music h1{font-size:clamp(40px,7vw,86px)}.hero h2{margin-bottom:28px}
 .top nav{flex-wrap:wrap}
 @media(max-width:860px){.intro,.feature,.split,.grid.two{grid-template-columns:minmax(0,1fr)}.flip img{order:0}.film{height:64svh}}
-@media(max-width:560px){.top nav{gap:0}.top nav a{padding:10px 9px;font-size:16px}}
+@media(max-width:700px){.room{padding-bottom:82px}.sound{top:auto;bottom:16px;right:auto;left:16px}.pause{top:auto;bottom:16px}.song{left:50%;translate:-50% 0;top:auto;bottom:16px;white-space:nowrap}.loud .sound b{display:none}.loud .sound{padding:0 12px}.song{font-size:15px;padding:13px 14px}}@media(max-width:560px){.top nav{gap:0}.top nav a{padding:10px 9px;font-size:16px}}
 ''')
 st=(S/'style.css').read_text()
 if 'home nav' not in st: (S/'style.css').write_text(st+'\n/* home nav */.top nav{flex-wrap:wrap}@media(max-width:560px){.top nav{gap:0}.top nav a{padding:10px 9px;font-size:16px}}\n')
