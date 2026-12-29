@@ -37,7 +37,7 @@ def rect(pl,x0,y0,x1,y1):
         return None
     row=g[cy-40:cy+40].mean(0); col=g[:,cx-60:cx+60].mean(1)
     a=max([i for i in range(x0-60,x0+60) if row[i]>th]+[x0]); b=min([i for i in range(x1-60,x1+60) if row[i]>th]+[x1]); c=max([i for i in range(y0-40,y0+40) if col[i]>th]+[y0]); d=min([i for i in range(y1-40,y1+40) if col[i]>th]+[y1]); return a+3,c+3,b-3,d-3
-PL=[rd('daw-A'),rd('studio-B'),rd('dj-empty'),rd('club-A'),rd('street-A')]
+PL=[rd('daw-A'),rd('studio-B'),rd('dj-empty'),rd('club-A2'),rd('street-A')]
 def findrect(pl):
     g=cv2.GaussianBlur(cv2.cvtColor(pl,cv2.COLOR_BGR2GRAY),(0,0),1.5); m=(g<26).astype(np.uint8); n,l,st_,_=cv2.connectedComponentsWithStats(m); k=l[330,800]; 
     r=(l==k); row=np.where(r[260:400].mean(0)>.9)[0]; col=np.where(r[:,700:900].mean(1)>.9)[0]; return int(row[0])+2,int(col[0])+2,int(row[-1])-2,int(col[-1])-2
@@ -54,10 +54,13 @@ def insert(pl,rc,img,gain=1.,glow=.10):
     x0,y0,x1,y1=rc; s=cv2.resize(img,(x1-x0,y1-y0),interpolation=cv2.INTER_AREA).astype(np.float32)*gain
     pl[y0:y1,x0:x1]=pl[y0:y1,x0:x1]*.6+s
 yy,xx=np.mgrid[0:220,0:620]; kx=(xx-310)/110; ky=(yy-110)/110; rr=np.hypot(kx,ky); th=np.arctan2(ky,kx)
+from PIL import ImageDraw,ImageFont
+_l=Image.new('L',(620,220)); _d=ImageDraw.Draw(_l); _d.text((310,178),'Midnight Caravan',font=ImageFont.truetype('/home/claude/brand/src/res/Lato-Bold.ttf',26),fill=255,anchor='mm'); TT=np.asarray(_l).astype(np.float32)/255; _l2=Image.new('L',(620,220)); ImageDraw.Draw(_l2).text((310,203),'DJ Candilix AKA Big Mark',font=ImageFont.truetype('/home/claude/brand/src/res/Lato-Regular.ttf',15),fill=255,anchor='mm'); T2=np.asarray(_l2).astype(np.float32)/255
+TC=np.where((T2>TT)[...,None],np.array([235,235,235],np.float32),np.array([36,140,255],np.float32)); TT=np.maximum(TT,T2); FADE=np.clip((160-np.arange(220))/14,.10,1)[:,None,None]
 def kal(t,bp):
     p=2*np.pi*t/T*2; a=np.abs(((th+p)*8/np.pi)%2-1); v1=np.sin(rr*7-p*5+3*a); v2=np.sin(a*5+rr*5+p*4); v3=np.sin(rr*12*(.6+.4*a)-p*7); c=np.zeros((*rr.shape,3),np.float32)
     for w,q in((np.clip(v1,0,1),(10,96,255)),(np.clip(v2,0,1)*.8,(130,10,220)),(np.clip(-v1*v2,0,1),(255,70,20)),(np.clip(v3,.6,1)*2-1.2,(150,215,255))): c+=w[...,None]*np.array(q,np.float32)
-    return c*(.6+.45*(1-bp%1))
+    c=c*(.6+.45*(1-bp%1))*FADE; return c*(1-TT[...,None])+TT[...,None]*TC
 DAWS=[cv2.resize(cv2.imread(f'daw/{n}.png'),(1600,900),interpolation=cv2.INTER_AREA) for n in('mix','roll','arr','ins')]
 PH=560
 def pg(n):
