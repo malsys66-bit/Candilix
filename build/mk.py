@@ -16,7 +16,7 @@ def page(path,title,desc,main,js=(),notes=('dj',),cls=''):
 <a class="skip" href="#main">Skip to the content</a>
 <header class="w top">{top(path)}</header>
 <main id="main">{main}</main>
-<footer><div class="w"><p>© 2026 DJ Candilix AKA Big Mark. <a href="mailto:DJ_Candilix@outlook.com">DJ_Candilix@outlook.com</a></p><p>This site sets no cookies of its own and has no trackers. {' '.join(NOTE[n] for n in notes)}</p></div></footer>
+<footer><div class="w"><p>© 2026 DJ Candilix AKA Big Mark. <a href="mailto:DJ_Candilix@outlook.com">DJ_Candilix@outlook.com</a></p><p>This site sets no cookies of its own and has no trackers. Cloudflare, which protects it, checks that visitors are human and sets a security cookie to remember that. {' '.join(NOTE[n] for n in notes)}</p></div></footer>
 {''.join(f'<script src="{j}"></script>' for j in js)}
 </body></html>
 '''
