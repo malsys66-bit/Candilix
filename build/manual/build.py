@@ -30,7 +30,7 @@ page('Welcome','What you have and which plugin to open first',
  T('Candilix is a free set of synths, drums, samplers, voice tools and effects for DJs and music makers, by DJ Candilix AKA Big Mark. They run in the **Candilix DAW**, a free DAW similar to FL Studio, and in FL Studio itself.')+
  R(('**Plugin Suite 1.1**','APEX Pro, Rack, Hybrid, M100, Talkbox 3, VoxSong, VoxSong FX, SoundFont, Sampler, FM, Ladder, Supersaw, Brass80, Keys, VXT','{a}'),
    ('**AI Pack 1.1**','DnB Bass, DnB Keys, Reggae Bass, Reggae Keys, Stems, and newer versions of APEX Pro, Rack, Talkbox 3 and VoxSong','{b}'),
-   ('**Studio Pack 1.4**','Strike, Drums, Acid, Strings, Dub Echo, EQ, Pump, Finisher, and the newest APEX Pro','{c}'),
+   ('**Studio Pack 1.4.1**','Strike, Drums, Acid, Strings, Dub Echo, EQ, Pump, Finisher, and the newest APEX Pro','{c}'),
    ('**Chord Studio 1.2**','Writes chords, bass lines and rhythms','{chord}'),('**FM Pro 1.1**','Six-operator FM synth','{fmpro}'),('**Session 1.2**','Over 250 real instruments, drum kits and beat kits','{session}'),
    head=('Download','What is inside','Page'),w=(22,68,10))+
  H('Which one should I open?')+
@@ -38,9 +38,9 @@ page('Welcome','What you have and which plugin to open first',
  G('New to plugins? Start with **APEX Pro**. Click the name on its screen, try a few sounds, then draw a tune in its piano roll.','Start here'))
 
 page('What is new','In the December 2026 downloads',
- F(P/'rollbig.png',80,'APEX Pro 2.4 with its bigger piano roll open')+
+ F(P/'rollbig.png',80,'APEX Pro 2.4.1 with its bigger piano roll open')+
  R(('**Candilix DAW**','Candilix Studio 0.1 is our own free DAW, similar to FL Studio. All the plugins here are made to run in it','{daw}'),
-   ('**APEX Pro 2.4**','A piano roll in the middle of the synth. Draw notes, play them back and watch them light up the keys','{roll}'),
+   ('**APEX Pro 2.4.1**','A piano roll in the middle of the synth. Draw notes, play them back and watch them light up the keys','{roll}'),
    ('**Session 1.2**','22 more real instruments, World Percussion, 19 beat kits, and 190 bass, key and synth sounds','{sounds}'),
    ('**Drums**','A Beats page with 72 beats and a song builder','{beats}'),
    ('**Finisher**','One button mastering for streaming, demos or clubs','{fin}'),
@@ -70,7 +70,7 @@ page('Installing','It takes a few minutes',
  N('**Download** what you want from the Plugins page at candilix.co.uk and accept the terms of use.','**Save your song and close your DAW.**','Right-click each zip and choose **Extract All**, then run the Setup file inside. If Windows asks whether the app can make changes, choose **Yes**.','Accept the terms if you are asked, choose your plugins and click **Install**.','Follow the steps on the next page.')+
  '<div class="three">'+F(o(12),100,'1. Welcome')+F(o(14),100,'2. Accept the terms')+F(o(16),100,'3. Choose plugins')+'</div>'+
  H('Install in this order')+
- R(('1','**Plugin Suite 1.1**','Everything is ticked except VXT'),('2','**AI Pack 1.1**','Updates APEX Pro, Rack, Talkbox 3 and VoxSong'),('3','**Studio Pack 1.4**','Has the newest APEX Pro, so install it after the other two'),('Any time','**Chord Studio 1.2**, **FM Pro 1.1**','These work without the other packs'),('Any time','**Session**: part 1, then 2, then 3','Parts 2 and 3 are updates. Each one needs the parts before it'),w=(13,42,45),head=('Order','Download','Notes'))+
+ R(('1','**Plugin Suite 1.1**','Everything is ticked except VXT'),('2','**AI Pack 1.1**','Updates APEX Pro, Rack, Talkbox 3 and VoxSong'),('3','**Studio Pack 1.4.1**','Has the newest APEX Pro, so install it after the other two'),('Any time','**Chord Studio 1.2**, **FM Pro 1.1**','These work without the other packs'),('Any time','**Session**: part 1, then 2, then 3','Parts 2 and 3 are updates. Each one needs the parts before it'),w=(13,42,45),head=('Order','Download','Notes'))+
  D("**Blue warning box?** Windows may say **Windows protected your PC**, because the installers aren't digitally signed. If you downloaded yours from the official Candilix website, click **More info**, then **Run anyway**. If it came from anywhere else, delete it.")+
  H('Where things go')+
  R(('Plugins','C:\\Program Files\\Common Files\\VST3'),('Session and Chord Studio sounds','C:\\ProgramData\\DJ Candilix'),('SoundFont sound set','Your Documents folder, inside Candilix SoundFont. If you have an Image-Line folder there, look inside that'),('Sounds you save','Your Documents folder, inside DJ Candilix. M100 uses Music\\Candilix M100'),w=(32,68)))
@@ -108,14 +108,14 @@ page('APEX Pro','Flagship synth. Plugin and standalone app',
  F(P/'roll.png',84)+
  C(H('Try this first')+N('Click the name on the centre screen to open **Sounds**.','Choose a group, such as Bass or Keys, and click a sound.','Turn **Macro 1 to 8** under the panel. They are the quickest way to change a sound.','Like it? Type a name in Sounds and click **Save**.'),
    H('Working with knobs')+B('Drag up or down. Hold **Shift** for fine moves','Double-click to reset','Right-click to type a value, use **MIDI learn**, or let an LFO, envelope or macro move it'))+
- R(('Oscillators A, B, C','The raw sound. Pick a wave, then set shape, level, tune and unison'),('Mixer','Sub, noise, ring and FM amounts, detune and spread'),('Filters A and B','Make the sound darker, brighter or more vocal. Run them in series or parallel'),('Envelopes','How the sound starts, holds and fades'),('LFO 1 to 4','Repeating movement: vibrato, wobble, pulsing'),('Centre screen','**Notes** is the piano roll (next page). Spectrum, Wave, Filter and Envelope show the sound. In Filter you can drag the curve'),w=(26,74)),lv=1,key='apex')
+ R(('Oscillators A, B, C','The raw sound. Pick a wave, then set shape, level, tune and unison'),('Mixer','Sub, noise, ring and FM amounts, detune and spread'),('Filters A and B','Make the sound darker, brighter or more vocal. Run them in series or parallel'),('Envelopes','How the sound starts, holds and fades'),('LFO 1 to 4','Repeating movement: vibrato, wobble, pulsing'),('Centre screen','Six tabs. **Notes** is the piano roll (next page). Scope, Spectrum, Wave, Filter and Envelope show the sound. In Filter you can drag the curve'),w=(26,74)),lv=1,key='apex')
 
 page('APEX Pro: the piano roll','Draw notes, play them back and see them on the keys',
  F(P/'rollbig.png',84,'Press **Bigger** for the large roll. The notes light up the keys as they play')+
  C(H('Draw a tune')+N('Click to draw a note. Drag as you draw to make it longer.','Drag a note to move it. Drag its right-hand end to change its length.','Right-click a note to remove it.','Press **Play**, or the space bar after you click in the roll.'),
    H('Record what you play')+N('Press **Rec**. The loop starts.','Play your keyboard. Your notes are added each time round.','Press **Stop** when you like it.')+
    G('The notes are saved in your song. Changing the sound keeps them.'))+
- R(('Bars','1, 2, 4 or 8 bars, then it loops'),('Grid','Where notes land, from 1/4 to 1/32, with triplets. Hold **Alt** to place notes off the grid'),('Tempo','Sets the speed in the app. In a DAW it follows your song'),('Edit','Undo and redo, copy the loop to twice the length, up or down an octave, remove all notes, and **Play whenever the song plays**'),('Velocity strip','In the bigger roll, drag the bars to set how hard each note is played'),('Moving around','The mouse wheel scrolls up and down the notes. Click the small keys on the left to hear a note'),w=(20,80)),toc='The piano roll',lv=2,key='roll')
+ R(('Bars','1, 2, 4 or 8 bars, then it loops'),('Grid','Where notes land, from 1/4 to 1/32, with triplets. Hold **Alt** to place notes off the grid'),('Tempo','Sets the speed in the app. In a DAW it follows your song'),('Edit','Undo and redo, copy the loop to twice the length, up or down an octave, remove all notes, and **Play whenever the song plays**'),('Bigger, Smaller','Opens the large roll. The other tabs still work above it. Click **Smaller** or the **Notes** tab to go back'),('Velocity strip','In the bigger roll, drag the bars to set how hard each note is played'),('Moving around','The mouse wheel scrolls up and down the notes. Click the small keys on the left to hear a note'),w=(20,80)),toc='The piano roll',lv=2,key='roll')
 
 page('APEX Pro: pages and tools','Seven pages, the handy buttons and the app',
  F(o(28),92,'Routes: connect any source to any control')+F(o(29),92,'Arp + steps: drag the bars for loudness and the numbers for notes')+F(P/'page7.png',92,'Colour: filter models and wave shapes',crop=(40,565,1460,712))+
@@ -297,7 +297,7 @@ page('Fixing problems','Most things have a quick answer',
    ('No sound from SoundFont, Sampler, Rack or VXT','These start empty. Load a SoundFont, a sample, a rack or the system file first'),
    ('Session has no sounds, or only some','Install part 1, then part 2, then part 3'),
    ('No sound from the APEX Pro app','Open **Setup > Audio and MIDI devices**. Choose **Windows Audio** and your speakers, then click **Test**'),
-   ('APEX Pro has no piano roll','You have an older version. Install Studio Pack 1.4 last'),
+   ('APEX Pro has no piano roll, or the Notes tab disappears','You have an older version. Install Studio Pack 1.4.1 last'),
    ('I hear every note twice','The plugin and your song are both playing. Press **Stop** in the plugin, or turn off **Play with song**'),
    ('My MIDI keyboard does nothing','It is probably switched off in your DAW. Follow page {kbd}'),
    ('Crackles, or notes sound late',"Raise the buffer length in your DAW's audio settings to stop crackles. Lower it a little at a time if notes sound late"),
