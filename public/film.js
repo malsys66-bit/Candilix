@@ -1,16 +1,16 @@
 // The links ride along with the scenes: this repeats the film camera's own path.
 const v = document.getElementById("film"), rooms = [...document.querySelectorAll(".room")], pause = document.getElementById("pause"), sound = document.getElementById("sound"), song = document.getElementById("song"), box = v.parentElement;
-const T = 40, SONGS = ["Smooth Glide", "Take Me Slow", "Midnight Caravan", "I'm Still Here"], still = matchMedia("(prefers-reduced-motion: reduce)");
+const T = 50, N = 5, SONGS = ["Chasing Sunsets", "Smooth Glide", "Take Me Slow", "Midnight Caravan", "I'm Still Here"], still = matchMedia("(prefers-reduced-motion: reduce)");
 let stopped = still.matches, held = false, now = -1;
-const cam = t => { const u = 4 * t / T; return u - .8 * Math.sin(2 * Math.PI * u) / (2 * Math.PI); };
+const cam = t => { const u = N * t / T; return u - .8 * Math.sin(2 * Math.PI * u) / (2 * Math.PI); };
 function place() {
   const w = box.clientWidth, h = box.clientHeight, vw = Math.max(w, h * 16 / 9), t = v.currentTime % T, c = cam(t);
   rooms.forEach((a, i) => {
-    let d = i - c; d -= 4 * Math.round(d / 4);
+    let d = i - c; d -= N * Math.round(d / N);
     const x = w / 2 + d * vw * 1.1, half = vw * .54;
     a.style.width = 2 * half + "px"; a.style.transform = `translateX(${x - half}px)`; a.style.visibility = x + half < 0 || x - half > w ? "hidden" : "visible";
   });
-  const k = Math.round(4 * t / T) % 4; if (k !== now) { now = k; song.textContent = SONGS[k]; }
+  const k = Math.round(N * t / T) % N; if (k !== now) { now = k; song.textContent = SONGS[k]; }
 }
 const sync = () => {
   if (v.src) stopped || held ? v.pause() : v.play().catch(() => {});
@@ -31,6 +31,6 @@ sound.onclick = () => { v.muted = !v.muted; v.volume = .8; if (!v.muted) stopped
 // With the sound off, hold the film while someone aims at a button. The Tab key always holds it.
 rooms.forEach((a, i) => { const b = a.firstElementChild;
   b.onpointerenter = e => { if (e.pointerType === "mouse" && v.muted) { held = true; sync(); } }; b.onpointerleave = () => { held = false; sync(); };
-  a.onfocus = () => { if (a.matches(":focus-visible")) { held = true; v.currentTime = i * T / 4; sync(); } }; a.onblur = () => { held = false; sync(); };
+  a.onfocus = () => { if (a.matches(":focus-visible")) { held = true; v.currentTime = i * T / N; sync(); } }; a.onblur = () => { held = false; sync(); };
 });
 new IntersectionObserver(([e]) => { if (!e.isIntersecting) v.pause(); else sync(); }).observe(box);

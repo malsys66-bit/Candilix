@@ -1,8 +1,8 @@
 # four songs, one per room; heard dull through the wall, then clear as the camera comes in
 import numpy as np,soundfile as sf,librosa,json
 from scipy.signal import butter,sosfilt,sosfiltfilt
-SR=44100; T=40.0; N=int(T*SR); R=T/4
-src=[('Smooth',88,'Smooth Glide'),('TakeM',104,'Take Me Slow'),('Midnig',96,'Midnight Caravan'),('ImSt',208,"I'm Still Here")]
+SR=44100; T=50.0; N=int(T*SR); R=T/5
+src=[('Chasin',160,'Chasing Sunsets'),('Smooth',88,'Smooth Glide'),('TakeM',104,'Take Me Slow'),('Midnig',96,'Midnight Caravan'),('ImSt',208,"I'm Still Here")]
 mix=np.zeros((N,2)); beats=[]
 t=np.arange(N)/SR
 for k,(f,at,title) in enumerate(src):
