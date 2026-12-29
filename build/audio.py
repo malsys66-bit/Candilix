@@ -2,11 +2,11 @@
 import numpy as np,soundfile as sf,librosa,json
 from scipy.signal import butter,sosfilt,sosfiltfilt
 SR=44100; T=50.0; N=int(T*SR); R=T/5
-src=[('Chasin',160,'Chasing Sunsets'),('Smooth',88,'Smooth Glide'),('TakeM',104,'Take Me Slow'),('Midnig',96,'Midnight Caravan'),('ImSt',208,"I'm Still Here")]
+src=[('Chasin',160,'Chasing Sunsets'),('Smooth',88,'Smooth Glide'),('TakeM',104,'Take Me Slow'),('Pill',156,"We've Had a Pill"),('ImSt',208,"I'm Still Here")]
 mix=np.zeros((N,2)); beats=[]
 t=np.arange(N)/SR
 for k,(f,at,title) in enumerate(src):
-    y,sr=sf.read(f's_{f}.wav',start=(at-2)*SR,stop=(at+18)*SR); m=y.mean(1).astype(np.float32)
+    q=sf.info(f's_{f}.wav').samplerate; y,sr=sf.read(f's_{f}.wav',start=(at-2)*q,stop=(at+18)*q); y=y if q==SR else librosa.resample(y.T,orig_sr=q,target_sr=SR).T; m=y.mean(1).astype(np.float32)
     tempo,b=librosa.beat.beat_track(y=m,sr=SR,hop_length=256); b=librosa.frames_to_time(b,sr=SR,hop_length=256)
     lo=librosa.onset.onset_strength(y=m,sr=SR,hop_length=256,fmax=140); ph=np.argmax([lo[(b[j::4]*SR/256).astype(int).clip(0,len(lo)-1)].mean() for j in range(4)])
     st=b[ph::4]; st=st[st>=.8][0]                       # start on the first beat of a bar

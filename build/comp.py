@@ -47,7 +47,7 @@ def ld(p,crop=None):
     i=cv2.imread(p); 
     if crop: x0,y0,x1,y1=crop; i=i[y0:y1,x0:x1]
     return i
-DAW=ld('/mnt/user-data/outputs/Candilix Studio/Candilix Studio.png',(372,150,1900,1010)); APX=cv2.imread('/home/claude/brand/web/assets/apex.webp')[0:812,34:1466]
+DAW=ld('/mnt/user-data/outputs/Candilix Studio/Candilix Studio.png',(372,150,1900,1010)); APX=cv2.imread('/home/claude/apx/pics/roll.png')[0:812,34:1466]
 from PIL import Image
 APP=np.array(Image.open('/home/claude/www/assets/dj/clean.webp').convert('RGB'))[...,::-1].copy()
 def insert(pl,rc,img,gain=1.,glow=.10):
@@ -55,7 +55,7 @@ def insert(pl,rc,img,gain=1.,glow=.10):
     pl[y0:y1,x0:x1]=pl[y0:y1,x0:x1]*.6+s
 yy,xx=np.mgrid[0:220,0:620]; kx=(xx-310)/110; ky=(yy-110)/110; rr=np.hypot(kx,ky); th=np.arctan2(ky,kx)
 from PIL import ImageDraw,ImageFont
-_l=Image.new('L',(620,220)); _d=ImageDraw.Draw(_l); _d.text((310,178),'Midnight Caravan',font=ImageFont.truetype('/home/claude/brand/src/res/Lato-Bold.ttf',26),fill=255,anchor='mm'); TT=np.asarray(_l).astype(np.float32)/255; _l2=Image.new('L',(620,220)); ImageDraw.Draw(_l2).text((310,203),'DJ Candilix AKA Big Mark',font=ImageFont.truetype('/home/claude/brand/src/res/Lato-Regular.ttf',15),fill=255,anchor='mm'); T2=np.asarray(_l2).astype(np.float32)/255
+_l=Image.new('L',(620,220)); _d=ImageDraw.Draw(_l); _d.text((310,178),"We've Had a Pill",font=ImageFont.truetype('/home/claude/brand/src/res/Lato-Bold.ttf',26),fill=255,anchor='mm'); TT=np.asarray(_l).astype(np.float32)/255; _l2=Image.new('L',(620,220)); ImageDraw.Draw(_l2).text((310,203),'DJ Candilix AKA Big Mark',font=ImageFont.truetype('/home/claude/brand/src/res/Lato-Regular.ttf',15),fill=255,anchor='mm'); T2=np.asarray(_l2).astype(np.float32)/255
 TC=np.where((T2>TT)[...,None],np.array([235,235,235],np.float32),np.array([36,140,255],np.float32)); TT=np.maximum(TT,T2); FADE=np.clip((160-np.arange(220))/14,.10,1)[:,None,None]
 def kal(t,bp):
     p=2*np.pi*t/T*2; a=np.abs(((th+p)*8/np.pi)%2-1); v1=np.sin(rr*7-p*5+3*a); v2=np.sin(a*5+rr*5+p*4); v3=np.sin(rr*12*(.6+.4*a)-p*7); c=np.zeros((*rr.shape,3),np.float32)

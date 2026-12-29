@@ -1,6 +1,6 @@
 // The links ride along with the scenes: this repeats the film camera's own path.
 const v = document.getElementById("film"), rooms = [...document.querySelectorAll(".room")], pause = document.getElementById("pause"), sound = document.getElementById("sound"), song = document.getElementById("song"), box = v.parentElement;
-const T = 50, N = 5, SONGS = ["Chasing Sunsets", "Smooth Glide", "Take Me Slow", "Midnight Caravan", "I'm Still Here"], still = matchMedia("(prefers-reduced-motion: reduce)");
+const T = 50, N = 5, SONGS = ["Chasing Sunsets", "Smooth Glide", "Take Me Slow", "We've Had a Pill", "I'm Still Here"], still = matchMedia("(prefers-reduced-motion: reduce)");
 let stopped = still.matches, held = false, now = -1;
 const cam = t => { const u = N * t / T; return u - .8 * Math.sin(2 * Math.PI * u) / (2 * Math.PI); };
 function place() {
