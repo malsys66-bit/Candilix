@@ -194,3 +194,68 @@ for f in S.glob('*.html'):
 # proof of ownership for Google Search Console (malsys66@gmail.com). Must stay on the front page.
 f=S/'index.html'; t=f.read_text(); TAG='<meta name="google-site-verification" content="bduF0boxhriZd5Q7nB4eV_EVKRxyAbmVn8Wo08swIDg">'
 if TAG not in t: assert '<meta name="description"' in t; f.write_text(t.replace('<meta name="description"',TAG+'<meta name="description"',1))
+
+# ---- words people search for: titles, descriptions, visible answers, app details ----
+import json, datetime
+SEO={
+'index':('Candilix: free DAW, VST plugins and DJ software for Windows','Download a free DAW similar to FL Studio, 31 free VST3 plugins and free DJ software with video and karaoke. For Windows 10 and 11, made in Manchester.','free music software, free DAW, free VST plugins, free DJ software, free music production software, free beat maker, Windows'),
+'studio':('Free DAW for Windows, similar to FL Studio | Candilix Studio','A free DAW for making beats and songs on Windows 10 and 11: step sequencer, piano roll, arranger and mixer. Runs VST3, VST2 and CLAP plugins.','free DAW, free DAW for Windows, free music making software, free beat maker, free alternative to FL Studio, DAW for beginners, piano roll, step sequencer'),
+'plugins':('Free VST3 plugins: synths, drums, bass, chords | Candilix','31 free VST3 plugins for Windows: synths, 808 and drum kits, real pianos, a chord generator, talkbox, stem splitter, acid bass and mastering.','free VST plugins, free VST3, free synth VST, free drum VST, free 808, free piano VST, free chord generator, free talkbox VST, free stem splitter, free mastering plugin, FL Studio plugins'),
+'dj':('Free DJ, video and karaoke software for Windows | Candilix DJ','Free DJ software for Windows 10 and 11. Mix music and video, run karaoke nights, use Automix and plug in any of 160 DJ controllers.','free DJ software, free DJ software for Windows, free DJ mixer, free karaoke software, free video DJ software, Automix, DJ controller software, DJ software for beginners'),
+'try':('Free online chord player and groove maker | Candilix','Play chords and beats in your browser for free. Pick a groove, an instrument and a set of chords, then join in. Nothing to install.','online chord player, free chord progressions, online beat maker, play chords online, groove maker'),
+'manual':('Candilix DJ manual: mixing, karaoke, video and Automix','How to use Candilix DJ: set up the sound, make your first mix, run karaoke and video, use Automix, and connect a DJ controller.','DJ software manual, how to DJ, how to run karaoke, Automix, DJ controller setup'),
+'about':('About Big Mark, DJ Candilix: DJ and producer, Manchester','DJ Candilix, also known as Big Mark, is a DJ, songwriter and producer from Manchester who makes free music software.','DJ Candilix, Big Mark, Manchester DJ, music producer Manchester')}
+def qa(h,items,idn): return f'<section class="info faq" id="{idn}"><div class="w"><h2>{h}</h2><div class="cols">'+''.join(f'<div><h3>{q}</h3><p>{a}</p></div>' for q,a in items)+'</div></div></section>'
+FAQ={
+'dj':qa('Questions about free DJ software',(
+ ('Is it really free?','Yes. There is no trial period and no paid version. You can use it at home or at a paid gig.'),
+ ('Can I run a karaoke night with it?','Yes. It plays CDG karaoke, zipped or as an MP3 and CDG pair, and MP4 karaoke videos. The words go to a second screen, so singers can follow a TV or projector.'),
+ ('Will it work with my DJ controller?','Layouts for 160 controllers are built in. You can also mix with just a mouse and keyboard.'),
+ ('Is it good for beginners?','It suggests the next song by tempo and key, and Automix can blend songs for you while you learn. The <a href="manual">manual</a> has a chapter on your first mix.'),
+ ('Can it mix videos?','Yes. Load MP4 music videos onto the decks and send the picture to a TV or projector.'),
+ ('Does it play Spotify or other streaming services?','No. It plays files on your own computer, such as MP3, FLAC, WAV and MP4.')),'questions'),
+'studio':qa('Questions about free DAWs',(
+ ('What is a DAW?','DAW stands for digital audio workstation. It is the program you make songs in: you program the drums, write the notes, arrange the parts and mix them.'),
+ ('Is it a free alternative to FL Studio?','It works in a similar way, with a step sequencer, piano roll, timeline and mixer, and it opens .flp songs. It is still an early version, so it doesn\'t do everything FL Studio does.'),
+ ('Can I use my VST plugins in it?','Yes. It runs VST3, VST2 and CLAP plugins, including our <a href="plugins">31 free ones</a>.'),
+ ('Can beginners make beats with it?','Yes. Click the steps to place each drum, press play, and add a bass line or chords in the piano roll.'),
+ ('What can I export?','WAV, MP3, FLAC, OGG and MIDI.'),
+ ('Is there a Mac version?','Not at the moment. It runs on 64-bit Windows 10 and 11.')),'questions'),
+'plugins':qa('Find the right free plugin',(
+ ('Free synths','APEX Pro and Hybrid for any sound from scratch, Supersaw for trance and rave, Ladder for fat bass and G-Funk leads, and FM Pro for electric pianos and bells.'),
+ ('Free drums and 808s','Session has 19 beat kits, from 808 and 909 to UK Garage and Trap. Drums has 72 beats and a song builder.'),
+ ('Free pianos and real instruments','Session has over 250 sounds, with recorded pianos, strings, harps, saxes and guitar.'),
+ ('A free chord generator','Chord Studio writes chord progressions, bass lines and rhythms in eleven styles, then hands them to your DAW as MIDI.'),
+ ('A free stem splitter','Stems, in the AI Pack, splits a song into vocals, drums, bass and more on your own computer.'),
+ ('Free talkbox and vocal effects','Talkbox 3 makes your synth talk. VoxSong FX tunes a voice to the key of your song.'),
+ ('Free mastering','Finisher adds warmth, glue and loudness, with a one-button mode for streaming, demos and clubs.'),
+ ('Can I sell music I make with them?','Yes. You can use every plugin in music you sell, stream or perform, and you owe nothing.')),'find')}
+def app(name,cat,url,desc,ver,feat,down=None):
+    d={'@type':'SoftwareApplication','name':name,'applicationCategory':cat,'operatingSystem':'Windows 10, Windows 11','url':url,'description':desc,'softwareVersion':ver,'isAccessibleForFree':True,'featureList':feat,'offers':{'@type':'Offer','price':'0','priceCurrency':'GBP'},'author':{'@type':'Person','name':'DJ Candilix','alternateName':'Big Mark'}}
+    if down: d['downloadUrl']=down
+    return d
+U='https://candilix.co.uk/'
+LD={
+'index':[{'@type':'WebSite','name':'Candilix','url':U},{'@type':'Organization','name':'Candilix','url':U,'logo':U+'assets/logo.png','slogan':'Genres Bow to No One','email':'DJ_Candilix@outlook.com'}],
+'studio':[app('Candilix Studio','MultimediaApplication',U+'studio',SEO['studio'][1],'0.1',['Step sequencer','Piano roll','Arranger','Mixer','VST3, VST2 and CLAP plugin support'],REL+'Candilix.Studio.Setup.msi')],
+'dj':[app('Candilix DJ','MultimediaApplication',U+'dj',SEO['dj'][1],'1.1.1',['Music, video and karaoke','Automix','Next song suggestions by tempo and key','Second screen','160 DJ controller layouts'],REL+'Candilix.DJ.1.1.1.Setup.msi')],
+'plugins':[app(n,'MultimediaApplication',U+'plugins',d,v,f) for n,v,d,f in (
+ ('Candilix Plugin Suite','1.1','Fifteen free VST3 plugins and the APEX Pro synth app.',['Synths','Sampler','Talkbox','VoxSong singing plugin']),
+ ('Candilix AI Pack','1.1','Free VST3 plugins for drum and bass and reggae, with a stem splitter.',['Stem splitter','DnB Bass and Keys','Reggae Bass and Keys']),
+ ('Candilix Studio Pack','1.4.1','Free VST3 drums, acid bass, strings, EQ, dub echo and mastering, with APEX Pro.',['Drum machine','Acid bass','Mastering','Piano roll in APEX Pro']),
+ ('Candilix Chord Studio','1.2','A free chord generator plugin that writes chords, bass lines and rhythms.',['Chord generator','Over 300 progressions','MIDI drag and drop']),
+ ('Candilix FM Pro','1.1','A free six-operator FM synth plugin.',['FM synth','Opens .syx banks']),
+ ('Candilix Session','1.2','Free recorded instruments, drum kits and beat kits, and an SFZ player.',['Pianos and strings','Drum kits','808 and 909 kits','SFZ player']))]}
+for k,(t,d,w) in SEO.items():
+    f=S/f'{k}.html'; s=f.read_text(); old=re.search(r'<title>(.*?)</title>',s,re.S).group(1); od=re.search(r'name="description" content="(.*?)"',s).group(1)
+    s=s.replace(f'<title>{old}</title>',f'<title>{t}</title>').replace(f'content="{old}"',f'content="{t}"').replace(f'content="{od}"',f'content="{d}"')
+    s=s.replace(f'<meta name="description" content="{d}">',f'<meta name="description" content="{d}"><meta name="keywords" content="{w}">',1)
+    if k in LD: s=s.replace('</head>','<script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@graph':LD[k]},ensure_ascii=False).replace('</','<\\/')+'</script></head>',1)
+    if k in FAQ: assert '</main>' in s; s=s.replace('</main>',FAQ[k]+'</main>',1) if k!='plugins' else s.replace('<section class="info">',FAQ[k]+'<section class="info">',1)
+    if k=='index':
+        a='Candilix makes free music software for Windows, built in Manchester by DJ Candilix AKA Big Mark.'; assert a in s
+        s=s.replace(a,'Candilix makes free music software for Windows: a DAW, VST plugins and DJ software, built in Manchester by DJ Candilix AKA Big Mark.')
+    assert s.count('name="keywords"')==1 and t in s,k; f.write_text(s)
+c=S/'style.css'; t=c.read_text()
+if '.faq{' not in t: c.write_text(t+'\n.info.faq{background:none}.info.faq+.info{background:var(--panel)}\n')
+sm=S/'sitemap.xml'; sm.write_text(re.sub(r'(</loc>)(?:<lastmod>.*?</lastmod>)?',r'\1<lastmod>'+datetime.date.today().isoformat()+'</lastmod>',sm.read_text()))
