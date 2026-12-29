@@ -17,7 +17,7 @@ def page(path,title,desc,main,js=(),notes=('dj',),cls=''):
 </body></html>
 '''
 terms=re.search(r'<dialog.*?</dialog>',plug,re.S).group(0)
-for a,b in (('the Candilix Plugin Suite, Candilix Stems or the Candilix AI Pack','the Candilix Plugin Suite, AI Pack, Studio Pack, FM Pro or Session'),('Reggae Keys, Stems and the Candilix Connector are','Reggae Keys, Stems, FM Pro, Session, Strike, EQ, Dub Echo, Strings, Drums, Acid, Pump, Finisher and the Candilix Connector are')):
+for a,b in (('Brass80, Keys and Sampler are copyright','Brass80, Keys, Sampler and Chord Studio are copyright'),('the Candilix Plugin Suite, Candilix Stems or the Candilix AI Pack','the Candilix Plugin Suite, AI Pack, Studio Pack, Chord Studio, FM Pro or Session'),('Reggae Keys, Stems and the Candilix Connector are','Reggae Keys, Stems, FM Pro, Session, Strike, EQ, Dub Echo, Strings, Drums, Acid, Pump, Finisher and the Candilix Connector are')):
     assert a in terms,a; terms=terms.replace(a,b)
 LIVE=False   # True once the files are on the GitHub release
 DJBTN=f'<a class="btn" href="{REL}Candilix.DJ.1.1.1.Setup.msi">Download Candilix DJ</a>'
@@ -65,14 +65,14 @@ sha={l.split()[1]:l.split()[0] for l in open('/tmp/sha.txt')}
 det=re.search(r'<details>.*?</details>',info,re.S).group(0)
 newdet=re.sub(r'<p>Many of these.*?</p>',f'<p>Many of these plugins are open source, under the GNU GPL or AGPL. '+(f'<a href="{REL}Candilix-Plugins-Source-Code.zip">Download the source code</a> (103 MB zip).' if LIVE else 'The source code will be here with the downloads.')+f'</p>',det,count=1,flags=re.S)
 newdet=re.sub(r'(<p>[^<]*(<b>)?SHA-256.*)</details>',''.join(f'<p>SHA-256, {n}:<br><code>{h}</code></p>' for n,h in sha.items() if n.endswith('.zip') and 'Source' not in n)+'</details>',newdet,flags=re.S)
-newdet=newdet.replace('Full credits are in the manual.','The Studio Pack, FM Pro and Session credits are in the READ ME inside each zip. Full credits for the rest are in the manual.')
+newdet=newdet.replace('Full credits are in the manual.','The Studio Pack, Chord Studio, FM Pro and Session credits are in the READ ME inside each zip. Full credits for the rest are in the manual.')
 info=info.replace(det,newdet)
 pl=f'''<section class="w head"><h1>Thirty-one plugins. All free.</h1><p>Made for FL Studio on Windows 10 and 11, by DJ Candilix. Use them in anything, including music you sell.</p></section>
 <section class="get" id="download"><div class="w"><h2>Get them</h2><div class="packs">
 {pack('Plugin Suite 1.1','Fifteen plugins and the APEX Pro app. Install this first.','suite','Download the suite','289 MB zip')}
 {pack('AI Pack 1.1','Adds DnB, Reggae and Stems, and updates APEX Pro, Rack, Talkbox 3 and VoxSong. Its AI button lets you describe a sound in words.','pack','Download the AI Pack','209 MB zip')}
 {pack('Studio Pack 1.3','Eight more plugins for drums, bass, strings and mastering, and the newest APEX Pro. Install it after the other two.','studio','Download the Studio Pack','38 MB zip')}
-<div class="pack"><h3>Chord Studio 1.2</h3><p>Writes chords, bass lines and rhythms in eleven styles, then drags them into FL Studio. Works on its own.</p><button class="btn" type="button" disabled>Download coming soon</button><small>238 MB zip. <a href="music#try">Try its chords here</a></small></div>
+{pack('Chord Studio 1.2','Writes chords, bass lines and rhythms in eleven styles, then drags them into FL Studio. Works on its own.','chord','Download Chord Studio','238 MB zip. <a href="music#try">Try its chords here</a>')}
 {pack('FM Pro 1.1','A six-operator FM synth. Works on its own.','fm','Download FM Pro','4 MB zip')}
 {pack('Session 1.1','Real pianos, strings, guitars and drum kits. It comes in two parts: install 1.0, then the 1.1 update.','session','Download part 1','286 MB and 167 MB zips','<button class="btn line second" type="button" data-get="session2">Download part 2</button>')}
 </div><ol><li>Right-click each zip, choose <b>Extract All</b>, then run the Setup file inside.</li><li>In FL Studio, go to <b>Options &gt; Manage plugins &gt; Find installed plugins</b>.</li></ol><p style="margin-top:22px"><a class="btn line" href="Candilix-Plugins-Manual.pdf">Open the user manual (PDF)</a></p><p class="warn">The manual covers the Plugin Suite and the AI Pack. The others have a READ ME inside the zip.</p></div></section>
@@ -112,8 +112,8 @@ p=(S/'404.html').read_text(); p=re.sub(r'<div class="w top">.*?</nav></div>',lam
 js=(W/'downloads.js').read_text().split('\n')
 (S/'downloads.js').write_text(f'''// The plugin downloads: one place for names and addresses.
 const FILES = "{REL}";
-const LINKS = {{ suite: "Candilix-Plugin-Suite-1.1.zip", pack: "Candilix-AI-Pack-1.1.zip", studio: "Candilix-Studio-Pack-1.3.zip", fm: "Candilix-FM-Pro-1.1.zip", session: "Candilix-Session-1.0.zip", session2: "Candilix-Session-1.1-Update.zip" }};
-const NAMES = {{ suite: "Candilix Plugin Suite 1.1, 289 MB", pack: "Candilix AI Pack 1.1, 209 MB", studio: "Candilix Studio Pack 1.3, 38 MB", fm: "Candilix FM Pro 1.1, 4 MB", session: "Candilix Session, part 1, 286 MB", session2: "Candilix Session, part 2, 167 MB" }};
+const LINKS = {{ suite: "Candilix-Plugin-Suite-1.1.zip", pack: "Candilix-AI-Pack-1.1.zip", studio: "Candilix-Studio-Pack-1.3.zip", chord: "Candilix-Chord-Studio-1.2.zip", fm: "Candilix-FM-Pro-1.1.zip", session: "Candilix-Session-1.0.zip", session2: "Candilix-Session-1.1-Update.zip" }};
+const NAMES = {{ suite: "Candilix Plugin Suite 1.1, 289 MB", pack: "Candilix AI Pack 1.1, 209 MB", studio: "Candilix Studio Pack 1.3, 38 MB", chord: "Candilix Chord Studio 1.2, 238 MB", fm: "Candilix FM Pro 1.1, 4 MB", session: "Candilix Session, part 1, 286 MB", session2: "Candilix Session, part 2, 167 MB" }};
 '''+re.sub(r'\bbox\b','dlg','\n'.join(l for l in js if l.startswith(('const box','document.querySelectorAll("[data-get','ok.onchange','go.onclick'))))+'\n')
 (S/'film.js').write_text('''// The links ride along with the scenes: this repeats the film camera's own path.
 const v = document.getElementById("film"), rooms = [...document.querySelectorAll(".room")], pause = document.getElementById("pause"), sound = document.getElementById("sound"), song = document.getElementById("song"), box = v.parentElement;
