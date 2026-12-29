@@ -255,7 +255,7 @@ DlgPrefSound::DlgPrefSound(QWidget* pParent,
                 tr("To enable Realtime scheduling (currently disabled), see the %1.")
                         .arg(coloredLinkString(
                                 m_pLinkColor,
-                                QStringLiteral("Mixxx Wiki"),
+                                QStringLiteral("Candilix DJ manual"),
                                 MIXXX_WIKI_AUDIO_LATENCY_URL)));
     }
 #else
@@ -282,13 +282,13 @@ DlgPrefSound::DlgPrefSound(QWidget* pParent,
                "consider for using Candilix DJ.")
                     .arg(coloredLinkString(
                             m_pLinkColor,
-                            tr("Mixxx DJ Hardware Guide"),
+                            tr("controller guide"),
                             MIXXX_WIKI_HARDWARE_COMPATIBILITY_URL)));
 
     QString deckBusHintStr = deckBusHint->text();
     deckBusHintStr += " " +
             coloredLinkString(m_pLinkColor,
-                    tr("Find details in the Mixxx user manual"),
+                    tr("Find details in the Candilix DJ manual"),
                     MIXXX_MANUAL_OUTPUT_AND_INPUT_DEVICES);
     deckBusHint->setText(deckBusHintStr);
 }

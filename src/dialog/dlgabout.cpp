@@ -526,8 +526,14 @@ DlgAbout::DlgAbout()
                                     specialThanks.join("<br>"));
     textBrowser->setHtml(sections.join(""));
 
+    textWebsiteLink->setOpenExternalLinks(false);
+    connect(textWebsiteLink, &QLabel::linkActivated, this, [](const QString& link) {
+        mixxx::DesktopHelper::openUrl(QUrl(link));
+    });
     textWebsiteLink->setText(
-            QStringLiteral("<a style=\"color:%1;\" href=\"%2\">%3</a>")
+            QStringLiteral("<a style=\"color:%1;\" href=\"%2\">%3</a> &nbsp; "
+                           "<a style=\"color:%1;\" href=\"" CANDILIX_MANUAL_URL
+                           "\">Candilix DJ manual</a>")
                     .arg(Color::blendColors(palette().link().color(),
                                  palette().text().color())
                                     .name(),
@@ -542,9 +548,9 @@ DlgAbout::DlgAbout()
     } else {
         btnDonate->setIcon(QIcon(":/images/heart_icon_rainbow.svg"));
     }
-    btnDonate->setText(tr("Donate to Mixxx"));
+    btnDonate->setText(tr("Support Candilix DJ"));
     connect(btnDonate, &QPushButton::clicked, this, [] {
-        mixxx::DesktopHelper::openUrl(QUrl(MIXXX_DONATE_URL));
+        mixxx::DesktopHelper::openUrl(QUrl(CANDILIX_DONATE_URL));
     });
 
     connect(buttonBox, &QDialogButtonBox::accepted, this, &DlgAbout::accept);

@@ -14,6 +14,7 @@ VisualPlayPosition::VisualPlayPosition(const QString& key)
         : m_valid{false},
           m_key{key},
           m_noTransport{false} {
+    m_smoothClock.start();
 }
 
 VisualPlayPosition::~VisualPlayPosition() {
@@ -161,12 +162,36 @@ double VisualPlayPosition::determinePlayPosInLoopBoundries(
     return interpolatedPlayPos;
 }
 
+double VisualPlayPosition::smooth(VSyncThread* pVSyncThread,
+        const VisualPlayPositionData& data,
+        double playPosition) {
+#ifdef MIXXX_USE_QML
+    if (CmdlineArgs::Instance().isQml()) {
+        return playPosition;
+    }
+#endif
+    if (data.m_audioBufferMicroS == 0.0) {
+        return playPosition;
+    }
+    const double speed = data.m_positionStep * data.m_playRate / data.m_audioBufferMicroS;
+    // When this picture will be seen
+    const qint64 now = data.m_referenceTime.difference(m_smoothClock).toIntegerMicros() +
+            pVSyncThread->fromTimerToNextSyncMicros(data.m_referenceTime);
+    double maxError = 80000;
+    if (data.m_loopEnabled && speed != 0) {
+        // The jump back at the end of a very short loop is no driver problem
+        maxError = std::min(maxError,
+                std::abs((data.m_loopEndPos - data.m_loopStartPos) / speed) / 3);
+    }
+    return m_smoothPosition.next(playPosition, speed, now, maxError);
+}
+
 double VisualPlayPosition::getAtNextVSync(VSyncThread* pVSyncThread) {
     if (m_valid.load()) {
         const VisualPlayPositionData data = m_data.getValue();
         const double offset = calcOffsetAtNextVSync(pVSyncThread, data);
 
-        return determinePlayPosInLoopBoundries(data, offset);
+        return smooth(pVSyncThread, data, determinePlayPosInLoopBoundries(data, offset));
     }
     return -1;
 }
@@ -178,7 +203,8 @@ void VisualPlayPosition::getPlaySlipAtNextVSync(VSyncThread* pVSyncThread,
         const VisualPlayPositionData data = m_data.getValue();
         const double offset = calcOffsetAtNextVSync(pVSyncThread, data);
 
-        double interpolatedPlayPos = determinePlayPosInLoopBoundries(data, offset);
+        const double interpolatedPlayPos = smooth(
+                pVSyncThread, data, determinePlayPosInLoopBoundries(data, offset));
         *pPlayPosition = interpolatedPlayPos;
 
         if (data.m_slipModeState == SlipModeState::Running) {

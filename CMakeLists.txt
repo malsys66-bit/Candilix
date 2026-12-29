@@ -2054,14 +2054,14 @@ install(
 install(
   FILES
     "${CMAKE_CURRENT_SOURCE_DIR}/README.md"
-    "${CMAKE_CURRENT_SOURCE_DIR}/res/Mixxx-Keyboard-Shortcuts.pdf"
+    "${CMAKE_CURRENT_SOURCE_DIR}/res/Candilix-DJ-Keyboard-Shortcuts.pdf"
   DESTINATION
     "${MIXXX_INSTALL_DOCDIR}"
 )
-if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/res/Mixxx-Manual.pdf")
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/res/Candilix-DJ-Manual.pdf")
   install(
     FILES
-      "${CMAKE_CURRENT_SOURCE_DIR}/res/Mixxx-Manual.pdf"
+      "${CMAKE_CURRENT_SOURCE_DIR}/res/Candilix-DJ-Manual.pdf"
     DESTINATION
       "${MIXXX_INSTALL_DOCDIR}"
   )
@@ -2279,6 +2279,7 @@ if(BUILD_TESTING)
     src/test/candilixcontrollers_test.cpp
     src/test/candilixfolders_test.cpp
     src/test/candilixsmartmix_test.cpp
+    src/test/candilixsmoothposition_test.cpp
     src/test/nextsong_test.cpp
     src/test/mock_networkaccessmanager.cpp
     src/test/musicbrainzrecordingstasktest.cpp
@@ -2387,12 +2388,12 @@ endif() # BUILD_TESTING
 # calls that are not present at the moment. Further information can be found
 # at: https://doc.qt.io/qt5/resources.html#using-resources-in-a-library
 option(DOWNLOAD_MANUAL "Download Manual PDF from Mixxx website" OFF)
-if(DOWNLOAD_MANUAL AND NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/res/Mixxx-Manual.pdf")
+if(DOWNLOAD_MANUAL AND NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/res/Candilix-DJ-Manual.pdf")
   set(MANUAL_URL "https://downloads.mixxx.org/manual/${CMAKE_PROJECT_VERSION_MAJOR}.${CMAKE_PROJECT_VERSION_MINOR}/mixxx-manual-${CMAKE_PROJECT_VERSION_MAJOR}.${CMAKE_PROJECT_VERSION_MINOR}-en.pdf")
   message(STATUS "Downloading manual from ${MANUAL_URL}...")
   file(DOWNLOAD
     "${MANUAL_URL}"
-    "${CMAKE_CURRENT_BINARY_DIR}/res/Mixxx-Manual.pdf"
+    "${CMAKE_CURRENT_BINARY_DIR}/res/Candilix-DJ-Manual.pdf"
     SHOW_PROGRESS
     STATUS MANUAL_PDF_DOWNLOAD
     TLS_VERIFY ON
@@ -2403,11 +2404,11 @@ if(DOWNLOAD_MANUAL AND NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/res/Mixxx-Manual.
     message(FATAL_ERROR "Manual PDF download failed with: "
         "${MANUAL_PDF_DOWNLOAD_MESSGAE} Code: ${MANUAL_PDF_DOWNLOAD_ERROR}. "
         "Either download it yourself and move it to "
-        "'${CMAKE_CURRENT_SOURCE_DIR}/res/Mixxx-Manual.pdf' or "
+        "'${CMAKE_CURRENT_SOURCE_DIR}/res/Candilix-DJ-Manual.pdf' or "
         "reconfigure with -DDOWNLOAD_MANUAL=OFF to build without included "
         "manual.")
   endif()
-  file(RENAME "${CMAKE_CURRENT_BINARY_DIR}/res/Mixxx-Manual.pdf" "${CMAKE_CURRENT_SOURCE_DIR}/res/Mixxx-Manual.pdf")
+  file(RENAME "${CMAKE_CURRENT_BINARY_DIR}/res/Candilix-DJ-Manual.pdf" "${CMAKE_CURRENT_SOURCE_DIR}/res/Candilix-DJ-Manual.pdf")
 endif()
 
 target_sources(mixxx PRIVATE res/mixxx.qrc)
@@ -4058,7 +4059,7 @@ configure_file("${CMAKE_CURRENT_SOURCE_DIR}/src/config.h.in" "${CMAKE_CURRENT_BI
 # Packaging
 set(CPACK_PACKAGE_NAME "Candilix DJ")
 set(CPACK_PACKAGE_VENDOR "DJ Candilix")
-set(CPACK_PACKAGE_VERSION "1.1.0")
+set(CPACK_PACKAGE_VERSION "1.1.1")
 # TODO: Split this into Maintainer field: core-team@mixxx.org for package issues
 # and Uploaders field for personal signing email per Debian Policy.
 # https://www.debian.org/doc/debian-policy/ch-binary.html#the-maintainer-of-a-package

@@ -1,5 +1,7 @@
 #include "util/desktophelper.h"
 
+#include <QCoreApplication>
+#include <QFile>
 #include <QtDebug>
 #include <QString>
 #include <QDesktopServices>
@@ -12,6 +14,8 @@
 #include <QDBusMessage>
 #include <QFileInfo>
 #endif
+
+#include "defs_urls.h"
 
 namespace {
 
@@ -186,6 +190,14 @@ bool DesktopHelper::openUrl(const QUrl& url) {
     }
     return QDesktopServices::openUrl(urlToOpen);
 #else
+    // The manual comes with the program, so that help works without internet
+    if (url.toString().startsWith(QLatin1String(CANDILIX_MANUAL_URL))) {
+        const QString manual = QCoreApplication::applicationDirPath() +
+                QStringLiteral("/doc/" MIXXX_MANUAL_FILENAME);
+        if (QFile::exists(manual)) {
+            return QDesktopServices::openUrl(QUrl::fromLocalFile(manual));
+        }
+    }
     return QDesktopServices::openUrl(url);
 #endif
 }

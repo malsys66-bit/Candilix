@@ -5,6 +5,7 @@
 #include <QTime>
 #include <atomic>
 
+#include "candilix/smoothposition.h"
 #include "control/controlvalue.h"
 #include "engine/slipmodestate.h"
 #include "util/performancetimer.h"
@@ -93,6 +94,12 @@ class VisualPlayPosition : public QObject {
 
   private:
     double calcOffsetAtNextVSync(VSyncThread* pVSyncThread, const VisualPlayPositionData& data);
+    /// Candilix: evens out rough time stamps of the sound driver
+    double smooth(VSyncThread* pVSyncThread,
+            const VisualPlayPositionData& data,
+            double playPosition);
+    candilix::SmoothPosition m_smoothPosition;
+    PerformanceTimer m_smoothClock;
     ControlValueAtomic<VisualPlayPositionData> m_data;
     std::atomic<bool> m_valid;
     QString m_key;

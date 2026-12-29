@@ -12,13 +12,14 @@
 #define MIXXX_ICON_PATH ":/images/icons/scalable/apps/mixxx.svg"
 #define MIXXX_LOGO_PATH ":/images/mixxx_logo.svg"
 
-#define CANDILIX_VERSION        "1.1.0"
+#define CANDILIX_VERSION        "1.1.1"
 #define CANDILIX_CONTACT_URL    "mailto:DJ_Candilix@outlook.com"
 #define MIXXX_WEBSITE_URL       "https://www.mixxx.org"
 #define MIXXX_WEBSITE_SHORT_URL "www.mixxx.org"
 #define MIXXX_SUPPORT_URL       "https://www.mixxx.org/support/"
 #define MIXXX_TRANSLATION_URL "https://explore.transifex.com/mixxx-dj-software/"
-#define MIXXX_DONATE_URL "https://mixxx.org/donate"
+#define CANDILIX_DONATE_URL     "https://candilix.co.uk/donate"
+#define CANDILIX_MANUAL_URL     "https://candilix.co.uk/manual"
 #define MIXXX_TRADEMARK_URL "https://mixxx.org/trademark/"
 
 #define MIXXX_CONTROLLER_FORUMS_URL \
@@ -26,61 +27,62 @@
 
 #define MIXXX_WIKI_URL "https://github.com/mixxxdj/mixxx/wiki"
 #define MIXXX_WIKI_TROUBLESHOOTING_SOUND_URL \
-    MIXXX_WIKI_URL "/troubleshooting#i-cant-select-my-sound-card-in-the-sound-hardware-preferences"
+    CANDILIX_MANUAL_URL "#problems"
 #define MIXXX_WIKI_HARDWARE_COMPATIBILITY_URL \
-    MIXXX_WIKI_URL "/Hardware-Compatibility"
+    CANDILIX_MANUAL_URL "#controllers"
 #define MIXXX_WIKI_AUDIO_LATENCY_URL \
-    MIXXX_WIKI_URL "/Adjusting-Audio-Latency"
+    CANDILIX_MANUAL_URL "#problems"
 #define MIXXX_WIKI_CONTROLLER_MAPPING_FORMAT_URL \
     MIXXX_WIKI_URL "/Midi-Controller-Mapping-File-Format"
 #define MIXXX_WIKI_MIDI_SCRIPTING_URL \
     MIXXX_WIKI_URL "/Midi-Scripting"
 
+// Only for the pages of single controllers and for developers
 #define MIXXX_MANUAL_URL                        \
     "https://manual.mixxx.org/" TO_VERSION_STR( \
             MIXXX_VERSION_MAJOR, MIXXX_VERSION_MINOR)
 #define MIXXX_MANUAL_SHORTCUTS_URL \
-    MIXXX_MANUAL_URL "/chapters/controlling_mixxx.html#using-a-keyboard"
+    CANDILIX_MANUAL_URL "#shortcuts"
 #define MIXXX_MANUAL_COMMANDLINEOPTIONS_URL \
     MIXXX_MANUAL_URL "/chapters/appendix/commandline_dev_tools.html"
 #define MIXXX_MANUAL_CONTROLLERS_URL \
-    MIXXX_MANUAL_URL "/chapters/controlling_mixxx.html#using-midi-hid-controllers"
+    CANDILIX_MANUAL_URL "#controllers"
 #define MIXXX_MANUAL_CONTROLLERMANUAL_PREFIX \
     MIXXX_MANUAL_URL "/hardware/controllers/"
 #define MIXXX_MANUAL_CONTROLLERMANUAL_SUFFIX ".html"
 #define MIXXX_MANUAL_CONTROLS_URL \
     MIXXX_MANUAL_URL "/chapters/advanced_topics.html#mixxx-controls"
 #define MIXXX_MANUAL_SOUND_URL \
-    MIXXX_MANUAL_URL "/chapters/preferences/sound_hardware.html"
+    CANDILIX_MANUAL_URL "#sound"
 #define MIXXX_MANUAL_SOUND_API_URL \
-    MIXXX_MANUAL_URL "/chapters/preferences/sound_hardware.html#sound-api"
+    CANDILIX_MANUAL_URL "#sound"
 #define MIXXX_MANUAL_LIBRARY_URL \
-    MIXXX_MANUAL_URL "/chapters/preferences.html#library"
+    CANDILIX_MANUAL_URL "#library"
 #define MIXXX_MANUAL_CUE_MODES_URL \
-    MIXXX_MANUAL_URL "/chapters/user_interface.html#using-cue-modes"
+    CANDILIX_MANUAL_URL "#cues"
 #define MIXXX_MANUAL_SYNC_MODES_URL \
-    MIXXX_MANUAL_URL "/chapters/djing_with_mixxx#sync-lock-with-dynamic-tempo"
+    CANDILIX_MANUAL_URL "#sync"
 #define MIXXX_MANUAL_TRACK_SEARCH_URL \
-    MIXXX_MANUAL_URL "/chapters/library.html#finding-tracks-search"
+    CANDILIX_MANUAL_URL "#search"
 #define MIXXX_MANUAL_MIC_MONITOR_MODES_URL \
-    MIXXX_MANUAL_URL "/chapters/microphones"
+    CANDILIX_MANUAL_URL "#problems"
 #define MIXXX_MANUAL_MIC_LATENCY_URL \
-    MIXXX_MANUAL_URL "/chapters/microphones#latency-compensation"
+    CANDILIX_MANUAL_URL "#problems"
 #define MIXXX_MANUAL_BEATS_URL \
-    MIXXX_MANUAL_URL "/chapters/preferences.html#beat-detection"
+    CANDILIX_MANUAL_URL "#next"
 #define MIXXX_MANUAL_KEY_URL \
-    MIXXX_MANUAL_URL "/chapters/preferences.html#key-detection"
+    CANDILIX_MANUAL_URL "#next"
 #define MIXXX_MANUAL_EQ_URL \
-    MIXXX_MANUAL_URL "/chapters/preferences.html#equalizers"
+    CANDILIX_MANUAL_URL "#eq"
 #define MIXXX_MANUAL_BROADCAST_URL \
-    MIXXX_MANUAL_URL "/chapters/livebroadcasting.html#configuring-mixxx"
+    CANDILIX_MANUAL_URL "#broadcast"
 #define MIXXX_MANUAL_VINYL_URL \
-    MIXXX_MANUAL_URL "/chapters/vinyl_control.html#configuring-vinyl-control"
+    CANDILIX_MANUAL_URL "#vinyl"
 #define MIXXX_MANUAL_VINYL_TROUBLESHOOTING_URL \
-    MIXXX_MANUAL_URL "/chapters/vinyl_control.html#troubleshooting"
+    CANDILIX_MANUAL_URL "#vinyl"
 #define MIXXX_MANUAL_SETTINGS_DIRECTORY_URL \
-    MIXXX_MANUAL_URL "/chapters/appendix.html#settings-directory"
+    CANDILIX_MANUAL_URL "#settings-folder"
 #define MIXXX_MANUAL_OUTPUT_AND_INPUT_DEVICES \
-    MIXXX_MANUAL_URL "/chapters/preferences/sound_hardware#output-and-input-devices"
-#define MIXXX_MANUAL_FILENAME   "Mixxx-Manual.pdf"
-#define MIXXX_KBD_SHORTCUTS_FILENAME "Mixxx-Keyboard-Shortcuts.pdf"
+    CANDILIX_MANUAL_URL "#sound"
+#define MIXXX_MANUAL_FILENAME   "Candilix-DJ-Manual.pdf"
+#define MIXXX_KBD_SHORTCUTS_FILENAME "Candilix-DJ-Keyboard-Shortcuts.pdf"

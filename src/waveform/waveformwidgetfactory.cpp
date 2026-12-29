@@ -829,8 +829,35 @@ void WaveformWidgetFactory::renderSelf() {
 
     m_pVisualsManager->process(m_endOfTrackWarningTime);
     m_pGuiTick->process();
+    logSmoothness();
 
     //qDebug() << "refresh end" << m_vsyncThread->elapsed();
+}
+
+void WaveformWidgetFactory::logSmoothness() {
+    // Candilix: one line a minute in the log tells whether the picture judders
+    if (!m_gapTimer.isValid()) {
+        m_gapTimer.start();
+        m_gapPeriod.start();
+        return;
+    }
+    const double gap = m_gapTimer.nsecsElapsed() / 1e6;
+    m_gapTimer.start();
+    ++m_gapFrames;
+    m_gapLongest = std::max(m_gapLongest, gap);
+    if (gap > 2.5 * 1000 / m_frameRate) {
+        ++m_gapLate;
+    }
+    if (m_gapPeriod.elapsed() >= 60000) {
+        qInfo().noquote() << QStringLiteral(
+                "Waveform: %1 pictures per second, %2 late, longest wait %3 ms")
+                                     .arg(m_gapFrames * 1000.0 / m_gapPeriod.elapsed(), 0, 'f', 1)
+                                     .arg(m_gapLate)
+                                     .arg(m_gapLongest, 0, 'f', 0);
+        m_gapPeriod.start();
+        m_gapFrames = m_gapLate = 0;
+        m_gapLongest = 0;
+    }
 }
 
 void WaveformWidgetFactory::render() {

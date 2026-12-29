@@ -1,5 +1,6 @@
 #pragma once
 
+#include <QElapsedTimer>
 #include <QObject>
 #include <QSurfaceFormat>
 #include <QVector>
@@ -193,6 +194,13 @@ class WaveformWidgetFactory : public QObject, public Singleton<WaveformWidgetFac
     void slotFrameSwapped();
 
   private:
+    void logSmoothness();
+    QElapsedTimer m_gapTimer;
+    QElapsedTimer m_gapPeriod;
+    int m_gapFrames = 0;
+    int m_gapLate = 0;
+    double m_gapLongest = 0;
+
     void renderSelf();
     void swapSelf();
 

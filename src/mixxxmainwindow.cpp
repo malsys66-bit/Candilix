@@ -675,7 +675,7 @@ QDialog::DialogCode MixxxMainWindow::soundDeviceBusyDlg(bool* retryClicked) {
                     tr("<b>Reconfigure</b> Candilix DJ's sound device settings.") %
                     "</li>"
                     "<li>" %
-                    tr("Get <b>Help</b> from the Mixxx Wiki.") %
+                    tr("Get <b>Help</b> from the Candilix DJ manual.") %
                     "</li>"
                     "<li>" %
                     tr("<b>Exit</b> Candilix DJ.") %
@@ -702,7 +702,7 @@ QDialog::DialogCode MixxxMainWindow::soundDeviceErrorMsgDlg(
                     tr("<b>Reconfigure</b> Candilix DJ's sound device settings.") %
                     "</li>"
                     "<li>" %
-                    tr("Get <b>Help</b> from the Mixxx Wiki.") %
+                    tr("Get <b>Help</b> from the Candilix DJ manual.") %
                     "</li>"
                     "<li>" %
                     tr("<b>Exit</b> Candilix DJ.") %

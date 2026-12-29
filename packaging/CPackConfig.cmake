@@ -11,7 +11,7 @@ if(NOT GIT_DESCRIBE)
 else()
   set(PACKAGE_VERSION "${GIT_DESCRIBE}")
 endif()
-set(CPACK_PACKAGE_FILE_NAME "Candilix DJ 1.1.0 Setup")
+set(CPACK_PACKAGE_FILE_NAME "Candilix DJ 1.1.1 Setup")
 set(CPACK_SOURCE_PACKAGE_FILE_NAME "${CPACK_PACKAGE_FILE_NAME}-source")
 
 # The upstream version must not contain hyphen

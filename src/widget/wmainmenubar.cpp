@@ -628,11 +628,11 @@ void WMainMenuBar::initialize() {
     // User Manual
     QUrl manualUrl = documentationUrl(m_pConfig->getResourcePath(),
             MIXXX_MANUAL_FILENAME,
-            MIXXX_MANUAL_URL);
+            CANDILIX_MANUAL_URL);
     QString manualSuffix = manualUrl.isLocalFile() ? QString() : externalLinkSuffix;
 
     QString manualTitle = tr("&User Manual") + manualSuffix;
-    QString manualText = tr("Read the Mixxx user manual.");
+    QString manualText = tr("Read the Candilix DJ manual.");
     auto* pHelpManual = new QAction(manualTitle, this);
     pHelpManual->setStatusTip(manualText);
     pHelpManual->setWhatsThis(buildWhatsThis(manualTitle, manualText));
@@ -674,17 +674,13 @@ void WMainMenuBar::initialize() {
     });
     pHelpMenu->addAction(pHelpSettingsDir);
 
-    // Translate This Application
-    QString translateTitle = tr("&Translate This Application") + externalLinkSuffix;
-    QString translateText = tr("Help translate this application into your language.");
-    auto* pHelpTranslation = new QAction(translateTitle, this);
-    pHelpTranslation->setStatusTip(translateText);
-    pHelpTranslation->setWhatsThis(buildWhatsThis(translateTitle, translateText));
-    connect(pHelpTranslation, &QAction::triggered, this, [this] {
-        slotVisitUrl(QUrl(MIXXX_TRANSLATION_URL));
+    // Support Candilix DJ
+    QString donateTitle = tr("Support Candilix &DJ") + externalLinkSuffix;
+    auto* pHelpDonate = new QAction(donateTitle, this);
+    connect(pHelpDonate, &QAction::triggered, this, [this] {
+        slotVisitUrl(QUrl(CANDILIX_DONATE_URL));
     });
-    pHelpMenu->addAction(pHelpTranslation);
-
+    pHelpMenu->addAction(pHelpDonate);
     pHelpMenu->addSeparator();
 
     QString aboutTitle = tr("&About");

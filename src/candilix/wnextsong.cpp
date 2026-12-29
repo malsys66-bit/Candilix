@@ -16,6 +16,7 @@
 #include <QThread>
 #include <QUrl>
 #include <QVBoxLayout>
+#include <QtConcurrentRun>
 #include <algorithm>
 #include <cmath>
 #include <vector>
@@ -37,6 +38,8 @@
 #include "track/globaltrackcache.h"
 #include "track/keyutils.h"
 #include "track/track.h"
+#include "util/db/dbconnectionpooled.h"
+#include "util/db/dbconnectionpooler.h"
 #include "util/fileinfo.h"
 
 using candilix::KeyMatch;
@@ -58,13 +61,35 @@ constexpr int kMaxSuggestions = 25;
 enum Column { kMatch, kSong, kBpm, kKey, kReason, kNumColumns };
 
 struct Candidate {
-    TrackId id;
-    QString path;
-    QString name;
+    const NextSongInfo* pSong;
     double bpm;
     mixxx::track::io::key::ChromaticKey key;
     NextSongMatch match;
 };
+
+/// Runs in the background, because a big library takes a while to read
+NextSongInfos readSongs(const mixxx::DbConnectionPoolPtr& pPool, const QString& sql) {
+    auto pSongs = std::make_shared<std::vector<NextSongInfo>>();
+    const mixxx::DbConnectionPooler pooler(pPool);
+    const QSqlDatabase database = mixxx::DbConnectionPooled(pPool);
+    QSqlQuery query(database);
+    query.setForwardOnly(true);
+    if (!query.exec(sql)) {
+        LOG_FAILED_QUERY(query);
+        return nullptr;
+    }
+    while (query.next()) {
+        const QString artist = query.value(1).toString();
+        const QString title = query.value(2).toString();
+        pSongs->push_back({TrackId(query.value(0)),
+                query.value(6).toString(),
+                artist.isEmpty() ? title : artist + QStringLiteral(" - ") + title,
+                query.value(3).toDouble(),
+                KeyUtils::keyFromNumericValue(query.value(4).toInt()),
+                query.value(5).toBool()});
+    }
+    return pSongs;
+}
 
 QString keyText(mixxx::track::io::key::ChromaticKey key) {
     if (key == mixxx::track::io::key::INVALID) {
@@ -163,7 +188,7 @@ WNextSong::WNextSong(QWidget* pParent,
     m_pSource->setMaximumWidth(220);
     m_pSource->setToolTip(tr("Where the suggestions come from"));
     m_pMeasure->setFocusPolicy(Qt::NoFocus);
-    m_pMeasure->setToolTip(tr("Tempo and key of all songs are measured in the background.\n"
+    m_pMeasure->setToolTip(tr("Tempo and key of all songs are measured while no music plays.\n"
                               "Click to stop or go on."));
     m_pMeasure->hide();
     m_pScan->setFocusPolicy(Qt::NoFocus);
@@ -223,6 +248,8 @@ WNextSong::WNextSong(QWidget* pParent,
     connect(pCollection, &TrackCollection::tracksChanged, this, refreshSoon);
     connect(pCollection, &TrackCollection::tracksAdded, this, refreshSoon);
     connect(&PlayerInfo::instance(), &PlayerInfo::trackChanged, this, refreshSoon);
+
+    connect(&m_reader, &QFutureWatcher<NextSongInfos>::finished, this, &WNextSong::slotSongsRead);
 
     if (m_triedFile.open(QIODevice::ReadWrite)) {
         const auto lines = m_triedFile.readAll().split('\n');
@@ -285,9 +312,9 @@ void WNextSong::measure() {
     m_toMeasure = static_cast<int>(tracks.size());
     m_numMeasured = 0;
     if (!tracks.isEmpty()) {
-        // A quarter of the processor at most. The decks must not notice it.
+        // Half of the processor at most. It never runs while music plays.
         m_pScheduler = m_pLibrary->createTrackAnalysisScheduler(
-                qBound(1, QThread::idealThreadCount() / 4, 3),
+                qBound(1, QThread::idealThreadCount() / 2, 6),
                 static_cast<AnalyzerModeFlags>(
                         AnalyzerModeFlags::WithBeats | AnalyzerModeFlags::LowPriority));
         connect(m_pScheduler.get(),
@@ -309,13 +336,31 @@ void WNextSong::measure() {
                 },
                 Qt::QueuedConnection);
         m_pScheduler->scheduleTracks(tracks);
-        m_pScheduler->resume();
+        if (!m_waiting) {
+            m_pScheduler->resume();
+        }
+    }
+    updateMeasureButton();
+}
+
+void WNextSong::setWaiting(bool wait) {
+    if (wait == m_waiting) {
+        return;
+    }
+    m_waiting = wait;
+    if (m_pScheduler) {
+        if (wait) {
+            m_pScheduler->suspend();
+        } else {
+            m_pScheduler->resume();
+        }
     }
     updateMeasureButton();
 }
 
 void WNextSong::measured(TrackId id) {
     ++m_numMeasured;
+    m_fresh.insert(id);
     const int number = id.toVariant().toInt();
     if (!m_tried.contains(number)) {
         m_tried.insert(number);
@@ -331,6 +376,11 @@ void WNextSong::measured(TrackId id) {
 void WNextSong::updateMeasureButton() {
     const bool on = m_pConfig->getValue(kMeasureKey, true);
     m_pMeasure->setVisible(!on || m_pScheduler);
+    if (on && m_waiting && m_pScheduler) {
+        m_pMeasure->setText(tr("%1 to measure when the music stops")
+                                    .arg(qMax(1, m_toMeasure - m_numMeasured)));
+        return;
+    }
     m_pMeasure->setText(on ? tr("Measuring %1 of %2")
                                      .arg(qMin(m_numMeasured + 1, m_toMeasure))
                                      .arg(m_toMeasure)
@@ -415,6 +465,9 @@ void WNextSong::slotCheckDeck() {
     TrackPointer pTrack;
     double bpm = 0;
     int key = 0;
+    // Measuring goes on when no music was heard for ten seconds
+    m_quietTicks = deck >= 0 ? 0 : m_quietTicks + 1;
+    setWaiting(m_quietTicks < 20);
     if (deck >= 0) {
         const QString group = PlayerManager::groupForDeck(deck);
         pTrack = players.getTrackInfo(group);
@@ -435,16 +488,15 @@ void WNextSong::slotCheckDeck() {
     m_pPlayingTrack = pTrack;
     m_bpm = bpm;
     m_key = key;
-    refresh();
+    showSuggestions();
 }
 
 void WNextSong::refresh() {
     m_refreshTimer.stop();
-    const TrackId selected = m_pList->currentItem()
-            ? TrackId(m_pList->currentItem()->data(0, NextSongList::kIdRole))
-            : TrackId();
-    m_pList->clear();
-
+    if (m_reader.isRunning()) {
+        m_readAgain = true;
+        return;
+    }
     const int source = m_pSource->currentData().toInt();
     QString sql = QStringLiteral(
             "SELECT DISTINCT library.id, artist, title, bpm, key_id, played, "
@@ -465,12 +517,33 @@ void WNextSong::refresh() {
     } else {
         sql += QStringLiteral("AND Playlists.id = %1").arg(source);
     }
-    QSqlQuery query(m_pLibrary->trackCollectionManager()->internalCollection()->database());
-    query.setForwardOnly(true);
-    if (!query.exec(sql)) {
-        LOG_FAILED_QUERY(query);
+    m_reader.setFuture(QtConcurrent::run(readSongs, m_pLibrary->dbConnectionPool(), sql));
+}
+
+void WNextSong::slotSongsRead() {
+    if (const NextSongInfos pSongs = m_reader.result()) {
+        m_pSongs = pSongs;
+        for (const NextSongInfo& song : *m_pSongs) {
+            if (song.bpm > 0) {
+                m_fresh.remove(song.id);
+            }
+        }
+    }
+    showSuggestions();
+    if (m_readAgain) {
+        m_readAgain = false;
+        m_refreshTimer.start(700);
+    }
+}
+
+void WNextSong::showSuggestions() {
+    if (!m_pSongs) {
         return;
     }
+    const TrackId selected = m_pList->currentItem()
+            ? TrackId(m_pList->currentItem()->data(0, NextSongList::kIdRole))
+            : TrackId();
+    m_pList->clear();
 
     QSet<TrackId> loaded;
     const auto loadedTracks = PlayerInfo::instance().getLoadedTracks();
@@ -482,34 +555,28 @@ void WNextSong::refresh() {
     const auto playingKey = KeyUtils::keyFromNumericValue(m_key);
     const QString playingName = m_pPlayingTrack ? m_pPlayingTrack->getInfo() : QString();
     std::vector<Candidate> candidates;
-    int numSongs = 0;
+    const int numSongs = static_cast<int>(m_pSongs->size());
     int numReady = 0;
-    while (query.next()) {
-        ++numSongs;
-        Candidate song;
-        song.id = TrackId(query.value(0));
-        const QString artist = query.value(1).toString();
-        const QString title = query.value(2).toString();
-        song.bpm = query.value(3).toDouble();
-        song.key = KeyUtils::keyFromNumericValue(query.value(4).toInt());
-        song.path = query.value(6).toString();
-        if (song.bpm <= 0 || song.key == mixxx::track::io::key::INVALID) {
+    for (const NextSongInfo& song : *m_pSongs) {
+        Candidate candidate{&song, song.bpm, song.key, {}};
+        if (m_fresh.contains(song.id)) {
             // Fresh results stay in memory until the song is no longer in use
             if (const auto pTrack = GlobalTrackCacheLocker().lookupTrackById(song.id)) {
-                song.bpm = pTrack->getBpm();
-                song.key = pTrack->getKey();
+                candidate.bpm = pTrack->getBpm();
+                candidate.key = pTrack->getKey();
             }
         }
-        if (song.bpm > 0) {
-            ++numReady;
-        }
-        song.name = artist.isEmpty() ? title : artist + QStringLiteral(" - ") + title;
-        if (song.bpm <= 0 || query.value(5).toBool() || m_played.contains(song.id) ||
-                loaded.contains(song.id) || song.name == playingName) {
+        if (candidate.bpm <= 0) {
             continue;
         }
-        song.match = candilix::matchNextSong(m_bpm, playingKey, song.bpm, song.key);
-        candidates.push_back(std::move(song));
+        ++numReady;
+        if (song.played || m_played.contains(song.id) || loaded.contains(song.id) ||
+                song.name == playingName) {
+            continue;
+        }
+        candidate.match = candilix::matchNextSong(
+                m_bpm, playingKey, candidate.bpm, candidate.key);
+        candidates.push_back(candidate);
     }
 
     // Exactly as high as the rows, so that the track list keeps its space
@@ -544,8 +611,9 @@ void WNextSong::refresh() {
         return std::abs(a.match.tempoChange) < std::abs(b.match.tempoChange);
     });
     QSet<QString> shown;
-    for (const Candidate& song : candidates) {
-        if (shown.size() >= kMaxSuggestions || song.match.score <= 0) {
+    for (const Candidate& candidate : candidates) {
+        const NextSongInfo& song = *candidate.pSong;
+        if (shown.size() >= kMaxSuggestions || candidate.match.score <= 0) {
             break;
         }
         // Many songs are there twice, for example as MP3 and as WAV
@@ -555,19 +623,19 @@ void WNextSong::refresh() {
         }
         shown.insert(name);
         auto* pItem = new QTreeWidgetItem(m_pList);
-        pItem->setText(kMatch, matchText(song.match.score));
+        pItem->setText(kMatch, matchText(candidate.match.score));
         pItem->setText(kSong,
                 candilix::isVideoFile(song.path) ? tr("%1  [video]").arg(song.name) : song.name);
-        pItem->setText(kBpm, QString::number(song.bpm, 'f', 1));
-        pItem->setText(kKey, keyText(song.key));
-        pItem->setText(kReason, reasonText(song.match));
+        pItem->setText(kBpm, QString::number(candidate.bpm, 'f', 1));
+        pItem->setText(kKey, keyText(candidate.key));
+        pItem->setText(kReason, reasonText(candidate.match));
         pItem->setForeground(kSong,
                 candilix::songColour(candilix::SongKinds::instance()->kind(song.path)));
         pItem->setToolTip(kSong, song.name);
         pItem->setData(0, NextSongList::kIdRole, song.id.toVariant());
         pItem->setData(0, NextSongList::kPathRole, song.path);
-        const QColor colour = song.match.score >= 0.65 ? QColor(0xFF, 0x8C, 0x24)
-                : song.match.score >= 0.45             ? QColor(0xFF, 0xCF, 0x9C)
+        const QColor colour = candidate.match.score >= 0.65 ? QColor(0xFF, 0x8C, 0x24)
+                : candidate.match.score >= 0.45             ? QColor(0xFF, 0xCF, 0x9C)
                                                        : QColor(0x9B, 0x9C, 0xA8);
         pItem->setForeground(kMatch, colour);
         if (song.id == selected) {
