@@ -184,3 +184,9 @@ new IntersectionObserver(([e]) => { if (!e.isIntersecting) v.pause(); else sync(
 ''')
 st=(S/'style.css').read_text()
 if 'home nav' not in st: (S/'style.css').write_text(st+'\n/* home nav */.top nav{flex-wrap:wrap}@media(max-width:560px){.top nav{gap:0}.top nav a{padding:10px 9px;font-size:16px}}\n')
+
+# the older pages (manual, donate, 404) get the same cookie wording as the rest
+COOKIE='This site sets no cookies of its own and has no trackers. Cloudflare, which protects it, checks that visitors are human and sets a security cookie to remember that.'
+for f in S.glob('*.html'):
+    t=f.read_text(); n=re.sub(r'This site sets no cookies(?: of its own)? and has no trackers\.(?! Cloudflare, which)',COOKIE,t)
+    if n!=t: f.write_text(n)
