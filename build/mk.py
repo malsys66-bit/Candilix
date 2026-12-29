@@ -190,3 +190,7 @@ COOKIE='This site sets no cookies of its own and has no trackers. Cloudflare, wh
 for f in S.glob('*.html'):
     t=f.read_text(); n=re.sub(r'This site sets no cookies(?: of its own)? and has no trackers\.(?! Cloudflare, which)',COOKIE,t)
     if n!=t: f.write_text(n)
+
+# proof of ownership for Google Search Console (malsys66@gmail.com). Must stay on the front page.
+f=S/'index.html'; t=f.read_text(); TAG='<meta name="google-site-verification" content="bduF0boxhriZd5Q7nB4eV_EVKRxyAbmVn8Wo08swIDg">'
+if TAG not in t: assert '<meta name="description"' in t; f.write_text(t.replace('<meta name="description"',TAG+'<meta name="description"',1))
