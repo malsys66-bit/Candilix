@@ -19,8 +19,12 @@ def page(path,title,desc,main,js=(),notes=('dj',),cls=''):
 terms=re.search(r'<dialog.*?</dialog>',plug,re.S).group(0)
 for a,b in (('the Candilix Plugin Suite, Candilix Stems or the Candilix AI Pack','the Candilix Plugin Suite, AI Pack, Studio Pack, FM Pro or Session'),('Reggae Keys, Stems and the Candilix Connector are','Reggae Keys, Stems, FM Pro, Session, Strike, EQ, Dub Echo, Strings, Drums, Acid, Pump, Finisher and the Candilix Connector are')):
     assert a in terms,a; terms=terms.replace(a,b)
+LIVE=False   # True once the files are on the GitHub release
 DJBTN=f'<a class="btn" href="{REL}Candilix.DJ.1.1.1.Setup.msi">Download Candilix DJ</a>'
-def pack(t,p,key,btn,small,extra=''): return f'<div class="pack"><h3>{t}</h3><p>{p}</p><button class="btn" type="button" data-get="{key}">{btn}</button>{extra}<small>{small}</small></div>'
+if not LIVE: DJBTN='<button class="btn" type="button" disabled>Download coming soon</button>'
+def pack(t,p,key,btn,small,extra=''):
+    if not LIVE: return f'<div class="pack"><h3>{t}</h3><p>{p}</p><button class="btn" type="button" disabled>Download coming soon</button><small>{small}</small></div>'
+    return f'<div class="pack"><h3>{t}</h3><p>{p}</p><button class="btn" type="button" data-get="{key}">{btn}</button>{extra}<small>{small}</small></div>'
 scenes=(('plugins','Get the plugins'),('dj','Meet Candilix DJ'),('music','Play the music'),('about','Meet Big Mark'))
 home=f'''<section class="film" aria-label="Film with music by DJ Candilix: a music studio, a DJ booth, a packed club and a rainy night street"><video id="film" muted loop playsinline data-src="assets/film.mp4" data-small="assets/film-small.mp4" poster="assets/film-poster.jpg" width="1600" height="900" aria-hidden="true" tabindex="-1"></video>
 <div class="rooms">{''.join(f'<a class="room" href="{u}" data-scene="{i}"><span class="btn">{t}</span></a>' for i,(u,t) in enumerate(scenes))}</div>
@@ -57,7 +61,7 @@ grids=grids.replace('</section>',extra+'</section>')
 info=re.search(r'<section class="info">.*?</section>',plug,re.S).group(0)
 sha={l.split()[1]:l.split()[0] for l in open('/tmp/sha.txt')}
 det=re.search(r'<details>.*?</details>',info,re.S).group(0)
-newdet=re.sub(r'<p>Many of these.*?</p>',f'<p>Many of these plugins are open source, under the GNU GPL or AGPL. <a href="{REL}Candilix-Plugins-Source-Code.zip">Download the source code</a> (103 MB zip).</p>',det,count=1,flags=re.S)
+newdet=re.sub(r'<p>Many of these.*?</p>',f'<p>Many of these plugins are open source, under the GNU GPL or AGPL. '+(f'<a href="{REL}Candilix-Plugins-Source-Code.zip">Download the source code</a> (103 MB zip).' if LIVE else 'The source code will be here with the downloads.')+f'</p>',det,count=1,flags=re.S)
 newdet=re.sub(r'(<p>[^<]*(<b>)?SHA-256.*)</details>',''.join(f'<p>SHA-256, {n}:<br><code>{h}</code></p>' for n,h in sha.items() if n.endswith('.zip') and 'Source' not in n)+'</details>',newdet,flags=re.S)
 newdet=newdet.replace('Full credits are in the manual.','The Studio Pack, FM Pro and Session credits are in the READ ME inside each zip. Full credits for the rest are in the manual.')
 info=info.replace(det,newdet)
@@ -68,7 +72,7 @@ pl=f'''<section class="w head"><h1>Thirty plugins. All free.</h1><p>Made for FL 
 {pack('Studio Pack 1.3','Eight more plugins for drums, bass, strings and mastering, and the newest APEX Pro. Install it after the other two.','studio','Download the Studio Pack','38 MB zip')}
 {pack('FM Pro 1.1','A six-operator FM synth. Works on its own.','fm','Download FM Pro','4 MB zip')}
 {pack('Session 1.1','Real pianos, strings, guitars and drum kits. It comes in two parts: install 1.0, then the 1.1 update.','session','Download part 1','286 MB and 167 MB zips','<button class="btn line second" type="button" data-get="session2">Download part 2</button>')}
-</div><ol><li>Right-click each zip, choose <b>Extract All</b>, then run the Setup file inside.</li><li>In FL Studio, go to <b>Options &gt; Manage plugins &gt; Find installed plugins</b>.</li></ol><p style="margin-top:22px"><a class="btn line" href="{REL}Candilix-Plugins-Manual.pdf">Open the user manual (PDF)</a></p><p class="warn">The manual covers the Plugin Suite and the AI Pack. The others have a READ ME inside the zip.</p></div></section>
+</div><ol><li>Right-click each zip, choose <b>Extract All</b>, then run the Setup file inside.</li><li>In FL Studio, go to <b>Options &gt; Manage plugins &gt; Find installed plugins</b>.</li></ol><p style="margin-top:22px"><a class="btn line" href="Candilix-Plugins-Manual.pdf">Open the user manual (PDF)</a></p><p class="warn">The manual covers the Plugin Suite and the AI Pack. The others have a READ ME inside the zip.</p></div></section>
 {grids}{info}{terms}'''
 (S/'plugins.html').write_text(page('plugins','Free plugins for FL Studio, by Candilix','Thirty free synths, drums and effects for FL Studio on Windows.',pl,('downloads.js',),('pl',)))
 # music
