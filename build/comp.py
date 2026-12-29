@@ -6,7 +6,7 @@ def rd(n):
 def key(i):
     f=i.astype(np.float32); b,g,r=f[...,0],f[...,1],f[...,2]; m=np.maximum(b,r); d=g-m
     a=1-np.clip((d-22)/110,0,1); a=cv2.GaussianBlur(a,(0,0),.7); a=np.clip((a-.12)/.80,0,1)
-    f[...,1]=np.minimum(g,m*1.02+2); return f*a[...,None],a
+    e=np.clip(cv2.GaussianBlur((a<.97).astype(np.float32),(0,0),4)*2.2,0,1); lim=(m*1.02+2)*(1-e)+(np.minimum(m,(b+r)/2*1.04))*e; f[...,1]=np.minimum(g,lim); return f*a[...,None],a
 def align(src,ref,mask=None):
     A=np.eye(2,3,dtype=np.float32); g=lambda x:cv2.GaussianBlur(cv2.cvtColor(x,cv2.COLOR_BGR2GRAY),(0,0),2)
     try: _,A=cv2.findTransformECC(g(ref),g(src),A,cv2.MOTION_AFFINE,(3,80,1e-5),mask,5)
