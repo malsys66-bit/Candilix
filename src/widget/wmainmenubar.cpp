@@ -684,7 +684,7 @@ void WMainMenuBar::initialize() {
     pHelpMenu->addSeparator();
 
     // Newer versions of Candilix DJ
-    auto* pHelpUpdates = new QAction(tr("Check Check for &Updatesfor Updates"), this);
+    auto* pHelpUpdates = new QAction(tr("Check &for Updates"), this);
     connect(pHelpUpdates, &QAction::triggered, this, &WMainMenuBar::checkForUpdates);
     pHelpMenu->addAction(pHelpUpdates);
     auto* pHelpTellUpdates = new QAction(tr("&Tell Me About New Versions"), this);

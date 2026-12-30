@@ -324,6 +324,9 @@ void MixxxMainWindow::initialize() {
             Qt::DirectConnection);
 #endif
 
+    m_pUpdateCheck = std::make_unique<candilix::UpdateCheck>(
+            m_pCoreServices->getSettings(), this);
+
     // Connect signals to the menubar. Should be done before emit skinLoaded.
     connectMenuBar();
 
@@ -331,8 +334,6 @@ void MixxxMainWindow::initialize() {
 
     tryParseAndSetDefaultStyleSheet();
 
-    m_pUpdateCheck = std::make_unique<candilix::UpdateCheck>(
-            m_pCoreServices->getSettings(), this);
     m_pVideoEngine = std::make_unique<candilix::VideoEngine>(m_pCoreServices->getSettings());
 
     if (!loadConfiguredSkin()) {
@@ -876,11 +877,13 @@ void MixxxMainWindow::connectMenuBar() {
             this,
             &MixxxMainWindow::slotHelpAbout,
             Qt::UniqueConnection);
-    connect(m_pMenuBar,
-            &WMainMenuBar::checkForUpdates,
-            m_pUpdateCheck.get(),
-            &candilix::UpdateCheck::checkNow,
-            Qt::UniqueConnection);
+    if (m_pUpdateCheck) {
+        connect(m_pMenuBar,
+                &WMainMenuBar::checkForUpdates,
+                m_pUpdateCheck.get(),
+                &candilix::UpdateCheck::checkNow,
+                Qt::UniqueConnection);
+    }
 
     // Developer
     connect(m_pMenuBar,
