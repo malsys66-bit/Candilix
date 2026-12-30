@@ -1,13 +1,12 @@
-name: Candilix DJ for Windows
+name: Candilix DJ for Windows 7
 
 on:
   push:
-    branches: [candilix]
-    tags: ["candilix-*"]
+    branches: [candilix-win7]
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   windows:
@@ -42,7 +41,8 @@ jobs:
           -DCMAKE_BUILD_TYPE=RelWithDebInfo
           -DCMAKE_PREFIX_PATH="%CMAKE_PREFIX_PATH%"
           -DVCPKG_TARGET_TRIPLET=x64-windows-release
-          -DQT6=ON -DBULK=ON -DFFMPEG=OFF -DHSS1394=ON -DLOCALECOMPARE=ON -DMAD=ON
+          -DVCPKG_DEFAULT_HOST_TRIPLET=x64-windows-release
+          -DQT6=OFF -DQML=OFF -DBULK=ON -DFFMPEG=OFF -DHSS1394=ON -DLOCALECOMPARE=ON -DMAD=ON
           -DMEDIAFOUNDATION=ON -DMODPLUG=ON -DWAVPACK=ON -DBATTERY=ON -DBROADCAST=ON
           -DDOWNLOAD_MANUAL=OFF -DHID=ON -DKEYFINDER=ON -DLILV=ON -DOPUS=ON
           -DQTKEYCHAIN=ON -DVINYLCONTROL=ON -DBUILD_TESTING=OFF -DBUILD_BENCH=OFF
@@ -57,7 +57,24 @@ jobs:
         working-directory: build
         run: cpack -G WIX -V
 
+      - name: Upload before checks
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: unchecked
+          path: build/*.msi
+
+      - name: Check for functions newer than Windows 7
+        shell: pwsh
+        run: |
+          cmake --install build --prefix portable | Out-Null
+          python -m pip install --quiet pefile dnfile
+          $v = (Invoke-RestMethod https://api.nuget.org/v3-flatcontainer/microsoft.windows.sdk.win32metadata/index.json).versions[-1]
+          Invoke-WebRequest "https://api.nuget.org/v3-flatcontainer/microsoft.windows.sdk.win32metadata/$v/microsoft.windows.sdk.win32metadata.$v.nupkg" -OutFile meta.zip
+          Expand-Archive meta.zip meta
+          python tools/candilix/check_windows7.py portable (Get-ChildItem meta -Recurse -Filter *.winmd | Select-Object -First 1).FullName
+
       - name: Start check
+        if: always()
         # Opens a karaoke zip and an MP4, answers the first-run questions and
         # fails if the decks, the lyrics or the video don't appear
         shell: pwsh
@@ -65,24 +82,17 @@ jobs:
 
       - uses: actions/upload-artifact@v7.0.2
         with:
-          name: Candilix DJ 1.1.2 installer
+          name: Candilix DJ 1.1.2 for Windows 7 installer
           path: build/*.msi
 
       - uses: actions/upload-artifact@v7.0.2
         with:
-          name: Candilix DJ 1.1.2 no-install version
+          name: Candilix DJ 1.1.2 for Windows 7 no-install version
           path: portable
 
       - uses: actions/upload-artifact@v7.0.2
         with:
-          name: Candilix DJ 1.1.2 symbols for freeze reports
+          name: Candilix DJ 1.1.2 for Windows 7 symbols for freeze reports
           path: |
             build/**/CandilixDJ.pdb
             build/**/CandilixDJ.exe
-
-      - name: Publish release
-        if: startsWith(github.ref, 'refs/tags/')
-        shell: bash
-        run: gh release create "$GITHUB_REF_NAME" build/*.msi --title "Candilix DJ 1.1.2" --notes "Based on Mixxx 2.5.7. GNU GPL; the source is this repository."
-        env:
-          GH_TOKEN: ${{ github.token }}

@@ -241,7 +241,7 @@ void ring(QPainter* pPainter, const QPointF& centre, double radius, bool stone) 
     pPainter->setPen(QPen(QColor(120, 160, 190), radius * 0.02));
     pPainter->setBrush(light);
     pPainter->drawPolygon(outline);
-    pPainter->drawPolyline(QPolygonF({top + QPointF(-s, 0), top + QPointF(s, 0)}));
+    pPainter->drawPolyline(QPolygonF(QVector<QPointF>{top + QPointF(-s, 0), top + QPointF(s, 0)}));
     pPainter->drawPolyline(QPolygonF({top + QPointF(-s * 0.55, -s * 0.45),
             top + QPointF(-s * 0.35, 0),
             top + QPointF(0, s * 1.05),

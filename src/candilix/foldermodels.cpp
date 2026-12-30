@@ -342,7 +342,7 @@ QModelIndex FolderTreeModel::indexOf(const Node* pNode) const {
     const auto it = std::find_if(siblings.cbegin(), siblings.cend(), [pNode](const auto& p) {
         return p.get() == pNode;
     });
-    return createIndex(static_cast<int>(it - siblings.cbegin()), 0, pNode);
+    return createIndex(static_cast<int>(it - siblings.cbegin()), 0, const_cast<Node*>(pNode));
 }
 
 QString FolderTreeModel::pathOf(const Node* pNode) {

@@ -1,5 +1,6 @@
 #include "candilix/videooutputwindow.h"
 
+#include <QWindow>
 #include <QCloseEvent>
 #include <QIcon>
 #include <QKeyEvent>
@@ -30,7 +31,12 @@ void VideoOutputWindow::showOn(QScreen* pScreen) {
     if (pScreen) {
         setWindowFlags(Qt::Window | Qt::FramelessWindowHint);
         setCursor(Qt::BlankCursor);
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
         setScreen(pScreen);
+#else
+        winId(); // makes the window handle
+        windowHandle()->setScreen(pScreen);
+#endif
         setGeometry(pScreen->geometry());
         showFullScreen();
     } else {

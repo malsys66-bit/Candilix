@@ -34,10 +34,11 @@ IF NOT DEFINED INSTALL_ROOT (
 
 IF /I "%PLATFORM%"=="x64" (
     IF DEFINED BUILDENV_RELEASE (
-        SET BUILDENV_BRANCH=2.5-rel
+        REM The Qt 5 pack of Mixxx 2.4: Qt 6 needs Windows 10
+        SET BUILDENV_BRANCH=2.4-rel
         SET VCPKG_TARGET_TRIPLET=x64-windows-release
-        SET BUILDENV_NAME=mixxx-deps-2.5-x64-windows-release-40c29ff
-        SET BUILDENV_SHA256=a9d809ae9c52d8a553af1bb8a58565649ced7b1f938d1d37c1c7d83ad53aacf3
+        SET BUILDENV_NAME=mixxx-deps-2.4-x64-windows-release-626a761
+        SET BUILDENV_SHA256=a1972094c93bbedfb9c4d012a7e16b2d930824203fc99815c458393448f75437
     ) ELSE (
         SET BUILDENV_BRANCH=2.5
         SET VCPKG_TARGET_TRIPLET=x64-windows
