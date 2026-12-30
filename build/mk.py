@@ -24,9 +24,9 @@ terms=re.search(r'<dialog.*?</dialog>',plug,re.S).group(0).replace('The software
 for a,b in (('Brass80, Keys and Sampler are copyright','Brass80, Keys, Sampler and Chord Studio are copyright'),('the Candilix Plugin Suite, Candilix Stems or the Candilix AI Pack','the Candilix Plugin Suite, AI Pack, Studio Pack, Chord Studio, FM Pro or Session'),('Reggae Keys, Stems and the Candilix Connector are','Reggae Keys, Stems, FM Pro, Session, Strike, EQ, Dub Echo, Strings, Drums, Acid, Pump, Finisher and the Candilix Connector are')):
     assert a in terms,a; terms=terms.replace(a,b)
 LIVE=True   # True once the files are on the GitHub release
-DJBTN=f'<a class="btn" href="{REL}Candilix.DJ.1.1.1.Setup.msi">Download Candilix DJ</a>'
+DJBTN=f'<a class="btn" href="{REL}Candilix.DJ.1.1.2.Setup.msi">Download Candilix DJ</a>'
 if not LIVE: DJBTN='<button class="btn" type="button" disabled>Download coming soon</button>'
-STBTN='<button class="btn" type="button" disabled>Download coming soon</button>' if not LIVE else f'<a class="btn" href="{REL}Candilix.Studio.Setup.msi">Download Candilix Studio</a>'
+STBTN='<button class="btn" type="button" disabled>Download coming soon</button>' if not LIVE else f'<a class="btn" href="{REL}Candilix.Studio.0.1.1.Setup.msi">Download Candilix Studio</a>'
 def pack(t,p,key,btn,small,extra=''):
     if not LIVE: return f'<div class="pack"><h3>{t}</h3><p>{p}</p><button class="btn" type="button" disabled>Download coming soon</button><small>{small}</small></div>'
     return f'<div class="pack"><h3>{t}</h3><p>{p}</p><button class="btn" type="button" data-get="{key}">{btn}</button>{extra}<small>{small}</small></div>'
@@ -39,14 +39,14 @@ home=f'''<section class="film" aria-label="Film with music by DJ Candilix: a son
 <section class="w feature flip"><img src="assets/daw/arranger.webp" width="1600" height="900" alt="Candilix Studio with a house track laid out along the timeline" loading="lazy"><div><h2>The Candilix DAW</h2><p>Candilix Studio is a free DAW, similar to FL Studio. Make a whole track in one place. Tap in a beat, draw a melody, lay out the song and mix it. It runs your plugins too.</p><a class="btn line" href="studio">See the studio</a></div></section>
 <section class="w feature"><img src="assets/apex-3.webp" width="1500" height="1000" alt="Candilix APEX Pro, a synth with wooden sides, orange dials, a piano roll and a keyboard" loading="lazy"><div><h2>Thirty-one plugins</h2><p>Synths, drums, basses, chords, effects and a stem splitter, made for the Candilix DAW and FL Studio on Windows. Use them in anything you make, including music you sell.</p><a class="btn line" href="plugins">See the plugins</a></div></section>
 <section class="w feature flip"><img src="assets/dj/clean.webp" width="1600" height="900" alt="Candilix DJ with two songs loaded, a kaleidoscope picture in the middle and the next song list" loading="lazy"><div><h2>Candilix DJ</h2><p>Mix music, music videos and karaoke on a Windows PC, and send the pictures to a TV or projector. It suggests the next song by tempo and key, and Automix can run the night by itself.</p><a class="btn line" href="dj">See what it does</a></div></section>
-<section class="get" id="download"><div class="w"><h2>Download</h2><div class="packs"><div class="pack"><h3>Candilix Studio 0.1</h3><p>The Candilix DAW. Free, and similar to FL Studio. An early version, for 64-bit Windows 10 and 11.</p>{STBTN}<small>9 MB installer. <a href="studio#install">How to install it</a></small></div><div class="pack"><h3>Candilix DJ 1.1.1</h3><p>The DJ program. For 64-bit Windows 10 and 11.</p>{DJBTN}<small>129 MB installer. <a href="manual#install">How to install it</a></small></div>{pack('Plugin Suite 1.1','Fifteen plugins and the APEX Pro app. The best place to start.','suite','Download the plugins','289 MB zip. <a href="plugins#download">More packs</a>')}</div>
+<section class="get" id="download"><div class="w"><h2>Download</h2><div class="packs"><div class="pack"><h3>Candilix Studio 0.1</h3><p>The Candilix DAW. Free, and similar to FL Studio. An early version, for 64-bit Windows 10 and 11.</p>{STBTN}<small>9 MB installer. <a href="studio#install">How to install it</a></small></div><div class="pack"><h3>Candilix DJ 1.1.2</h3><p>The DJ program. For 64-bit Windows 10 and 11.</p>{DJBTN}<small>129 MB installer. <a href="manual#install">How to install it</a></small></div>{pack('Plugin Suite 1.1','Fifteen plugins and the APEX Pro app. The best place to start.','suite','Download the plugins','289 MB zip. <a href="plugins#download">More packs</a>')}</div>
 <p class="warn">Windows shows a blue warning because the installers aren't digitally signed. If you got yours from this page, click <b>More info</b>, then <b>Run anyway</b>.</p></div></section>
 <section class="about"><div class="w"><h2>Big Mark, from Manchester</h2><div><p>I'm a DJ, songwriter and producer, and I don't stick to one style. Candilix is the software I make along the way, and I share it free.</p><div class="row"><a class="btn" href="about">More about me</a><a class="btn line" href="mailto:DJ_Candilix@outlook.com">Email me</a></div></div></div></section>{terms}'''
 (S/'index.html').write_text(page('','Candilix: free music software for Windows','A free DAW similar to FL Studio, 31 plugins and DJ software for Windows, made in Manchester by DJ Candilix AKA Big Mark.',home,('film.js','downloads.js'),('ai','st','dj','pl'),'home'))
 def feat(img,w,h,alt,t,*p): return f'<li><div class="cap"><img src="assets/dj/{img}.webp" width="{w}" height="{h}" alt="{alt}" loading="lazy"></div><h3>{t}</h3>'+''.join(f'<p>{x}</p>' for x in p)+'</li>'
 from PIL import Image
 def f2(img,alt,t,*p): w,h=Image.open(S/f'assets/dj/{img}.webp').size; x=feat(img,w,h,alt,t,*p); return x.replace('<li>','<li id="screen">',1) if img=='second' else x
-dj=f'''<section class="w head"><h1>Candilix DJ</h1><p>Free DJ software for Windows. Music, video and karaoke, from the first song to the last dance.</p><div class="row" style="margin-top:26px">{DJBTN}<a class="btn line" href="manual">Read the manual</a></div><p class="fine">Version 1.1.1, 129 MB, for 64-bit Windows 10 and 11.</p></section>
+dj=f'''<section class="w head"><h1>Candilix DJ</h1><p>Free DJ software for Windows. Music, video and karaoke, from the first song to the last dance.</p><div class="row" style="margin-top:26px">{DJBTN}<a class="btn line" href="manual">Read the manual</a></div><p class="fine">Version 1.1.2, 129 MB, for 64-bit Windows 10 and 11.</p></section>
 <section class="w"><img class="wide" src="assets/dj/clean.webp" width="1600" height="900" alt="The Candilix DJ screen: waveforms, two decks, a mixer, folders, a kaleidoscope and the next song list"></section>
 <section class="w list"><h2>What it does for you</h2><ul class="grid two">
 {f2('next2','The Next Song list with match, tempo, key and reason','Picks the next song','It checks your whole collection against the song that is playing and lists the best matches by tempo and key, with the reason for each.')}
@@ -67,7 +67,7 @@ grids=grids.replace('</section>',extra+'</section>')
 info=re.search(r'<section class="info">.*?</section>',plug,re.S).group(0)
 sha={l.split()[1]:l.split()[0] for l in open('/tmp/sha.txt')}
 det=re.search(r'<details>.*?</details>',info,re.S).group(0)
-newdet=re.sub(r'<p>Many of these.*?</p>',f'<p>Many of these plugins are open source, under the GNU GPL or AGPL. '+(f'<a href="{REL}Candilix-Plugins-Source-Code-3.zip">Download the source code</a> (103 MB zip).' if LIVE else 'The source code will be here with the downloads.')+f'</p>',det,count=1,flags=re.S)
+newdet=re.sub(r'<p>Many of these.*?</p>',f'<p>Many of these plugins are open source, under the GNU GPL or AGPL. '+(f'<a href="{REL}Candilix-Plugins-Source-Code-4.zip">Download the source code</a> (103 MB zip).' if LIVE else 'The source code will be here with the downloads.')+f'</p>',det,count=1,flags=re.S)
 newdet=re.sub(r'(<p>[^<]*(<b>)?SHA-256.*)</details>',''.join(f'<p>SHA-256, {n}:<br><code>{h}</code></p>' for n,h in sha.items() if n.endswith('.zip') and 'Source' not in n)+'</details>',newdet,flags=re.S)
 newdet=newdet.replace('Full credits are in the manual.','Full credits for every plugin are in the manual.')
 info=info.replace(det,newdet)
@@ -75,7 +75,7 @@ pl=f'''<section class="w head"><h1>Thirty-one plugins. All free.</h1><p>Made for
 <section class="get" id="download"><div class="w"><h2>Get them</h2><div class="packs">
 {pack('Plugin Suite 1.1','Fifteen plugins and the APEX Pro app. Install this first.','suite','Download the suite','289 MB zip')}
 {pack('AI Pack 1.1','Adds DnB, Reggae and Stems, and updates APEX Pro, Rack, Talkbox 3 and VoxSong. Its AI button lets you describe a sound in words.','pack','Download the AI Pack','209 MB zip')}
-{pack('Studio Pack 1.4.1','Eight more plugins for drums, bass, strings and mastering, and the newest APEX Pro, now with its own piano roll. Install it after the other two.','studio','Download the Studio Pack','38 MB zip')}
+{pack('Studio Pack 1.4.2','Eight more plugins for drums, bass, strings and mastering, and the newest APEX Pro, now with its own piano roll. Install it after the other two.','studio','Download the Studio Pack','38 MB zip')}
 {pack('Chord Studio 1.2','Writes chords, bass lines and rhythms in eleven styles, then drags them into the Candilix DAW or FL Studio. Works without the other packs.','chord','Download Chord Studio','238 MB zip. <a href="try">Try its chords here</a>')}
 {pack('FM Pro 1.1','A six-operator FM synth. Works on its own.','fm','Download FM Pro','4 MB zip')}
 {pack('Session 1.2','Over 250 sounds: real pianos, strings, harps, saxes and drum kits, plus 19 beat kits from 808 to UK Garage. It comes in three parts. Install them in order.','session','Download part 1','286 MB, 167 MB and 196 MB zips','<button class="btn line second" type="button" data-get="session2">Download part 2</button><button class="btn line second" type="button" data-get="session3">Download part 3</button>')}
@@ -119,8 +119,8 @@ p=pathlib.Path('/home/claude/manual/site/404.html').read_text(); p=re.sub(r'<div
 js=(W/'downloads.js').read_text().split('\n')
 (S/'downloads.js').write_text(f'''// The plugin downloads: one place for names and addresses.
 const FILES = "{REL}";
-const LINKS = {{ suite: "Candilix-Plugin-Suite-1.1.zip", pack: "Candilix-AI-Pack-1.1.zip", studio: "Candilix-Studio-Pack-1.4.1.zip", chord: "Candilix-Chord-Studio-1.2.zip", fm: "Candilix-FM-Pro-1.1.zip", session: "Candilix-Session-1.0.zip", session2: "Candilix-Session-1.1-Update.zip", session3: "Candilix-Session-1.2-Update.zip" }};
-const NAMES = {{ suite: "Candilix Plugin Suite 1.1, 289 MB", pack: "Candilix AI Pack 1.1, 209 MB", studio: "Candilix Studio Pack 1.4.1, 38 MB", chord: "Candilix Chord Studio 1.2, 238 MB", fm: "Candilix FM Pro 1.1, 4 MB", session: "Candilix Session, part 1, 286 MB", session2: "Candilix Session, part 2, 167 MB", session3: "Candilix Session, part 3, 196 MB" }};
+const LINKS = {{ suite: "Candilix-Plugin-Suite-1.1.zip", pack: "Candilix-AI-Pack-1.1.zip", studio: "Candilix-Studio-Pack-1.4.2.zip", chord: "Candilix-Chord-Studio-1.2.zip", fm: "Candilix-FM-Pro-1.1.zip", session: "Candilix-Session-1.0.zip", session2: "Candilix-Session-1.1-Update.zip", session3: "Candilix-Session-1.2-Update.zip" }};
+const NAMES = {{ suite: "Candilix Plugin Suite 1.1, 289 MB", pack: "Candilix AI Pack 1.1, 209 MB", studio: "Candilix Studio Pack 1.4.2, 38 MB", chord: "Candilix Chord Studio 1.2, 238 MB", fm: "Candilix FM Pro 1.1, 4 MB", session: "Candilix Session, part 1, 286 MB", session2: "Candilix Session, part 2, 167 MB", session3: "Candilix Session, part 3, 196 MB" }};
 '''+re.sub(r'\bbox\b','dlg','\n'.join(l for l in js if l.startswith(('const box','document.querySelectorAll("[data-get','ok.onchange','go.onclick'))))+'\n')
 (S/'film.js').write_text('''// The links ride along with the scenes: this repeats the film camera's own path.
 const v = document.getElementById("film"), rooms = [...document.querySelectorAll(".room")], pause = document.getElementById("pause"), sound = document.getElementById("sound"), song = document.getElementById("song"), box = v.parentElement;
@@ -237,12 +237,12 @@ def app(name,cat,url,desc,ver,feat,down=None):
 U='https://candilix.co.uk/'
 LD={
 'index':[{'@type':'WebSite','name':'Candilix','url':U},{'@type':'Organization','name':'Candilix','url':U,'logo':U+'assets/logo.png','slogan':'Genres Bow to No One','email':'DJ_Candilix@outlook.com'}],
-'studio':[app('Candilix Studio','MultimediaApplication',U+'studio',SEO['studio'][1],'0.1',['Step sequencer','Piano roll','Arranger','Mixer','VST3, VST2 and CLAP plugin support'],REL+'Candilix.Studio.Setup.msi')],
-'dj':[app('Candilix DJ','MultimediaApplication',U+'dj',SEO['dj'][1],'1.1.1',['Music, video and karaoke','Automix','Next song suggestions by tempo and key','Second screen','160 DJ controller layouts'],REL+'Candilix.DJ.1.1.1.Setup.msi')],
+'studio':[app('Candilix Studio','MultimediaApplication',U+'studio',SEO['studio'][1],'0.1',['Step sequencer','Piano roll','Arranger','Mixer','VST3, VST2 and CLAP plugin support'],REL+'Candilix.Studio.0.1.1.Setup.msi')],
+'dj':[app('Candilix DJ','MultimediaApplication',U+'dj',SEO['dj'][1],'1.1.2',['Music, video and karaoke','Automix','Next song suggestions by tempo and key','Second screen','160 DJ controller layouts'],REL+'Candilix.DJ.1.1.2.Setup.msi')],
 'plugins':[app(n,'MultimediaApplication',U+'plugins',d,v,f) for n,v,d,f in (
  ('Candilix Plugin Suite','1.1','Fifteen free VST3 plugins and the APEX Pro synth app.',['Synths','Sampler','Talkbox','VoxSong singing plugin']),
  ('Candilix AI Pack','1.1','Free VST3 plugins for drum and bass and reggae, with a stem splitter.',['Stem splitter','DnB Bass and Keys','Reggae Bass and Keys']),
- ('Candilix Studio Pack','1.4.1','Free VST3 drums, acid bass, strings, EQ, dub echo and mastering, with APEX Pro.',['Drum machine','Acid bass','Mastering','Piano roll in APEX Pro']),
+ ('Candilix Studio Pack','1.4.2','Free VST3 drums, acid bass, strings, EQ, dub echo and mastering, with APEX Pro.',['Drum machine','Acid bass','Mastering','Piano roll in APEX Pro']),
  ('Candilix Chord Studio','1.2','A free chord generator plugin that writes chords, bass lines and rhythms.',['Chord generator','Over 300 progressions','MIDI drag and drop']),
  ('Candilix FM Pro','1.1','A free six-operator FM synth plugin.',['FM synth','Opens .syx banks']),
  ('Candilix Session','1.2','Free recorded instruments, drum kits and beat kits, and an SFZ player.',['Pianos and strings','Drum kits','808 and 909 kits','SFZ player']))]}
@@ -263,6 +263,6 @@ sm=S/'sitemap.xml'; sm.write_text(re.sub(r'(</loc>)(?:<lastmod>.*?</lastmod>)?',
 # ---- the list the apps read to see if there is a newer version. Change a number only once its download is live. ----
 (S/'versions.json').write_text(json.dumps({
  'about':'Latest Candilix versions. Candilix DJ, Candilix Studio and APEX Pro read this file.',
- 'studio':{'version':'0.1.0','new':''},
- 'dj':{'version':'1.1.1','new':''},
- 'apex':{'version':'2.4.1','new':''}},indent=1,ensure_ascii=False)+'\n')
+ 'studio':{'version':'0.1.1','new':''},
+ 'dj':{'version':'1.1.2','new':''},
+ 'apex':{'version':'2.4.2','new':''}},indent=1,ensure_ascii=False)+'\n')
