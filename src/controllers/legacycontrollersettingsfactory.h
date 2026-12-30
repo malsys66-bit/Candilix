@@ -1,6 +1,7 @@
 #pragma once
 
 #include <QDomElement>
+#include <memory>
 
 #include "controllers/legacycontrollersettingsfactory.h"
 

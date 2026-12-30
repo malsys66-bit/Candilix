@@ -210,7 +210,7 @@ void BrowseTableModel::setPath(mixxx::FileAccess path) {
         m_currentDirectory = path.info().location();
         m_pBrowseThread->executePopulation(std::move(path), this);
     } else {
-        m_currentDirectory = {};
+        m_currentDirectory = QString();
         m_pBrowseThread->executePopulation({}, this);
     }
 }

@@ -1916,6 +1916,10 @@ if(WIN32)
     set(CMAKE_INSTALL_DEBUG_LIBRARIES true)
     set(CMAKE_INSTALL_DEBUG_LIBRARIES_ONLY true)
   endif()
+  if(NOT QT6)
+    # Windows 7 does not come with the Universal C Runtime
+    set(CMAKE_INSTALL_UCRT_LIBRARIES true)
+  endif()
   include(InstallRequiredSystemLibraries)
 endif()
 

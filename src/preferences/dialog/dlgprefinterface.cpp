@@ -85,14 +85,14 @@ DlgPrefInterface::DlgPrefInterface(
 
     QStringList fileNames = translationsDir.entryList(QStringList("mixxx_*.qm"));
     // Add source language as a fake value
-    DEBUG_ASSERT(!fileNames.contains(QStringLiteral("mixxx_en_US.qm")));
+    DEBUG_ASSERT(!fileNames.contains(QLatin1String("mixxx_en_US.qm")));
     fileNames.push_back(QStringLiteral("mixxx_en_US.qm"));
 
     for (const auto& fileName : std::as_const(fileNames)) {
         // Extract locale name from file name
         QString localeName = fileName;
         // Strip prefix
-        DEBUG_ASSERT(localeName.startsWith(QStringLiteral("mixxx_")));
+        DEBUG_ASSERT(localeName.startsWith(QLatin1String("mixxx_")));
         localeName.remove(0, QStringLiteral("mixxx_").length());
         // Strip file extension
         localeName.truncate(localeName.lastIndexOf('.'));

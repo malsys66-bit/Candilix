@@ -150,7 +150,11 @@ class RgbColor {
     // that no value is available at all, this is a valid (typed) null that
     // also matches NULL values read from the database.
     static inline const QVariant kNoColorVariant =
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
             QVariant(QMetaType::fromType<code_t>());
+#else
+            QVariant(static_cast<QVariant::Type>(qMetaTypeId<code_t>()));
+#endif
 
     static QVariant toQVariant(
             optional_t optional,

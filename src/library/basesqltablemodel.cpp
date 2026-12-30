@@ -873,7 +873,7 @@ void BaseSqlTableModel::removeTrackRows(const QSet<TrackId>& trackIdsToRemove) {
     TrackId2Rows trackIdToRows;
     TrackPos2Row trackPosToRows; // remains empty
 
-    QMutableListIterator<RowInfo> it(rowInfos);
+    QMutableVectorIterator<RowInfo> it(rowInfos);
     while (it.hasNext()) {
         const RowInfo& rowInfo = it.next();
         if (trackIdsToRemove.contains(rowInfo.trackId)) {

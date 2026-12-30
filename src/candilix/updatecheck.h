@@ -21,7 +21,7 @@ struct UpdateAnswer {
 
 /// Reads what the list of versions says about Candilix DJ. Anything that isn't
 /// a plain version number is refused.
-UpdateAnswer readUpdateList(const QByteArray& text);
+UpdateAnswer readUpdateList(const QByteArray& text, const QString& program = QStringLiteral("dj"));
 bool isNewerVersion(const QString& version, const QString& mine);
 
 /// Tells people when there is a newer Candilix DJ on candilix.co.uk. It reads

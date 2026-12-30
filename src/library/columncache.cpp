@@ -264,7 +264,7 @@ void ColumnCache::slotSetKeySortOrder(double notationValue) {
             KeyUtils::keyNotationFromNumericValue(notationValue);
     // The placeholder %1 will be replaced by the "key" column. The actual
     // key code needed for sorting is stored in the column "key_id".
-    DEBUG_ASSERT(LIBRARYTABLE_KEY_ID == LIBRARYTABLE_KEY + QStringLiteral("_id"));
+    DEBUG_ASSERT(LIBRARYTABLE_KEY_ID == LIBRARYTABLE_KEY + QLatin1String("_id"));
     QString keySortSQL = QStringLiteral("CASE %1_id WHEN NULL THEN 0");
     for (int i = 0; i <= 24; ++i) {
         const auto sortOrder = KeyUtils::keyToCircleOfFifthsOrder(

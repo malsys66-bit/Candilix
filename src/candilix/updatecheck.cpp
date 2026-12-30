@@ -36,10 +36,10 @@ constexpr qint64 kLargestList = 65536;
 
 } // namespace
 
-UpdateAnswer readUpdateList(const QByteArray& text) {
+UpdateAnswer readUpdateList(const QByteArray& text, const QString& program) {
     static const QRegularExpression kVersion(QStringLiteral("\\A[0-9]{1,5}(\\.[0-9]{1,5}){1,3}\\z"));
     UpdateAnswer answer;
-    const QJsonObject entry = QJsonDocument::fromJson(text).object().value(QStringLiteral("dj")).toObject();
+    const QJsonObject entry = QJsonDocument::fromJson(text).object().value(program).toObject();
     const QString version = entry.value(QStringLiteral("version")).toString();
     if (!kVersion.match(version).hasMatch()) {
         return answer;
@@ -107,7 +107,19 @@ void UpdateCheck::check() {
             answered(UpdateAnswer());
             return;
         }
-        answered(readUpdateList(pReply->read(kLargestList)));
+        const QByteArray list = pReply->read(kLargestList);
+#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+        // The normal program needs Windows 10, so the Windows 7 edition is only
+        // offered versions made for Windows 7. No entry means that this is the newest.
+        UpdateAnswer answer = readUpdateList(list, QStringLiteral("dj7"));
+        if (!answer.ok && readUpdateList(list).ok) {
+            answer.ok = true;
+            answer.version = QStringLiteral(CANDILIX_VERSION);
+        }
+        answered(answer);
+#else
+        answered(readUpdateList(list));
+#endif
     });
 }
 

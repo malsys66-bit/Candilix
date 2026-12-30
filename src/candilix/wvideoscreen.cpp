@@ -14,7 +14,7 @@ using candilix::VideoEngine;
 
 namespace {
 QString describe(const QScreen* pScreen) {
-    const int number = static_cast<int>(QGuiApplication::screens().indexOf(pScreen)) + 1;
+    const int number = static_cast<int>(QGuiApplication::screens().indexOf(const_cast<QScreen*>(pScreen))) + 1;
     const QSize size = pScreen->size() * pScreen->devicePixelRatio();
     return QObject::tr("Display %1 (%2 x %3)").arg(number).arg(size.width()).arg(size.height());
 }
@@ -111,7 +111,7 @@ WVideoDisplayMenu::WVideoDisplayMenu(QWidget* pParent)
 void WVideoDisplayMenu::slotUpdateText() {
     const auto* pEngine = VideoEngine::instance();
     const QScreen* pScreen = pEngine ? pEngine->outputScreen() : nullptr;
-    setText(pScreen ? tr("Display %1").arg(QGuiApplication::screens().indexOf(pScreen) + 1)
+    setText(pScreen ? tr("Display %1").arg(QGuiApplication::screens().indexOf(const_cast<QScreen*>(pScreen)) + 1)
                     : tr("One display"));
     setToolTip(pScreen ? describe(pScreen) : QString());
 }
