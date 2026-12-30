@@ -1,0 +1,15 @@
+{
+ "about": "Latest Candilix versions. Candilix DJ, Candilix Studio and APEX Pro read this file.",
+ "studio": {
+  "version": "0.1.0",
+  "new": ""
+ },
+ "dj": {
+  "version": "1.1.1",
+  "new": ""
+ },
+ "apex": {
+  "version": "2.4.1",
+  "new": ""
+ }
+}

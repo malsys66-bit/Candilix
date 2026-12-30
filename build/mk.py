@@ -259,3 +259,10 @@ for k,(t,d,w) in SEO.items():
 c=S/'style.css'; t=c.read_text()
 if '.faq{' not in t: c.write_text(t+'\n.info.faq{background:none}.info.faq+.info{background:var(--panel)}\n')
 sm=S/'sitemap.xml'; sm.write_text(re.sub(r'(</loc>)(?:<lastmod>.*?</lastmod>)?',r'\1<lastmod>'+datetime.date.today().isoformat()+'</lastmod>',sm.read_text()))
+
+# ---- the list the apps read to see if there is a newer version. Change a number only once its download is live. ----
+(S/'versions.json').write_text(json.dumps({
+ 'about':'Latest Candilix versions. Candilix DJ, Candilix Studio and APEX Pro read this file.',
+ 'studio':{'version':'0.1.0','new':''},
+ 'dj':{'version':'1.1.1','new':''},
+ 'apex':{'version':'2.4.1','new':''}},indent=1,ensure_ascii=False)+'\n')
