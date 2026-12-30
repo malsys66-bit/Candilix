@@ -68,6 +68,18 @@ $report = "$settings/freeze.txt"
 for ($i = 0; $i -lt 30 -and -not ((Test-Path $report) -and (Select-String -Path $report -Pattern "Responding again" -Quiet)); $i++) { Start-Sleep 1 }
 if (Test-Path $report) { & "$PSScriptRoot/freeze_symbols.ps1" $report } else { throw "No report about the frozen window" }
 
+# A second picture, with both decks playing
+if (-not $p.HasExited) {
+    [void][Win]::SetForegroundWindow($p.MainWindowHandle)
+    [Windows.Forms.SendKeys]::SendWait("d"); [Windows.Forms.SendKeys]::SendWait("l")
+    Start-Sleep 3
+    $graphics.CopyFromScreen($area.Location, [Drawing.Point]::Empty, $area.Size)
+    $jpeg = New-Object IO.MemoryStream
+    $bitmap.Save($jpeg, [Drawing.Imaging.ImageFormat]::Jpeg)
+    $text = [Convert]::ToBase64String($jpeg.ToArray())
+    for ($i = 0; $i -lt $text.Length; $i += 4000) { Write-Output ("PLAYING:" + $text.Substring($i, [Math]::Min(4000, $text.Length - $i))) }
+}
+
 $frozen = @(Select-String -Path $report -Pattern "not responded for 6 s").Count
 Write-Output "Times frozen: $frozen (1 is the test)"
 if ($frozen -ne 1) { throw "The window froze" }
@@ -76,7 +88,7 @@ $update = @(Select-String -Path $log -Pattern "Update check: (newest version is|
 if ($update.Count -eq 0) { Get-Content $log | Select-String "Update check"; throw "The list of versions was not read" }
 Write-Output $update[0].Line
 
-Get-Content $log | Select-String "Karaoke|Video|Skin|Warning|Critical" | ForEach-Object { $_.Line } | Select-Object -First 80
+Get-Content $log | Select-String "Karaoke|Video|Skin|Warning|Critical|OpenGL|ANGLE|WaveformWidgetFactory" | ForEach-Object { $_.Line } | Select-Object -First 80
 if ($p.HasExited) { throw "Candilix DJ closed by itself, code $($p.ExitCode)" }
 foreach ($need in "Shows karaoke lyrics from", "Shows video from") {
     if (-not (Select-String -Path $log -Pattern $need -Quiet)) { throw "Not in the log: $need" }

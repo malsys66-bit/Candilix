@@ -28,9 +28,13 @@ typename C::const_iterator constErase(C* pContainer, I begin, I end) {
 #if defined(QT_VERSION) && QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
     return make_const_iterator(*pContainer, pContainer->erase(begin, end));
 #else
+    // Measured first: begin() may make an own copy of shared contents, and the
+    // given iterators don't point into that copy
+    const auto from = std::distance(pContainer->cbegin(), begin);
+    const auto to = std::distance(pContainer->cbegin(), end);
+    const auto first = pContainer->begin();
     return make_const_iterator(*pContainer,
-            pContainer->erase(make_iterator(pContainer, begin),
-                    make_iterator(pContainer, end)));
+            pContainer->erase(std::next(first, from), std::next(first, to)));
 #endif
 }
 

@@ -57,21 +57,12 @@ jobs:
         working-directory: build
         run: cpack -G WIX -V
 
-      - name: Upload before checks
-        uses: actions/upload-artifact@v7.0.2
-        with:
-          name: unchecked
-          path: build/*.msi
-
       - name: Check for functions newer than Windows 7
         shell: pwsh
         run: |
           cmake --install build --prefix portable | Out-Null
-          python -m pip install --quiet pefile dnfile
-          $v = (Invoke-RestMethod https://api.nuget.org/v3-flatcontainer/microsoft.windows.sdk.win32metadata/index.json).versions[-1]
-          Invoke-WebRequest "https://api.nuget.org/v3-flatcontainer/microsoft.windows.sdk.win32metadata/$v/microsoft.windows.sdk.win32metadata.$v.nupkg" -OutFile meta.zip
-          Expand-Archive meta.zip meta
-          python tools/candilix/check_windows7.py portable (Get-ChildItem meta -Recurse -Filter *.winmd | Select-Object -First 1).FullName
+          python -m pip install --quiet pefile
+          python tools/candilix/check_windows7.py portable
 
       - name: Start check
         if: always()

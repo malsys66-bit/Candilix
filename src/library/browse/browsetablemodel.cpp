@@ -157,6 +157,8 @@ BrowseTableModel::BrowseTableModel(QObject* parent,
     // register the QList<T> as a metatype since we use QueuedConnection below
     qRegisterMetaType<QList<QList<QStandardItem*>>>(
             "QList< QList<QStandardItem*>>");
+    // Qt 5 looks for the name that the signal uses
+    qRegisterMetaType<BrowseTableItems>("BrowseTableItems");
     qRegisterMetaType<BrowseTableModel*>("BrowseTableModel*");
 
     m_pBrowseThread = BrowseThread::getInstanceRef();
