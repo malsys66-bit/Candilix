@@ -94,7 +94,9 @@ foreach ($need in "Shows karaoke lyrics from", "Shows video from") {
     if (-not (Select-String -Path $log -Pattern $need -Quiet)) { throw "Not in the log: $need" }
 }
 if (Select-String -Path $log -Pattern "No pictures in" -Quiet) { throw "The video could not be read" }
+# The test songs last 6 seconds. It asks before closing while one plays.
+Start-Sleep 8
 [void]$p.CloseMainWindow()
-if (-not $p.WaitForExit(20000)) { Write-Output "Still open after 20 seconds, stopping it"; Stop-Process $p }
+if (-not $p.WaitForExit(20000)) { Stop-Process $p; throw "Still open after 20 seconds: $(Title)" }
 else { Write-Output "Closed with code $($p.ExitCode)" }
 exit 0

@@ -1919,6 +1919,11 @@ if(WIN32)
   if(NOT QT6)
     # Windows 7 does not come with the Universal C Runtime
     set(CMAKE_INSTALL_UCRT_LIBRARIES true)
+    # Nor, without updates, with the shader compiler that ANGLE looks for
+    find_file(D3DCOMPILER_DLL d3dcompiler_47.dll
+      PATHS "$ENV{WindowsSdkDir}/Redist/D3D/x64" "C:/Program Files (x86)/Windows Kits/10/Redist/D3D/x64"
+      NO_DEFAULT_PATH REQUIRED)
+    install(FILES "${D3DCOMPILER_DLL}" DESTINATION "${MIXXX_INSTALL_BINDIR}")
   endif()
   include(InstallRequiredSystemLibraries)
 endif()
