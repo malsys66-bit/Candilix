@@ -1,5 +1,5 @@
 import re,html,pathlib,subprocess,shutil
-W=pathlib.Path('/home/claude/brand/web'); S=pathlib.Path('site'); V='1.1.1'
+W=pathlib.Path('/home/claude/brand/web'); S=pathlib.Path('site'); V='1.1.2'
 A=S/'assets'
 for f in ('logo.png','bowlby-400.woff2','lato-400.woff2','lato-700.woff2'): shutil.copy(W/'assets'/f,A)
 shutil.copy(W/'style.css',S)
@@ -26,6 +26,9 @@ ch('install','Install and first start',
  h('What you need'),ul('64-bit Windows 10 or 11','A sound output. For checking songs in headphones before the audience hears them, you need a second output (see <a href="#headphones">Headphones</a>)','For pictures: a second screen, TV or projector'),
  h('Install'),ol('Close Candilix DJ if an older version is open.','Double-click the file called <b>Candilix DJ '+V+' Setup.msi</b>.','If Windows shows a blue warning, click <b>More info</b>, then <b>Run anyway</b>. It appears because the installer has no paid digital signature. Only do this with a file you got from Candilix.','Start Candilix DJ and choose your music folder when it asks.'),
  p('A new version replaces the old one. Your songs, playlists, cue points and settings are kept.'),
+ h('New versions','updates'),p('Candilix DJ tells you when there is a new version. It looks shortly after it starts, at most once a day. If music is already playing, the message waits until the next start, so it won\'t get in the way of a gig.'),
+ ul('<b>Download</b> opens candilix.co.uk in your browser. Nothing is installed until you do it yourself','<b>Skip this version</b> hides the message until there is an even newer one','To look yourself, choose <b>Help &gt; Check for Updates</b>. To stop the messages, untick <b>Help &gt; Tell Me About New Versions</b>'),
+ p('It reads a small list of version numbers kept on GitHub. It sends nothing about you or your music.'),
  h('Set up the sound','sound'),ol('Open <b>Options &gt; Preferences</b> and choose <b>Sound Hardware</b>.','Set <b>Sound API</b> to <b>Windows DirectSound</b>. It works with almost every sound card. If your DJ sound card or controller came with an ASIO driver and <b>ASIO</b> is in the list, try that for a faster response.','On the <b>Output</b> tab, set <b>Main</b> to your speakers, with <b>Channels 1 - 2</b>.','Click <b>Apply</b>, then play a song.'),
  tip('Hear clicks or dropouts? Raise <b>Audio Buffer</b> one step at a time until they stop. A bigger buffer is safer; a smaller one reacts faster.'),
  h('Add your songs','library'),ol('In the NEXT SONG panel, click <b>SCAN</b>.','Choose <b>Add another folder or drive</b> and pick where your songs are.','Leave the program open with no music playing. It works out the tempo and key of every song.'),
