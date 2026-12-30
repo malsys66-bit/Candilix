@@ -15,6 +15,7 @@ class DlgPreferences;
 class DlgKeywheel;
 class GuiTick;
 namespace candilix {
+class UpdateCheck;
 class VideoEngine;
 }
 class LaunchImage;
@@ -128,6 +129,7 @@ class MixxxMainWindow : public QMainWindow {
 
     std::shared_ptr<mixxx::CoreServices> m_pCoreServices;
     std::unique_ptr<candilix::VideoEngine> m_pVideoEngine;
+    std::unique_ptr<candilix::UpdateCheck> m_pUpdateCheck;
 
     QWidget* m_pCentralWidget;
     LaunchImage* m_pLaunchImage;

@@ -69,6 +69,7 @@ class WMainMenuBar : public QMenuBar {
 #endif
     void menubarAutoHideChanged(bool autohide);
     void showAbout();
+    void checkForUpdates();
     void showControllers();
     void showKeywheel(bool visible);
     void showPreferences();

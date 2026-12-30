@@ -683,6 +683,19 @@ void WMainMenuBar::initialize() {
     pHelpMenu->addAction(pHelpDonate);
     pHelpMenu->addSeparator();
 
+    // Newer versions of Candilix DJ
+    auto* pHelpUpdates = new QAction(tr("Check for &Updates"), this);
+    connect(pHelpUpdates, &QAction::triggered, this, &WMainMenuBar::checkForUpdates);
+    pHelpMenu->addAction(pHelpUpdates);
+    auto* pHelpTellUpdates = new QAction(tr("&Tell Me About New Versions"), this);
+    pHelpTellUpdates->setCheckable(true);
+    pHelpTellUpdates->setChecked(m_pConfig->getValue(ConfigKey("[Candilix]", "update_check"), true));
+    connect(pHelpTellUpdates, &QAction::toggled, this, [this](bool on) {
+        m_pConfig->setValue(ConfigKey("[Candilix]", "update_check"), on);
+    });
+    pHelpMenu->addAction(pHelpTellUpdates);
+    pHelpMenu->addSeparator();
+
     QString aboutTitle = tr("&About");
     QString aboutText = tr("About the application");
     auto* pHelpAboutApp = new QAction(aboutTitle, this);

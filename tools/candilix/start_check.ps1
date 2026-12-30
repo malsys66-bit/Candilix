@@ -33,6 +33,7 @@ show_menubar_hint 0
 explorer_path $($karaoke -replace '\\','/')
 "@ | Set-Content "$settings/mixxx.cfg"
 
+# The real list of versions, read from the internet
 $env:CANDILIX_TEST_FREEZE = "9"
 $p = Start-Process portable/CandilixDJ.exe -PassThru -ArgumentList "--log-flush-level","debug","--settings-path","`"$settings`"","`"$media\karaoke.zip`"","`"$media\video.mp4`""
 $log = "$settings/mixxx.log"
@@ -70,6 +71,10 @@ if (Test-Path $report) { & "$PSScriptRoot/freeze_symbols.ps1" $report } else { t
 $frozen = @(Select-String -Path $report -Pattern "not responded for 6 s").Count
 Write-Output "Times frozen: $frozen (1 is the test)"
 if ($frozen -ne 1) { throw "The window froze" }
+
+$update = @(Select-String -Path $log -Pattern "Update check: (newest version is|version .* is available)")
+if ($update.Count -eq 0) { Get-Content $log | Select-String "Update check"; throw "The list of versions was not read" }
+Write-Output $update[0].Line
 
 Get-Content $log | Select-String "Karaoke|Video|Skin|Warning|Critical" | ForEach-Object { $_.Line } | Select-Object -First 80
 if ($p.HasExited) { throw "Candilix DJ closed by itself, code $($p.ExitCode)" }

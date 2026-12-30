@@ -33,6 +33,7 @@
 #include "broadcast/broadcastmanager.h"
 #endif
 #include "candilix/controllerdialog.h"
+#include "candilix/updatecheck.h"
 #include "candilix/videoengine.h"
 #include "control/controlindicatortimer.h"
 #include "controllers/controller.h"
@@ -330,6 +331,8 @@ void MixxxMainWindow::initialize() {
 
     tryParseAndSetDefaultStyleSheet();
 
+    m_pUpdateCheck = std::make_unique<candilix::UpdateCheck>(
+            m_pCoreServices->getSettings(), this);
     m_pVideoEngine = std::make_unique<candilix::VideoEngine>(m_pCoreServices->getSettings());
 
     if (!loadConfiguredSkin()) {
@@ -436,6 +439,8 @@ void MixxxMainWindow::initialize() {
             this,
             &MixxxMainWindow::slotUpdateWindowTitle);
 
+    m_pUpdateCheck->start();
+
     // Start Auto DJ if the cmdline arg is passed.
     if (CmdlineArgs::Instance().getStartAutoDJ()) {
         qDebug("Enabling Auto DJ from CLI flag.");
@@ -485,6 +490,7 @@ MixxxMainWindow::~MixxxMainWindow() {
         qWarning() << "Central widget was not deleted by our sendPostedEvents trick.";
     }
 
+    m_pUpdateCheck.reset();
     m_pVideoEngine.reset();
 
     // Delete Controls created by skins
@@ -869,6 +875,11 @@ void MixxxMainWindow::connectMenuBar() {
             &WMainMenuBar::showAbout,
             this,
             &MixxxMainWindow::slotHelpAbout,
+            Qt::UniqueConnection);
+    connect(m_pMenuBar,
+            &WMainMenuBar::checkForUpdates,
+            m_pUpdateCheck.get(),
+            &candilix::UpdateCheck::checkNow,
             Qt::UniqueConnection);
 
     // Developer

@@ -1332,6 +1332,7 @@ add_library(mixxx-lib STATIC EXCLUDE_FROM_ALL
   src/candilix/messagedialog.cpp
   src/candilix/nextsong.cpp
   src/candilix/smartmix.cpp
+  src/candilix/updatecheck.cpp
   src/candilix/songkind.cpp
   src/candilix/videoengine.cpp
   src/candilix/videotransition.cpp
@@ -2280,6 +2281,7 @@ if(BUILD_TESTING)
     src/test/candilixfolders_test.cpp
     src/test/candilixsmartmix_test.cpp
     src/test/candilixsmoothposition_test.cpp
+    src/test/candilixupdatecheck_test.cpp
     src/test/nextsong_test.cpp
     src/test/mock_networkaccessmanager.cpp
     src/test/musicbrainzrecordingstasktest.cpp
@@ -4059,7 +4061,7 @@ configure_file("${CMAKE_CURRENT_SOURCE_DIR}/src/config.h.in" "${CMAKE_CURRENT_BI
 # Packaging
 set(CPACK_PACKAGE_NAME "Candilix DJ")
 set(CPACK_PACKAGE_VENDOR "DJ Candilix")
-set(CPACK_PACKAGE_VERSION "1.1.1")
+set(CPACK_PACKAGE_VERSION "1.1.2")
 # TODO: Split this into Maintainer field: core-team@mixxx.org for package issues
 # and Uploaders field for personal signing email per Debian Policy.
 # https://www.debian.org/doc/debian-policy/ch-binary.html#the-maintainer-of-a-package
