@@ -30,7 +30,7 @@
                 <ObjectName>ExplorerSplitter</ObjectName>
                 <Orientation>vertical</Orientation>
                 <SizePolicy>me,me</SizePolicy>
-                <SplitSizes>3,2</SplitSizes>
+                <SplitSizes>640,360</SplitSizes>
                 <SplitSizesConfigKey>[Candilix],explorer_splitsize</SplitSizesConfigKey>
                 <Collapsible>0,0</Collapsible>
                 <Children>
@@ -38,7 +38,7 @@
                     <ObjectName>ExplorerBox</ObjectName>
                     <Layout>vertical</Layout>
                     <SizePolicy>me,me</SizePolicy>
-                    <MinimumSize>180,150</MinimumSize>
+                    <MinimumSize>180,172</MinimumSize>
                     <Children>
                       <FileExplorer></FileExplorer>
                     </Children>
@@ -104,7 +104,7 @@
                             <ObjectName>SidebarBox</ObjectName>
                             <Layout>vertical</Layout>
                             <Children>
-                              <LibrarySidebar></LibrarySidebar>
+                              <LibrarySidebar><MinimumSize>30,30</MinimumSize></LibrarySidebar>
                             </Children>
                           </WidgetGroup>
                           <!--Cover Art-->

@@ -61,6 +61,7 @@ class WFileExplorer : public QWidget, public WBaseWidget {
     void slotAddingTracks(int done, int total, bool* pCancel);
 
   private:
+    void resizeEvent(QResizeEvent* pEvent) override;
     void emptyHiddenDecks();
     void openFolder(const QString& path, bool selectInTree = true);
     void startSearch();

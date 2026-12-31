@@ -1,5 +1,6 @@
 #include "library/tabledelegates/coverartdelegate.h"
 
+#include <QIcon>
 #include <QPainter>
 #include <QTableView>
 #include <algorithm>
@@ -168,6 +169,13 @@ void CoverArtDelegate::paintItem(
             painter->fillRect(option.rect, mixxx::RgbColor::toQColor(coverInfo.color));
         } else {
             paintItemBackground(painter, option, index);
+        }
+        if (!coverInfo.hasImage() && option.rect.height() >= 36) {
+            // A song without a picture gets the logo
+            const int size = std::min(option.rect.width(), option.rect.height()) - 6;
+            QRect logo(0, 0, size, size);
+            logo.moveCenter(option.rect.center());
+            m_pTableView->window()->windowIcon().paint(painter, logo);
         }
     }
 

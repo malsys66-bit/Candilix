@@ -41,6 +41,9 @@
 namespace {
 const ConfigKey kPathKey("[Candilix]", "explorer_path");
 constexpr int kMaxFound = 5000;
+// Without the folders there is still room for the songs
+constexpr int kLowest = 168;
+constexpr int kLowestWithFolders = 226;
 // Hours of music, and still added in a few seconds
 } // namespace
 
@@ -272,6 +275,11 @@ WFileExplorer::WFileExplorer(QWidget* pParent,
     m_pLists->addWidget(m_pFileView);
     m_pLists->addWidget(m_pFoundView);
     pSplitter->addWidget(m_pLists);
+    // The list of songs always has room for its header and some songs
+    m_pFolderView->setMinimumHeight(44);
+    m_pLists->setMinimumHeight(92);
+    setMinimumHeight(kLowest);
+    pSplitter->setSizes({200, 300});
     pSplitter->setStretchFactor(0, 2);
     pSplitter->setStretchFactor(1, 3);
     pLayout->addWidget(pSplitter, 1);
@@ -352,6 +360,14 @@ void WFileExplorer::addPlace(QMenu* pMenu, int location, const QString& name) {
             static_cast<QStandardPaths::StandardLocation>(location));
     if (!path.isEmpty()) {
         pMenu->addAction(name, this, [this, path] { openFolder(path); });
+    }
+}
+
+void WFileExplorer::resizeEvent(QResizeEvent* pEvent) {
+    QWidget::resizeEvent(pEvent);
+    const bool folders = height() >= kLowestWithFolders;
+    if (folders == m_pFolderView->isHidden()) {
+        m_pFolderView->setVisible(folders);
     }
 }
 

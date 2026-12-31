@@ -1,22 +1,27 @@
 #include "library/autodj/dlgautodj.h"
 
+#include <QHeaderView>
 #include <QKeyEvent>
 #include <QLineEdit>
 #include <QMessageBox>
 
 #include "controllers/keyboard/keyboardeventfilter.h"
+#include "library/dao/trackschema.h"
 #include "library/library.h"
 #include "library/playlisttablemodel.h"
 #include "moc_dlgautodj.cpp"
 #include "track/track.h"
 #include "util/assert.h"
 #include "util/duration.h"
+#include "util/math.h"
 #include "widget/wlibrary.h"
 #include "widget/wtracktableview.h"
 
 namespace {
 const char* kPreferenceGroupName = "[Auto DJ]";
 const char* kRepeatPlaylistPreference = "Requeue";
+// Large enough to recognise the picture of a song
+constexpr int kRowHeight = 44;
 } // anonymous namespace
 
 DlgAutoDJ::DlgAutoDJ(WLibrary* parent,
@@ -62,7 +67,10 @@ DlgAutoDJ::DlgAutoDJ(WLibrary* parent,
     connect(pLibrary,
             &Library::setTrackTableRowHeight,
             m_pTrackTableView,
-            &WTrackTableView::setTrackTableRowHeight);
+            [this](int rowHeight) {
+                m_pTrackTableView->setTrackTableRowHeight(math_max(rowHeight, kRowHeight));
+            });
+    m_pTrackTableView->setTrackTableRowHeight(kRowHeight);
     connect(pLibrary,
             &Library::setSelectedClick,
             m_pTrackTableView,
@@ -79,6 +87,19 @@ DlgAutoDJ::DlgAutoDJ(WLibrary* parent,
     // We do _NOT_ take ownership of this from AutoDJProcessor.
     m_pAutoDJTableModel = m_pAutoDJProcessor->getTableModel();
     m_pTrackTableView->loadTrackModel(m_pAutoDJTableModel);
+
+    // The picture of each song comes first in the list
+    auto* pHeader = m_pTrackTableView->horizontalHeader();
+    const int cover = m_pAutoDJTableModel->fieldIndex(LIBRARYTABLE_COVERART);
+    const ConfigKey coverShown("[Candilix]", "automix_covers_shown");
+    if (cover >= 0 && !m_pConfig->getValue(coverShown, false)) {
+        m_pConfig->setValue(coverShown, true);
+        pHeader->setSectionHidden(cover, false);
+        pHeader->moveSection(pHeader->visualIndex(cover), 0);
+    }
+    if (cover >= 0 && !pHeader->isSectionHidden(cover)) {
+        pHeader->resizeSection(cover, kRowHeight + 4);
+    }
 
     // Do not set this because it disables auto-scrolling
     //m_pTrackTableView->setDragDropMode(QAbstractItemView::InternalMove);
@@ -117,7 +138,8 @@ DlgAutoDJ::DlgAutoDJ(WLibrary* parent,
             "Adds a random track from track sources (crates) to the Automix queue.\n"
             "If no track sources are configured, the track is added from the library instead.");
     QString repeatBtnTooltip = tr(
-            "Repeat the playlist");
+            "On: played songs go back to the end of the list.\n"
+            "Off: played songs are removed from the list.");
     QString spinBoxTransitionTooltip = tr(
             "Determines the duration of the transition");
     QString labelTransitionTooltip = tr(
@@ -191,8 +213,15 @@ DlgAutoDJ::DlgAutoDJ(WLibrary* parent,
             &QPushButton::clicked,
             this,
             &DlgAutoDJ::slotRepeatPlaylistChanged);
-    if (m_bShowButtonText) {
-        pushButtonRepeatPlaylist->setText(tr("Repeat"));
+    // Always with its name: when it is on, played songs come back into the list
+    pushButtonRepeatPlaylist->setText(tr("Repeat"));
+    pushButtonRepeatPlaylist->setIcon(QIcon());
+    // It was easy to switch on by accident as long as it was only a picture
+    const ConfigKey repeatReset("[Candilix]", "automix_repeat_reset");
+    if (!m_pConfig->getValue(repeatReset, false)) {
+        m_pConfig->setValue(repeatReset, true);
+        m_pConfig->setValue(
+                ConfigKey(kPreferenceGroupName, kRepeatPlaylistPreference), 0);
     }
     bool repeatPlaylist = m_pConfig->getValue<bool>(
             ConfigKey(kPreferenceGroupName, kRepeatPlaylistPreference));
@@ -267,6 +296,9 @@ void DlgAutoDJ::fadeNowButton(bool) {
 }
 
 void DlgAutoDJ::toggleAutoDJButton(bool enable) {
+    if (enable) {
+        m_pAutoDJProcessor->useDecksOneAndTwo();
+    }
     m_pAutoDJProcessor->toggleAutoDJ(enable);
 }
 

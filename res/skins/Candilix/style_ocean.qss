@@ -3491,3 +3491,14 @@ WPushButton#DeckEject[pressed="true"] {
 #DeckLabel1, #DeckLabel2, #DeckLabel3, #DeckLabel4 {
   margin: 0px 4px 0px 1px;
 }
+
+/* Automix list: REPEAT is a word, so that nobody switches it on by accident */
+#LibraryFeatureControls QPushButton#pushButtonRepeatPlaylist:checked,
+#LibraryFeatureControls QPushButton#pushButtonRepeatPlaylist:!checked,
+QPushButton#pushButtonRepeatPlaylist:checked,
+QPushButton#pushButtonRepeatPlaylist:!checked {
+  image: none;
+  min-width: 58px;
+  max-width: 90px;
+  padding: 0px 4px;
+}

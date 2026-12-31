@@ -374,6 +374,13 @@ AutoDJProcessor::AutoDJError AutoDJProcessor::toggleAutoDJ(bool enable) {
         bool leftDeckPlaying = pLeftDeck->isPlaying();
         bool rightDeckPlaying = pRightDeck->isPlaying();
 
+        if (m_decks.size() > 2 && pLeftDeck->index < 2 && pRightDeck->index > 1 &&
+                m_decks[0]->isPlaying() && m_decks[1]->isPlaying()) {
+            // Both on the same side, so that they weren't moved
+            rightDeckPlaying = true;
+            leftDeckPlaying = true;
+        }
+
         if (leftDeckPlaying && rightDeckPlaying) {
             qDebug() << "One deck must be stopped before enabling Auto DJ mode";
             // Keep the current state.
@@ -591,7 +598,25 @@ AutoDJProcessor::AutoDJError AutoDJProcessor::toggleAutoDJ(bool enable) {
     return ADJ_OK;
 }
 
+void AutoDJProcessor::useDecksOneAndTwo() {
+    if (m_eState != ADJ_DISABLED || m_decks.size() < 2 ||
+            (m_decks[0]->isPlaying() && m_decks[1]->isPlaying())) {
+        return; // moving a playing deck could be heard
+    }
+    const ConfigKey left(m_decks[0]->group, QStringLiteral("orientation"));
+    const ConfigKey right(m_decks[1]->group, QStringLiteral("orientation"));
+    if (!m_decks[0]->isLeft()) {
+        ControlObject::set(left, EngineChannel::LEFT);
+    }
+    if (!m_decks[1]->isRight()) {
+        ControlObject::set(right, EngineChannel::RIGHT);
+    }
+}
+
 void AutoDJProcessor::controlEnableChangeRequest(double value) {
+    if (value > 0.0) {
+        useDecksOneAndTwo();
+    }
     toggleAutoDJ(value > 0.0);
 }
 

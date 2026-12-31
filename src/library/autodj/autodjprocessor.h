@@ -213,6 +213,10 @@ class AutoDJProcessor : public QObject {
     AutoDJError skipNext();
     void fadeNow();
     AutoDJError toggleAutoDJ(bool enable);
+    /// Automix always mixes between decks 1 and 2, even if one of them has been
+    /// put on the other side of the crossfader. Otherwise it would take deck 3
+    /// or 4 for the missing side.
+    void useDecksOneAndTwo();
 
   signals:
     void loadTrackToPlayer(TrackPointer pTrack, const QString& group, bool play);
