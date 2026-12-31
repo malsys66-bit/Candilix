@@ -9,6 +9,7 @@ def daw(t):
     for a,b in (('It runs inside FL Studio or on its own','It runs inside the Candilix DAW, FL Studio or on its own'),('The plugins are made for FL Studio. They may load','The plugins are made for the Candilix DAW and FL Studio. They may load')):
         assert a in t,a; t=t.replace(a,b)
     return t
+TUBE='<section class="tube noprint"><div class="w"><div><h2>More updates and music</h2><p>Subscribe to my YouTube channel, DJ Candilix, for the latest on the Candilix apps and plugins, and my own music.</p></div><a class="btn" href="https://www.youtube.com/channel/UCNGYlx14elXYjPKMHumppEQ?sub_confirmation=1" rel="noopener">Subscribe on YouTube</a></div></section>\n'
 def page(path,title,desc,main,js=(),notes=('dj',),cls=''):
     url='https://candilix.co.uk/'+path
     return f'''<!DOCTYPE html>
@@ -16,7 +17,7 @@ def page(path,title,desc,main,js=(),notes=('dj',),cls=''):
 <a class="skip" href="#main">Skip to the content</a>
 <header class="w top">{top(path)}</header>
 <main id="main">{main}</main>
-<footer><div class="w"><p>© 2026 DJ Candilix AKA Big Mark. <a href="mailto:DJ_Candilix@outlook.com">DJ_Candilix@outlook.com</a></p><p>This site sets no cookies of its own and has no trackers. Cloudflare, which protects it, checks that visitors are human and sets a security cookie to remember that. {' '.join(NOTE[n] for n in notes)}</p></div></footer>
+{TUBE}<footer><div class="w"><p>© 2026 DJ Candilix AKA Big Mark. <a href="mailto:DJ_Candilix@outlook.com">DJ_Candilix@outlook.com</a></p><p>This site sets no cookies of its own and has no trackers. Cloudflare, which protects it, checks that visitors are human and sets a security cookie to remember that. {' '.join(NOTE[n] for n in notes)}</p></div></footer>
 {''.join(f'<script src="{j}"></script>' for j in js)}
 </body></html>
 '''
@@ -49,6 +50,8 @@ def f2(img,alt,t,*p): w,h=Image.open(S/f'assets/dj/{img}.webp').size; x=feat(img
 dj=f'''<section class="w head"><h1>Candilix DJ</h1><p>Free DJ software for Windows. Music, video and karaoke, from the first song to the last dance.</p><div class="row" style="margin-top:26px">{DJBTN}<a class="btn line" href="manual">Read the manual</a></div><p class="fine">Version 1.1.4, 129 MB, for 64-bit Windows 10 and 11.</p></section>
 <section class="w"><img class="wide" src="assets/dj/clean.webp" width="1600" height="900" alt="The Candilix DJ screen: waveforms, two decks, a mixer, folders, a kaleidoscope and the next song list"></section>
 <section class="w list"><h2>What it does for you</h2><ul class="grid two">
+<li><div class="cap"><img src="assets/dj/autofade.webp" width="1000" height="563" alt="The mixer with the Auto Fade button on and the slider halfway between two decks" loading="lazy"></div><h3>Fades for you</h3><p>Press play on a deck and the slider moves across to it. The old song fades out and makes room for the next one. Take the slider yourself whenever you like.</p></li>
+<li><div class="cap"><img src="assets/dj/automix2.webp" width="1000" height="563" alt="The Automix list with a cover picture for each song" loading="lazy"></div><h3>Runs the night on its own</h3><p>Drag songs into Automix and it mixes them one after the other on decks 1 and 2, so you can take a break.</p></li>
 {f2('next2','The Next Song list with match, tempo, key and reason','Picks the next song','It checks your whole collection against the song that is playing and lists the best matches by tempo and key, with the reason for each.')}
 {f2('second','The second screen showing a kaleidoscope and the song title','Fills the big screen','Videos and karaoke words go to a second screen. When a song has no video, a kaleidoscope moves to the beat with the title underneath.')}
 {f2('msgdlg','The message window with party backgrounds','Says happy birthday','Type a message, choose a background for a birthday, wedding, engagement or venue, and show it between songs.')}
