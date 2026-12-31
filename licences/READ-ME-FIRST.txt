@@ -1,0 +1,22 @@
+CANDILIX EFFECTS 1.0
+29 free VST3 effects for Windows by Mark Lindley (Candilix).
+
+Free software under the GNU GPL version 3, including JUCE 8 (AGPL version 3). There is no warranty.
+If you pass these effects on, you must also offer the source code.
+
+Sound code by other people, used with thanks:
+  Airwindows (Chris Johnson), MIT: Tube2, ToTape6, LeadAmp, GrindAmp, MidAmp, BassAmp, Cabs
+  Freeverb3 (Teru Kamogashira), GPL, tuned as in Dragonfly Reverb (Michael Willis), GPL 3
+  libspecbleach (Luciano Dato), LGPL 2.1, with PFFFT (Julien Pommier), BSD style
+  RNNoise (Jean-Marc Valin, Mozilla, Amazon, Xiph), BSD
+  Signalsmith Stretch and Linear (Geraint Luff), MIT
+  DSPFilters (Vinnie Falco), MIT
+  DaisySP (Electrosmith), MIT
+  libebur128 (Jan Kokemuller), MIT
+  JUCE (Raw Material Software), AGPL 3; VST3 SDK (Steinberg)
+  Inter typeface (The Inter Project Authors), SIL Open Font Licence 1.1
+Changes made to these: Freeverb3 had old-style exception notes removed and three macros replaced. libspecbleach: AVX check disabled on Windows.
+Airwindows classes were wrapped in namespaces.
+
+VST is a registered trademark of Steinberg Media Technologies GmbH. None of the people or companies
+above make or endorse Candilix Effects. Not made or endorsed by Adobe.

@@ -1,0 +1,32 @@
+#pragma once
+#include "CandilixFx.h"
+#if FX_CHANMIX
+struct FX : FxBase {
+    static Info info() { return { "Channel Mixer", "Stereo", "Rebuild left and right from any blend of the two.", "Candilix" }; }
+    static vector<P> defs() { return { K ("ll", "From left", "%", -200, 200, 100, 0, "New left"), K ("lr", "From right", "%", -200, 200, 0, 0, "New left"), S ("il", "Flip", false, "New left"), K ("rl", "From left", "%", -200, 200, 0, 0, "New right"), K ("rr", "From right", "%", -200, 200, 100, 0, "New right"), S ("ir", "Flip", false, "New right") }; }
+    static vector<Preset> presets() { return { { "No change", {} }, { "Swap sides", { { "ll", 0.f }, { "lr", 100.f }, { "rl", 100.f }, { "rr", 0.f } } }, { "Mono", { { "ll", 50.f }, { "lr", 50.f }, { "rl", 50.f }, { "rr", 50.f } } }, { "Left to both", { { "rl", 100.f }, { "rr", 0.f } } }, { "Right to both", { { "ll", 0.f }, { "lr", 100.f } } }, { "Sides only", { { "ll", 50.f }, { "lr", -50.f }, { "rl", -50.f }, { "rr", 50.f } } } }; }
+    void process (float* L, float* R, int n) override { float a = p[2] > .5f ? -.01f : .01f, b = p[5] > .5f ? -.01f : .01f; for (int i = 0; i < n; ++i) { float l = L[i], r = R[i]; L[i] = a * (l * p[0] + r * p[1]); R[i] = b * (l * p[3] + r * p[4]); } } };
+#elif FX_EXPANDER
+struct FX : FxBase {
+    static Info info() { return { "Stereo Expander", "Stereo", "Widen or narrow a mix, and keep the bass in the middle.", "Candilix" }; }
+    static vector<P> defs() { return { K ("width", "Width", "%", 0, 300, 140, 0, "Width"), K ("centre", "Centre pan", "%", -100, 100, 0, 0, "Width"), K ("mono", "Mono below", "Hz", 20, 500, 110, 130, "Width"), K ("haas", "Widen mono", "%", 0, 100, 0, 0, "Width"), K ("out", "Output", "dB", -12, 12, 0, 0, "Width") }; }
+    static vector<Preset> presets() { return { { "Wider", {} }, { "Club safe", { { "width", 130.f }, { "mono", 160.f } } }, { "Very wide", { { "width", 220.f } } }, { "Narrow", { { "width", 50.f } } }, { "Stereo from mono", { { "width", 100.f }, { "haas", 60.f } } } }; }
+    Bq hp, hp2; Delay d; void prepare (double s) override { sr = s; hp.clear(); hp2.clear(); d.init ((int) (s * .03)); }
+    void process (float* L, float* R, int n) override { Bq t; t.set (Bq::HP, sr, p[2], .7071); for (auto* h : { &hp, &hp2 }) { auto a = h->z1, b = h->z2; *h = t; h->z1 = a; h->z2 = b; } float w = p[0] * .01f, g = gn (p[4]), c = p[1] * .01f; for (int i = 0; i < n; ++i) { float m = .5f * (L[i] + R[i]), s = .5f * (L[i] - R[i]); d.push (m); s = s * w + d.at ((float) sr * .0113f) * p[3] * .006f; if (p[2] > 21) s = hp2 (hp (s)); L[i] = g * (m * std::min (1.f, 1 - c) + s); R[i] = g * (m * std::min (1.f, 1 + c) - s); } } };
+#elif FX_CENTRE
+struct FX : FxBase {
+    static Info info() { return { "Centre Channel Extractor", "Stereo", "Lift out or turn down whatever sits in the middle, usually the lead vocal.", "Candilix" }; }
+    static vector<P> defs() { return { K ("c", "Centre level", "dB", -60, 12, -48, 0, "Levels"), K ("s", "Side level", "dB", -60, 12, 0, 0, "Levels"), K ("lo", "From", "Hz", 20, 1000, 120, 200, "Range"), K ("hi", "To", "Hz", 1000, 20000, 14000, 6000, "Range"), K ("disc", "Strictness", "%", 0, 100, 55, 0, "Range"), K ("smooth", "Smoothing", "%", 0, 100, 40, 0, "Range") }; }
+    static vector<Preset> presets() { return { { "Karaoke (vocal down)", {} }, { "Acapella (vocal only)", { { "c", 0.f }, { "s", -60.f }, { "disc", 70.f } } }, { "Vocal up 4 dB", { { "c", 4.f }, { "disc", 60.f } } }, { "Instrumental lift", { { "c", -6.f }, { "s", 3.f } } } }; }
+    Stft st; vector<float> g, pw[3]; vector<cplx> x; int latency() const override { return 4096; } double tail() const override { return .1; } void prepare (double s) override { sr = s; st.init (12); g.assign (2049, 1.f); for (auto& q : pw) q.assign (2049, 0.f); x.assign (2049, {}); }
+    void process (float* L, float* R, int n) override { float cg = p[0] < -59 ? 0 : gn (p[0]), sg = p[1] < -59 ? 0 : gn (p[1]), sm = .3f + .55f * p[5] * .01f, pwr = 1 + 7 * p[4] * .01f;
+        st.run (L, R, n, [&] (cplx* a, cplx* b, int m) { for (int k = 0; k < m; ++k) { float hz = float (k * sr / st.N), ea = std::norm (a[k]), eb = std::norm (b[k]); cplx ab = a[k] * std::conj (b[k]); pw[0][(size_t) k] = ea + .6f * pw[0][(size_t) k]; pw[1][(size_t) k] = eb + .6f * pw[1][(size_t) k]; x[(size_t) k] = ab + .6f * x[(size_t) k]; float sim = std::max (0.f, 2 * x[(size_t) k].real() / (pw[0][(size_t) k] + pw[1][(size_t) k] + 1e-12f)); float in = juce::jlimit (0.f, 1.f, 1 - std::abs (0.f)); (void) in; float w = hz >= p[2] && hz <= p[3] ? std::pow (sim, pwr) : 0.f; g[(size_t) k] = w + sm * (g[(size_t) k] - w); float c = g[(size_t) k]; cplx mid = .5f * (a[k] + b[k]) * c; cplx ra = a[k] - mid, rb = b[k] - mid; a[k] = mid * cg + ra * sg; b[k] = mid * cg + rb * sg; if (hz < p[2] && sg > cg) {} } }); } };
+#elif FX_LOUDNESS
+#include "ebur128.h"
+struct FX : FxBase {
+    static Info info() { return { "Loudness Meter", "Special", "Shows how loud your track is, against YouTube, Spotify and radio targets.", "libebur128 by Jan Kokemuller (MIT)" }; }
+    static vector<P> defs() { return { C ("target", "Target", "YouTube and Spotify -14|Apple Music -16|Broadcast -23|Club -9", 0, "Meter"), S ("reset", "Start again", false, "Meter") }; }
+    static vector<Preset> presets() { return { { "YouTube and Spotify", {} }, { "Broadcast", { { "target", 2.f } } } }; }
+    struct D { void operator() (ebur128_state* s) const { ebur128_destroy (&s); } }; std::unique_ptr<ebur128_state, D> e; bool was = false; int cnt = 0; void make() { e.reset (ebur128_init (2, (unsigned long) sr, EBUR128_MODE_I | EBUR128_MODE_S | EBUR128_MODE_LRA | EBUR128_MODE_TRUE_PEAK | EBUR128_MODE_HISTOGRAM)); for (int i = 0; i < 5; ++i) read[i] = -99; read[3] = 0; }
+    void prepare (double s) override { sr = s; make(); } void process (float* L, float* R, int n) override { bool rs = p[1] > .5f; if (rs && ! was) make(); was = rs; float t[128]; for (int i = 0; i < n; ++i) { t[i * 2] = L[i]; t[i * 2 + 1] = R[i]; } ebur128_add_frames_float (e.get(), t, (size_t) n); cnt += n; if (cnt > sr * .1) { cnt = 0; double v = 0, w = 0; ebur128_loudness_momentary (e.get(), &v); read[0] = (float) std::max (v, -99.0); ebur128_loudness_shortterm (e.get(), &v); read[1] = (float) std::max (v, -99.0); ebur128_loudness_global (e.get(), &v); read[2] = (float) std::max (v, -99.0); ebur128_loudness_range (e.get(), &v); read[3] = (float) v; ebur128_true_peak (e.get(), 0, &v); ebur128_true_peak (e.get(), 1, &w); read[4] = dB ((float) std::max (v, w)); } } };
+#endif

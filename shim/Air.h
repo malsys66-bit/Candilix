@@ -1,0 +1,9 @@
+#pragma once
+#include "audioeffectx.h"
+#include "air/Tube2.inc"
+#include "air/ToTape6.inc"
+#include "air/LeadAmp.inc"
+#include "air/GrindAmp.inc"
+#include "air/BassAmp.inc"
+#include "air/MidAmp.inc"
+#include "air/Cabs.inc"

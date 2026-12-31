@@ -1,0 +1,62 @@
+name: Candilix Effects Windows build
+on:
+  push:
+    branches: [effects]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: effects
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 180
+    steps:
+    - uses: actions/checkout@v6
+    - uses: ilammy/msvc-dev-cmd@v1
+    - name: Get JUCE
+      run: git clone -q --depth 1 --branch 8.0.15 https://github.com/juce-framework/JUCE third/JUCE
+    - uses: actions/cache/restore@v5
+      with: { path: .ccache, key: fx-, restore-keys: fx- }
+    - name: Compiler cache
+      shell: bash
+      run: |
+        choco install -y ccache
+        echo "CCACHE_DIR=$(cygpath -w "$PWD/.ccache")" >> $GITHUB_ENV
+        echo "CCACHE_MAXSIZE=1G" >> $GITHUB_ENV
+    - name: Build
+      shell: cmd
+      run: |
+        cmake -S . -B b -G Ninja -DCMAKE_BUILD_TYPE=Release -DFX_TESTS=OFF -DCMAKE_C_COMPILER=clang-cl -DCMAKE_CXX_COMPILER=clang-cl -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache || exit /b 1
+        cmake --build b --target pack -- -k 0 || exit /b 1
+    - uses: actions/cache/save@v5
+      if: always()
+      with: { path: .ccache, key: 'fx-${{ github.run_id }}' }
+    - name: Collect
+      shell: bash
+      run: |
+        mkdir -p stage/vst3 stage/docs/licences shots
+        find b -maxdepth 6 -name '*.vst3' -type d -path '*Release/VST3*' -exec cp -r {} stage/vst3/ \;
+        find stage -name '*.pdb' -o -name '*.lib' -o -name '*.exp' -o -name '*.ilk' | xargs -r rm -f
+        cp licences/* stage/docs/licences/
+        ls stage/vst3 | tee shots/list.txt; n=$(ls stage/vst3 | wc -l); echo "$n effects"; test $n = 29; du -sh stage
+    - name: Installer
+      shell: bash
+      run: |
+        python installer.py stage pack.wxs
+        "$WIX/bin/candle.exe" -nologo -arch x64 pack.wxs
+        "$WIX/bin/light.exe" -nologo -ext WixUIExtension -spdb -sw1076 pack.wixobj -o "Candilix-Effects-1.0.msi"
+        ls -la *.msi
+    - name: Keep installer
+      uses: actions/upload-artifact@v7
+      with: { name: Candilix-Effects-1.0, path: '*.msi', retention-days: 30 }
+    - name: Plugin checker
+      shell: bash
+      run: |
+        curl -sSL -o pv.zip https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_Windows.zip && powershell -NoProfile -Command "Expand-Archive pv.zip . -Force"
+        bad=0; for p in stage/vst3/*.vst3; do if ./pluginval.exe --strictness-level 8 --timeout-ms 120000 --validate "$(cygpath -w "$PWD/$p")" > "pv.txt" 2>&1; then echo "PASS $(basename "$p")"; else echo "FAIL $(basename "$p")"; grep -B2 -A2 "!!!" pv.txt | head -20; bad=1; fi; done | tee shots/pluginval.txt
+    - name: Keep test pictures
+      if: always()
+      uses: actions/upload-artifact@v7
+      with: { name: effects-test-pictures, path: shots, retention-days: 14 }
