@@ -613,6 +613,19 @@ void AutoDJProcessor::useDecksOneAndTwo() {
     }
 }
 
+void AutoDJProcessor::songStarted(const QString& group) {
+    for (const auto& pDeck : m_decks) {
+        if (pDeck->group == group) {
+            removeLoadedTrackFromTopOfQueue(*pDeck);
+        }
+    }
+}
+
+void AutoDJProcessor::replaceSong(const QString& group, bool withNext) {
+    // No song at all ejects the one that is there
+    emitLoadTrackToPlayer(withNext ? getNextTrackFromQueue() : TrackPointer(), group, false);
+}
+
 void AutoDJProcessor::controlEnableChangeRequest(double value) {
     if (value > 0.0) {
         useDecksOneAndTwo();

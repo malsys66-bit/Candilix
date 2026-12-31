@@ -25,23 +25,31 @@
                   <Template src="skins:Candilix/controls/button_2state.xml">
                     <SetVariable name="TooltipId">autodj_enable</SetVariable>
                     <SetVariable name="ObjectName">AutomixButton</SetVariable>
-                    <SetVariable name="Size">80me,26f</SetVariable>
+                    <SetVariable name="Size">84me,26f</SetVariable>
                     <SetVariable name="state_0_text">AUTOMIX</SetVariable>
                     <SetVariable name="state_1_text">AUTOMIX ON</SetVariable>
                     <SetVariable name="ConfigKey">[AutoDJ],enabled</SetVariable>
                   </Template>
+                  <Template src="skins:Candilix/controls/button_2state.xml">
+                    <SetVariable name="TooltipId">candilix_auto_fade</SetVariable>
+                    <SetVariable name="ObjectName">AutomixButton</SetVariable>
+                    <SetVariable name="Size">74f,26f</SetVariable>
+                    <SetVariable name="state_0_text">AUTO FADE</SetVariable>
+                    <SetVariable name="state_1_text">AUTO FADE</SetVariable>
+                    <SetVariable name="ConfigKey">[Candilix],auto_fade</SetVariable>
+                  </Template>
                   <PushButton>
                     <TooltipId></TooltipId>
                     <ObjectName>AutomixButton</ObjectName>
-                    <Size>46f,26f</Size>
+                    <Size>66f,26f</Size>
                     <NumberStates>1</NumberStates>
-                    <State><Number>0</Number><Text>FADE</Text><Alignment>center</Alignment></State>
+                    <State><Number>0</Number><Text>FADE NOW</Text><Alignment>center</Alignment></State>
                     <Connection><ConfigKey>[AutoDJ],fade_now</ConfigKey><ButtonState>LeftButton</ButtonState></Connection>
                   </PushButton>
                   <PushButton>
                     <TooltipId></TooltipId>
                     <ObjectName>AutomixButton</ObjectName>
-                    <Size>40f,26f</Size>
+                    <Size>36f,26f</Size>
                     <NumberStates>1</NumberStates>
                     <State><Number>0</Number><Text>SKIP</Text><Alignment>center</Alignment></State>
                     <Connection><ConfigKey>[AutoDJ],skip_next</ConfigKey><ButtonState>LeftButton</ButtonState></Connection>

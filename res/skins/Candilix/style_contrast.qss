@@ -3469,7 +3469,7 @@ WPushButton#DeckEject {
   font-weight: bold;
 }
 WPushButton#AutomixButton {
-  font-size: 13px;
+  font-size: 11px;
 }
 WPushButton#DeckEject {
   font-size: 11px;

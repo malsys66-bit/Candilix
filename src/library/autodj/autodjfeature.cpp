@@ -3,6 +3,7 @@
 #include <QMenu>
 #include <QtDebug>
 
+#include "candilix/autofade.h"
 #include "library/autodj/autodjprocessor.h"
 #include "library/autodj/dlgautodj.h"
 #include "library/dao/trackschema.h"
@@ -79,6 +80,7 @@ AutoDJFeature::AutoDJFeature(Library* pLibrary,
             Qt::QueuedConnection);
 
     m_playlistDao.setAutoDJProcessor(m_pAutoDJProcessor);
+    new candilix::AutoFade(m_pAutoDJProcessor, m_pAutoDJProcessor, pPlayerManager);
 
     // Create the "Crates" tree-item under the root item.
     std::unique_ptr<TreeItem> pRootItem = TreeItem::newRoot(this);

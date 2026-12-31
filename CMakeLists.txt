@@ -1323,6 +1323,7 @@ add_library(mixxx-lib STATIC EXCLUDE_FROM_ALL
   src/widget/wknob.cpp
   src/widget/wknobcomposed.cpp
   src/widget/wlabel.cpp
+  src/candilix/autofade.cpp
   src/candilix/controllerdialog.cpp
   src/candilix/controllermatch.cpp
   src/candilix/cdgdecoder.cpp

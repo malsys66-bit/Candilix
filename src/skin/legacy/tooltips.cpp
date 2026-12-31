@@ -265,6 +265,16 @@ void Tooltips::addStandardTooltips() {
             << tr("Toggle 4 Decks")
             << tr("Switches between showing 2 decks and 4 decks.");
 
+    add("autodj_enable")
+            << tr("Automix")
+            << tr("Plays the songs in the Automix list by itself, on decks 1 and 2.");
+
+    add("candilix_auto_fade")
+            << tr("Auto fade")
+            << tr("On: press play on a deck and the slider moves to it. The song on the "
+                  "other deck fades out and makes room for the next one from the Automix list.")
+            << tr("Off: you move the slider yourself. Moving it during a fade also takes over.");
+
     add("show_waveforms")
             << tr("Show/hide the scrolling waveforms");
 

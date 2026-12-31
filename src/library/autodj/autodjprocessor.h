@@ -217,6 +217,11 @@ class AutoDJProcessor : public QObject {
     /// put on the other side of the crossfader. Otherwise it would take deck 3
     /// or 4 for the missing side.
     void useDecksOneAndTwo();
+    /// For AutoFade, while Automix is off: the song on this deck has been
+    /// started, so it leaves the list if it is the first one in it
+    void songStarted(const QString& group);
+    /// Takes the song off a deck and loads the next one from the list, if any
+    void replaceSong(const QString& group, bool withNext);
 
   signals:
     void loadTrackToPlayer(TrackPointer pTrack, const QString& group, bool play);
