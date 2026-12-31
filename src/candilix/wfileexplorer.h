@@ -10,8 +10,10 @@
 #include "candilix/filesearch.h"
 #include "candilix/foldermodels.h"
 #include "preferences/usersettings.h"
+#include "util/parented_ptr.h"
 #include "widget/wbasewidget.h"
 
+class ControlProxy;
 class Library;
 class PlayerManager;
 class QLabel;
@@ -54,10 +56,12 @@ class WFileExplorer : public QWidget, public WBaseWidget {
   private slots:
     void slotOpen(const QModelIndex& index);
     void slotContextMenu(const QPoint& point);
-    void slotFillAutomix();
+    void slotAutomixEmpty();
+    void slotFourDecks(double value);
     void slotAddingTracks(int done, int total, bool* pCancel);
 
   private:
+    void emptyHiddenDecks();
     void openFolder(const QString& path, bool selectInTree = true);
     void startSearch();
     void stopSearch();
@@ -86,5 +90,6 @@ class WFileExplorer : public QWidget, public WBaseWidget {
     int m_scroll{0};
     bool m_opened{false}; // a folder was opened by the user
     QPointer<QProgressDialog> m_pAdding;
-    bool m_fillingAutomix{false};
+    bool m_askingAutomix = false;
+    parented_ptr<ControlProxy> m_pFourDecks;
 };

@@ -50,6 +50,9 @@ class SoundManager : public QObject {
     void clearAndQueryDevices();
     void queryDevices();
     void queryDevicesPortaudio();
+    /// Whether microphones, line in and ASIO drivers are looked at
+    bool looksForInputs() const;
+    inline static const ConfigKey kLookForInputsKey{"[Candilix]", "look_for_inputs"};
     void queryDevicesMixxx();
 
     // Opens all the devices chosen by the user in the preferences dialog, and

@@ -22,6 +22,7 @@
 #include <vector>
 
 #include "analyzer/analyzerscheduledtrack.h"
+#include "candilix/decks.h"
 #include "candilix/karaokefiles.h"
 #include "candilix/nextsong.h"
 #include "candilix/songkind.h"
@@ -673,7 +674,8 @@ void WNextSong::slotContextMenu(const QPoint& point) {
     const TrackId id(pItem->data(0, NextSongList::kIdRole));
     const QString path = pItem->data(0, NextSongList::kPathRole).toString();
     QMenu menu(this);
-    const int decks = static_cast<int>(ControlObject::get(ConfigKey("[App]", "num_decks")));
+    const int decks = candilix::visibleDecks(
+            static_cast<int>(ControlObject::get(ConfigKey("[App]", "num_decks"))));
     for (int deck = 1; deck <= decks; ++deck) {
         menu.addAction(tr("Load to Deck %1").arg(deck), this, [this, path, deck] {
             m_pPlayerManager->slotLoadToDeck(path, deck);

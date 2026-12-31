@@ -249,6 +249,16 @@
       </widget>
      </item>
      <item>
+      <widget class="QCheckBox" name="lookForInputsCheckBox">
+       <property name="text">
+        <string>Also look for microphones, line in, turntables and ASIO</string>
+       </property>
+       <property name="toolTip">
+        <string>Off: Candilix DJ only looks for speakers and headphones, and never touches a microphone. On: Windows may show that the microphone is in use.</string>
+       </property>
+      </widget>
+     </item>
+     <item>
       <spacer name="buttonsHSpacer">
        <property name="orientation">
         <enum>Qt::Horizontal</enum>

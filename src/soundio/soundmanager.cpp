@@ -2,6 +2,8 @@
 
 #include <portaudio.h>
 
+#include <QDir>
+#include <QFile>
 #include <QLibrary>
 #include <QThread>
 #include <QtGlobal>
@@ -257,6 +259,20 @@ void SoundManager::clearAndQueryDevices() {
     queryDevices();
 }
 
+bool SoundManager::looksForInputs() const {
+    // Looking for microphones and loading ASIO drivers can switch the microphone
+    // on, so it is only done if somebody has asked for it, or already uses one.
+    if (m_pConfig->getValue(kLookForInputsKey, false)) {
+        return true;
+    }
+    QFile file(QDir(m_pConfig->getSettingsPath()).filePath(SOUNDMANAGERCONFIG_FILENAME));
+    if (!file.open(QIODevice::ReadOnly)) {
+        return false;
+    }
+    const QByteArray saved = file.readAll();
+    return saved.contains("<input ") || saved.contains("api=\"ASIO\"");
+}
+
 void SoundManager::queryDevicesPortaudio() {
     PaError err = paNoError;
     if (!m_paInitialized) {
@@ -266,6 +282,7 @@ void SoundManager::queryDevicesPortaudio() {
 #ifdef Q_OS_IOS
         mixxx::initializeAVAudioSession();
 #endif
+        qputenv("CANDILIX_AUDIO_INPUTS", looksForInputs() ? "1" : "0");
         err = Pa_Initialize();
         m_paInitialized = true;
     }

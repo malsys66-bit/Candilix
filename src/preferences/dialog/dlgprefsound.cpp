@@ -193,6 +193,13 @@ DlgPrefSound::DlgPrefSound(QWidget* pParent,
             &DlgPrefSound::settingChanged);
 
     connect(queryButton, &QAbstractButton::clicked, this, &DlgPrefSound::queryClicked);
+    lookForInputsCheckBox->setChecked(m_pSoundManager->looksForInputs());
+    connect(lookForInputsCheckBox, &QCheckBox::clicked, this, [this](bool checked) {
+        m_pSettings->setValue(SoundManager::kLookForInputsKey, checked);
+        queryClicked();
+        // Stays on while a microphone is still in the settings
+        lookForInputsCheckBox->setChecked(m_pSoundManager->looksForInputs());
+    });
 
     connect(m_pSoundManager.get(),
             &SoundManager::outputRegistered,

@@ -2,7 +2,7 @@ name: Candilix DJ for Windows
 
 on:
   push:
-    branches: [candilix]
+    branches: [candilix, dj-next]
     tags: ["candilix-*"]
   workflow_dispatch:
 
@@ -35,6 +35,12 @@ jobs:
           BUILDENV_BASEPATH: C:\buildenv
           BUILDENV_RELEASE: TRUE
 
+      - name: Sound library that leaves the microphone alone
+        shell: pwsh
+        run: tools/candilix/portaudio/build.ps1 (Join-Path $env:BUILDENV_BASEPATH $env:BUILDENV_NAME)
+        env:
+          BUILDENV_BASEPATH: C:\buildenv
+
       - name: Configure
         shell: cmd
         run: >-
@@ -65,17 +71,17 @@ jobs:
 
       - uses: actions/upload-artifact@v7.0.2
         with:
-          name: Candilix DJ 1.1.2 installer
+          name: Candilix DJ 1.1.3 installer
           path: build/*.msi
 
       - uses: actions/upload-artifact@v7.0.2
         with:
-          name: Candilix DJ 1.1.2 no-install version
+          name: Candilix DJ 1.1.3 no-install version
           path: portable
 
       - uses: actions/upload-artifact@v7.0.2
         with:
-          name: Candilix DJ 1.1.2 symbols for freeze reports
+          name: Candilix DJ 1.1.3 symbols for freeze reports
           path: |
             build/**/CandilixDJ.pdb
             build/**/CandilixDJ.exe
@@ -83,6 +89,6 @@ jobs:
       - name: Publish release
         if: startsWith(github.ref, 'refs/tags/')
         shell: bash
-        run: gh release create "$GITHUB_REF_NAME" build/*.msi --title "Candilix DJ 1.1.2" --notes "Based on Mixxx 2.5.7. GNU GPL; the source is this repository."
+        run: gh release create "$GITHUB_REF_NAME" build/*.msi --title "Candilix DJ 1.1.3" --notes "Based on Mixxx 2.5.7. GNU GPL; the source is this repository."
         env:
           GH_TOKEN: ${{ github.token }}

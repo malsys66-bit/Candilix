@@ -1,11 +1,16 @@
 #include "mixer/playermanager.h"
 
+#include <QApplication>
+#include <QCursor>
+#include <QToolTip>
+
 #include <QFutureWatcher>
 #include <QtConcurrentRun>
 #include <QRegularExpression>
 
 #include "audio/types.h"
 #include "candilix/karaokefiles.h"
+#include "candilix/decks.h"
 #include "control/controlobject.h"
 #include "effects/effectsmanager.h"
 #include "engine/channels/enginedeck.h"
@@ -69,8 +74,11 @@ bool extractIntFromRegex(const QRegularExpression& regex, const QString& group, 
 /// Returns the first object from a list of `BaseTrackPlayer` instances where
 /// the corresponding `play` CO is set to 0.
 template<class T>
-T* findFirstStoppedPlayerInList(const QList<T*>& players) {
+T* findFirstStoppedPlayerInList(const QList<T*>& players, int count = -1) {
     for (T* pPlayer : players) {
+        if (count-- == 0) {
+            break;
+        }
         VERIFY_OR_DEBUG_ASSERT(pPlayer != nullptr) {
             continue;
         }
@@ -88,6 +96,13 @@ T* findFirstStoppedPlayerInList(const QList<T*>& players) {
 
     // There is no stopped player in the list.
     return nullptr;
+}
+
+void showNoFreeDeck() {
+    if (qobject_cast<QApplication*>(QCoreApplication::instance())) {
+        QToolTip::showText(QCursor::pos(),
+                QObject::tr("All decks are playing. Stop one, or drag the song onto a deck."));
+    }
 }
 
 inline QString getDefaultSamplerPath(UserSettingsPointer pConfig) {
@@ -714,9 +729,12 @@ void PlayerManager::slotLoadToSampler(const QString& location, int sampler) {
 
 void PlayerManager::slotLoadTrackIntoNextAvailableDeck(TrackPointer pTrack) {
     auto locker = lockMutex(&m_mutex);
-    BaseTrackPlayer* pDeck = findFirstStoppedPlayerInList(m_decks);
+    BaseTrackPlayer* pDeck = findFirstStoppedPlayerInList(
+            m_decks, candilix::visibleDecks(static_cast<int>(m_decks.size())));
     if (pDeck == nullptr) {
         qDebug() << "PlayerManager: No stopped deck found, not loading track!";
+        locker.unlock();
+        showNoFreeDeck();
         return;
     }
 
@@ -725,9 +743,12 @@ void PlayerManager::slotLoadTrackIntoNextAvailableDeck(TrackPointer pTrack) {
 
 void PlayerManager::slotLoadLocationIntoNextAvailableDeck(const QString& location, bool play) {
     auto locker = lockMutex(&m_mutex);
-    BaseTrackPlayer* pDeck = findFirstStoppedPlayerInList(m_decks);
+    BaseTrackPlayer* pDeck = findFirstStoppedPlayerInList(
+            m_decks, candilix::visibleDecks(static_cast<int>(m_decks.size())));
     if (pDeck == nullptr) {
         qDebug() << "PlayerManager: No stopped deck found, not loading track!";
+        locker.unlock();
+        showNoFreeDeck();
         return;
     }
 

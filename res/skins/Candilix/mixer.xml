@@ -17,6 +17,37 @@
             <SizePolicy>max,min</SizePolicy>
             <Layout>vertical</Layout>
             <Children>
+              <WidgetGroup>
+                <ObjectName>AutomixBox</ObjectName>
+                <Layout>horizontal</Layout>
+                <SizePolicy>me,f</SizePolicy>
+                <Children>
+                  <Template src="skins:Candilix/controls/button_2state.xml">
+                    <SetVariable name="TooltipId">autodj_enable</SetVariable>
+                    <SetVariable name="ObjectName">AutomixButton</SetVariable>
+                    <SetVariable name="Size">80me,26f</SetVariable>
+                    <SetVariable name="state_0_text">AUTOMIX</SetVariable>
+                    <SetVariable name="state_1_text">AUTOMIX ON</SetVariable>
+                    <SetVariable name="ConfigKey">[AutoDJ],enabled</SetVariable>
+                  </Template>
+                  <PushButton>
+                    <TooltipId></TooltipId>
+                    <ObjectName>AutomixButton</ObjectName>
+                    <Size>46f,26f</Size>
+                    <NumberStates>1</NumberStates>
+                    <State><Number>0</Number><Text>FADE</Text><Alignment>center</Alignment></State>
+                    <Connection><ConfigKey>[AutoDJ],fade_now</ConfigKey><ButtonState>LeftButton</ButtonState></Connection>
+                  </PushButton>
+                  <PushButton>
+                    <TooltipId></TooltipId>
+                    <ObjectName>AutomixButton</ObjectName>
+                    <Size>40f,26f</Size>
+                    <NumberStates>1</NumberStates>
+                    <State><Number>0</Number><Text>SKIP</Text><Alignment>center</Alignment></State>
+                    <Connection><ConfigKey>[AutoDJ],skip_next</ConfigKey><ButtonState>LeftButton</ButtonState></Connection>
+                  </PushButton>
+                </Children>
+              </WidgetGroup>
               <Template src="skins:Candilix/mixer/mixer_2decks.xml"/>
               <Template src="skins:Candilix/mixer/mixer_4decks.xml"/>
             </Children>

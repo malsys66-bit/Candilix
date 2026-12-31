@@ -15,6 +15,12 @@
         <Layout>horizontal</Layout>
         <SizePolicy>me,me</SizePolicy>
         <Children>
+          <Label>
+            <ObjectName>DeckNumber<Variable name="ChanNum"/></ObjectName>
+            <Size>20f,0me</Size>
+            <Text><Variable name="ChanNum"/></Text>
+            <Alignment>center</Alignment>
+          </Label>
           <Visual>
             <TooltipId>waveform_display</TooltipId>
             <Channel><Variable name="ChanNum"/></Channel>

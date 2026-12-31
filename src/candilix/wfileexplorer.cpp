@@ -24,24 +24,23 @@
 #include <QUrl>
 #include <QVBoxLayout>
 
+#include "candilix/decks.h"
 #include "candilix/filesearch.h"
 #include "control/controlobject.h"
+#include "control/controlproxy.h"
 #include "library/dao/playlistdao.h"
 #include "library/dao/trackdao.h"
 #include "library/library.h"
 #include "library/trackcollection.h"
 #include "library/trackcollectionmanager.h"
-#include "mixer/playerinfo.h"
 #include "mixer/playermanager.h"
 #include "moc_wfileexplorer.cpp"
-#include "track/track.h"
 #include "util/dnd.h"
 
 namespace {
 const ConfigKey kPathKey("[Candilix]", "explorer_path");
 constexpr int kMaxFound = 5000;
 // Hours of music, and still added in a few seconds
-constexpr int kMaxAutomix = 300;
 } // namespace
 
 QStringList FileTreeView::selectedPaths() const {
@@ -136,8 +135,15 @@ WFileExplorer::WFileExplorer(QWidget* pParent,
     connect(pLibrary,
             &Library::automixQueueEmpty,
             this,
-            &WFileExplorer::slotFillAutomix,
+            &WFileExplorer::slotAutomixEmpty,
             Qt::QueuedConnection);
+    if (ControlObject::exists(candilix::fourDecksKey())) {
+        m_pFourDecks = make_parented<ControlProxy>(candilix::fourDecksKey(), this);
+        // Later: the button must have finished its click
+        m_pFourDecks->connectValueChanged(this, [this](double value) {
+            QTimer::singleShot(0, this, [this, value] { slotFourDecks(value); });
+        });
+    }
 
     auto* pSearchBar = new QHBoxLayout();
     pSearchBar->setSpacing(2);
@@ -458,51 +464,70 @@ void WFileExplorer::addToPlaylist(const QStringList& paths, int playlistId) {
     }
 }
 
-void WFileExplorer::slotFillAutomix() {
-    if (m_fillingAutomix) {
+void WFileExplorer::slotAutomixEmpty() {
+    // Only songs that have been put there go into Automix, never a whole folder
+    // because it happens to be open.
+    if (m_askingAutomix) {
         return;
     }
-    m_fillingAutomix = true;
-    // The songs of the open folder, in the order in which they are listed.
-    // A folder that has only folders in it gives the songs in those.
-    // Search results come first if they are on the screen.
-    const auto* pView = m_pLists->currentWidget() == m_pFoundView ? m_pFoundView : m_pFileView;
-    const auto* pModel = pView->model();
-    QStringList songs;
-    QStringList folders;
-    for (int row = 0; row < pModel->rowCount(); ++row) {
-        const QModelIndex index = pModel->index(row, 0);
-        const QString path = index.data(candilix::kFilePathRole).toString();
-        if (pView == m_pFileView && m_files.isFolder(index)) {
-            folders.append(path);
-        } else {
-            songs.append(path);
+    m_askingAutomix = true;
+    QMessageBox::information(window(),
+            tr("Automix"),
+            tr("The Automix list is empty.\n\nDrag songs onto Automix in the list on "
+               "the left, then press AUTOMIX."));
+    m_askingAutomix = false;
+}
+
+void WFileExplorer::slotFourDecks(double value) {
+    if (value > 0) {
+        return;
+    }
+    // Decks 3 and 4 have just been hidden. Don't leave songs in them.
+    const int decks = static_cast<int>(ControlObject::get(ConfigKey("[App]", "num_decks")));
+    QStringList playing;
+    for (int deck = 3; deck <= decks; ++deck) {
+        const QString group = PlayerManager::groupForDeck(deck - 1);
+        if (ControlObject::get(ConfigKey(group, "play")) > 0) {
+            playing.append(QString::number(deck));
         }
     }
-    if (songs.isEmpty() && folders.isEmpty() && pView == m_pFileView) {
-        folders.append(m_path); // still being read
+    if (!playing.isEmpty()) {
+        m_pFourDecks->set(1);
+        QMessageBox question(QMessageBox::Question,
+                tr("2 decks"),
+                playing.size() > 1
+                        ? tr("Decks 3 and 4 are still playing.")
+                        : tr("Deck %1 is still playing.").arg(playing.first()),
+                QMessageBox::NoButton,
+                window());
+        auto* pStop = question.addButton(
+                tr("Stop and go to 2 decks"), QMessageBox::AcceptRole);
+        auto* pStay = question.addButton(tr("Stay on 4 decks"), QMessageBox::RejectRole);
+        question.setDefaultButton(pStay);
+        question.exec();
+        if (question.clickedButton() != pStop) {
+            return;
+        }
+        for (int deck = 3; deck <= decks; ++deck) {
+            ControlObject::set(ConfigKey(PlayerManager::groupForDeck(deck - 1), "play"), 0);
+        }
+        m_pFourDecks->set(0); // comes back here, with nothing playing
+        emptyHiddenDecks();
+        return;
     }
-    QStringList files = candilix::gatherTracks(
-            this, songs.isEmpty() ? folders : songs, kMaxAutomix);
-    // Don't repeat the song that is playing
-    const auto loadedTracks = PlayerInfo::instance().getLoadedTracks();
-    for (auto it = loadedTracks.constBegin(); it != loadedTracks.constEnd(); ++it) {
-        if (it.value() && ControlObject::get(ConfigKey(it.key(), "play")) > 0) {
-            files.removeAll(it.value()->getLocation());
+    emptyHiddenDecks();
+}
+
+void WFileExplorer::emptyHiddenDecks() {
+    const int decks = static_cast<int>(ControlObject::get(ConfigKey("[App]", "num_decks")));
+    for (int deck = 3; deck <= decks; ++deck) {
+        const QString group = PlayerManager::groupForDeck(deck - 1);
+        // Eject on an empty deck would bring back the last song
+        if (ControlObject::get(ConfigKey(group, "track_loaded")) > 0) {
+            ControlObject::set(ConfigKey(group, "eject"), 1);
+            ControlObject::set(ConfigKey(group, "eject"), 0);
         }
     }
-    if (files.isEmpty()) {
-        QMessageBox::information(window(),
-                tr("Automix"),
-                tr("There are no songs in the Automix list, and none in the folder "
-                   "that is open on the left.\n\nOpen a folder with songs and press "
-                   "AUTOMIX again, or drag songs onto Automix in the list."));
-    } else {
-        addToPlaylist(files, -1);
-        ControlObject::set(ConfigKey("[AutoDJ]", "enabled"), 1);
-    }
-    // A queued signal from a second failure must still find this set
-    QTimer::singleShot(0, this, [this] { m_fillingAutomix = false; });
 }
 
 void WFileExplorer::slotAddingTracks(int done, int total, bool* pCancel) {
@@ -534,7 +559,8 @@ void WFileExplorer::slotContextMenu(const QPoint& point) {
     // Folders are read once something has been chosen from the menu
     const QStringList files = pView->selectedPaths();
     QMenu menu(this);
-    const int decks = static_cast<int>(ControlObject::get(ConfigKey("[App]", "num_decks")));
+    const int decks = candilix::visibleDecks(
+            static_cast<int>(ControlObject::get(ConfigKey("[App]", "num_decks"))));
     for (int deck = 1; deck <= decks; ++deck) {
         menu.addAction(tr("Load to Deck %1").arg(deck), this, [this, files, deck] {
             const auto songs = candilix::gatherTracks(this, files);

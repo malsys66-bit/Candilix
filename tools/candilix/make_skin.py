@@ -67,6 +67,47 @@ x = p.read_text(); x, n = re.subn(r' *<Template src="skins:Candilix/mic_aux_rack
 p.write_text(x)
 shutil.rmtree(D / "mic_aux"); (D / "mic_aux_rack.xml").unlink()
 
+# Each deck has its number and an eject button in the title row
+label = """              <Label>
+                <ObjectName>DeckLabel<Variable name="ChanNum"/></ObjectName>
+                <Size>%s</Size>
+                <Text>DECK <Variable name="ChanNum"/></Text>
+                <Alignment>center</Alignment>
+              </Label>
+"""
+eject = """              <PushButton>
+                <TooltipId>eject</TooltipId>
+                <ObjectName>DeckEject</ObjectName>
+                <Size>%s</Size>
+                <NumberStates>1</NumberStates>
+                <State><Number>0</Number><Text>EJECT</Text><Alignment>center</Alignment></State>
+                <Connection><ConfigKey><Variable name="Group"/>,eject</ConfigKey><ButtonState>LeftButton</ButtonState></Connection>
+              </PushButton>
+"""
+for n, size, button in (("row_2_3_TitleArtistTime.xml", "62f,21f", "50f,21f"), ("row_2_3_TitleArtistTime_compact.xml", "62f,19f", "50f,19f")):
+    q = D / "decks" / n; x = q.read_text()
+    a = x.index("<ObjectName>TitleRow</ObjectName>"); b = x.index("<Children>\n", a) + len("<Children>\n"); c = x.index("            </Children>\n          </WidgetGroup><!-- TitleRow", b)
+    q.write_text(x[:b] + label % size + x[b:c] + eject % button + x[c:])
+q = D / "decks/deck_mini.xml"; x = q.read_text()
+a = x.index("<ObjectName>TitleTextSmall</ObjectName>"); b = x.rindex("                      <TrackProperty>", 0, a); c = x.index("                    </Children>\n                  </WidgetGroup><!-- Title / PlayPos", a)
+q.write_text(x[:b] + label % "56f,19f" + x[b:c] + eject % "46f,19f" + x[c:])
+# ... and beside its waveform and at its mixer channel
+q = D / "waveform.xml"; x = q.read_text(); mark = "        <Children>\n          <Visual>"; assert x.count(mark) == 1
+number = """          <Label>
+            <ObjectName>DeckNumber<Variable name="ChanNum"/></ObjectName>
+            <Size>%s</Size>
+            <Text><Variable name="ChanNum"/></Text>
+            <Alignment>center</Alignment>
+          </Label>
+"""
+q.write_text(x.replace(mark, "        <Children>\n" + number % "20f,0me" + "          <Visual>"))
+q = D / "mixer/channel_4decks.xml"; x = q.read_text(); a = x.index("    <Children>\n") + len("    <Children>\n")
+q.write_text(x[:a] + number % "40me,16f" + x[a:])
+
+# Automix at the top of the mixer
+q = D / "mixer.xml"; x = q.read_text(); mark = '              <Template src="skins:Candilix/mixer/mixer_2decks.xml"/>\n'; assert x.count(mark) == 1
+q.write_text(x.replace(mark, (X / "automix_box.xml").read_text() + mark))
+
 # One folder of pictures and one style sheet for each theme
 raw, style = D / "theme", D / "style_theme.qss"
 raw_style = style.read_text(); extra = (X / "style.qss").read_text()

@@ -13,6 +13,12 @@
     <Layout>vertical</Layout>
     <SizePolicy>min,min</SizePolicy>
     <Children>
+          <Label>
+            <ObjectName>DeckNumber<Variable name="ChanNum"/></ObjectName>
+            <Size>40me,16f</Size>
+            <Text><Variable name="ChanNum"/></Text>
+            <Alignment>center</Alignment>
+          </Label>
 
       <WidgetGroup>
         <ObjectName>AlignRight</ObjectName>

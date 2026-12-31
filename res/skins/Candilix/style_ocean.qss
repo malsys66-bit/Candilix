@@ -3452,3 +3452,42 @@ WPushButton#PlayDeckMini[displayValue="0"],
 WPushButton#PlaySampler[displayValue="0"] {
   background-color: #1b3552;
 }
+
+/************** Automix in the mixer, deck names ****************/
+
+#AutomixBox {
+  padding: 2px 2px 3px 2px;
+}
+WPushButton#AutomixButton,
+WPushButton#DeckEject {
+  background-color: #1b3552;
+  color: #f4f6f8;
+  border: 1px solid #3d638f;
+  border-radius: 2px;
+  padding: 0px;
+  margin: 0px 1px;
+  font-weight: bold;
+}
+WPushButton#AutomixButton {
+  font-size: 13px;
+}
+WPushButton#DeckEject {
+  font-size: 11px;
+}
+WPushButton#AutomixButton[displayValue="1"],
+WPushButton#AutomixButton[pressed="true"],
+WPushButton#DeckEject[pressed="true"] {
+  background-color: #33d1f0;
+  color: #101218;
+}
+#DeckLabel1, #DeckLabel2, #DeckLabel3, #DeckLabel4,
+#DeckNumber1, #DeckNumber2, #DeckNumber3, #DeckNumber4 {
+  background-color: #33d1f0;
+  color: #101218;
+  font-weight: bold;
+  font-size: 13px;
+  border-radius: 2px;
+}
+#DeckLabel1, #DeckLabel2, #DeckLabel3, #DeckLabel4 {
+  margin: 0px 4px 0px 1px;
+}

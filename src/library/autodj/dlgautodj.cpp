@@ -283,13 +283,13 @@ void DlgAutoDJ::autoDJError(AutoDJProcessor::AutoDJError error) {
     case AutoDJProcessor::ADJ_BOTH_DECKS_PLAYING:
         QMessageBox::warning(nullptr,
                 tr("Automix"),
-                tr("One deck must be stopped to enable Automix mode."),
+                tr("Decks 1 and 2 are both playing. Stop one of them, then press AUTOMIX."),
                 QMessageBox::Ok);
         break;
     case AutoDJProcessor::ADJ_UNUSED_DECK_PLAYING:
         QMessageBox::warning(nullptr,
                 tr("Automix"),
-                tr("Decks not used for Automix must be stopped to enable Automix mode."),
+                tr("Automix plays on decks 1 and 2. Stop decks 3 and 4, then press AUTOMIX."),
                 QMessageBox::Ok);
         break;
     case AutoDJProcessor::ADJ_OK:

@@ -15,6 +15,12 @@
             <Layout>horizontal</Layout>
             <SizePolicy>i,me</SizePolicy>
             <Children>
+              <Label>
+                <ObjectName>DeckLabel<Variable name="ChanNum"/></ObjectName>
+                <Size>62f,19f</Size>
+                <Text>DECK <Variable name="ChanNum"/></Text>
+                <Alignment>center</Alignment>
+              </Label>
               <WidgetGroup>
                 <Layout>horizontal</Layout>
                 <SizePolicy>i,me</SizePolicy>
@@ -58,6 +64,14 @@
                 </Connection>
               </WidgetGroup>
 
+              <PushButton>
+                <TooltipId>eject</TooltipId>
+                <ObjectName>DeckEject</ObjectName>
+                <Size>50f,19f</Size>
+                <NumberStates>1</NumberStates>
+                <State><Number>0</Number><Text>EJECT</Text><Alignment>center</Alignment></State>
+                <Connection><ConfigKey><Variable name="Group"/>,eject</ConfigKey><ButtonState>LeftButton</ButtonState></Connection>
+              </PushButton>
             </Children>
           </WidgetGroup><!-- TitleRow -->
 

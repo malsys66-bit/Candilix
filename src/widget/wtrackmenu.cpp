@@ -11,6 +11,7 @@
 #include "analyzer/analyzerscheduledtrack.h"
 #include "analyzer/analyzersilence.h"
 #include "analyzer/analyzertrack.h"
+#include "candilix/decks.h"
 #include "control/controlobject.h"
 #include "library/coverartutils.h"
 #include "library/dao/trackschema.h"
@@ -933,7 +934,7 @@ void WTrackMenu::updateMenus() {
 
     if (featureIsEnabled(Feature::LoadTo)) {
         // Enable menus only for single track
-        int iNumDecks = static_cast<int>(m_pNumDecks.get());
+        int iNumDecks = candilix::visibleDecks(static_cast<int>(m_pNumDecks.get()));
         m_pDeckMenu->clear();
         m_pDeckMenu->setEnabled(singleTrackSelected);
         if (singleTrackSelected && iNumDecks > 0) {
