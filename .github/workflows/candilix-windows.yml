@@ -2,7 +2,7 @@ name: Candilix DJ for Windows
 
 on:
   push:
-    branches: [candilix, dj-next]
+    branches: [candilix]
     tags: ["candilix-*"]
   workflow_dispatch:
 
