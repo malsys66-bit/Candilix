@@ -2,7 +2,7 @@ import re,pathlib,html
 W=pathlib.Path('/home/claude/brand/web'); S=pathlib.Path('/home/claude/www')
 REL='https://github.com/malsys66-bit/candilix/releases/download/downloads/'
 old=(W/'index.html').read_text(); plug=(W/'plugins.html').read_text()
-NAV=(('studio','Studio (DAW)'),('dj','Candilix DJ'),('plugins','Plugins'),('try','Try it'),('about','About'),('manual','Manual'),('donate','Donate'))
+NAV=(('studio','Studio (DAW)'),('dj','Candilix DJ'),('editor','Editor'),('plugins','Plugins'),('try','Try it'),('about','About'),('manual','Manual'),('donate','Donate'))
 def top(cur): return '<a class="brand" href="./"><img src="assets/logo.png" alt="" width="44" height="44">Candilix</a><nav aria-label="Main">'+''.join(f'<a href="{u}"{" aria-current=page" if u==cur else ""}>{n}</a>' for u,n in NAV)+'</nav>'
 NOTE={'st':'Candilix Studio is a modified version of Lemon Studio, and is not made or endorsed by the Lemon Studio project.','ai':'The people and places in the film are AI-generated.','dj':'Candilix DJ is a modified version of Mixxx, and is not made or endorsed by the Mixxx project.','pl':'VST is a trademark of Steinberg Media Technologies GmbH. FL Studio is a trademark of Image-Line. Neither company makes or endorses these plugins.'}
 def daw(t):

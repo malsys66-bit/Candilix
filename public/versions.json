@@ -11,5 +11,13 @@
  "apex": {
   "version": "2.4.2",
   "new": ""
+ },
+ "editor": {
+  "version": "4.0.2",
+  "new": ""
+ },
+ "effects": {
+  "version": "1.0",
+  "new": ""
  }
 }
