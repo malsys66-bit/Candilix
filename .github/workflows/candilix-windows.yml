@@ -37,9 +37,7 @@ jobs:
 
       - name: Sound library that leaves the microphone alone
         shell: pwsh
-        run: tools/candilix/portaudio/build.ps1 (Join-Path $env:BUILDENV_BASEPATH $env:BUILDENV_NAME)
-        env:
-          BUILDENV_BASEPATH: C:\buildenv
+        run: tools/candilix/portaudio/build.ps1 $env:MIXXX_VCPKG_ROOT
 
       - name: Configure
         shell: cmd
