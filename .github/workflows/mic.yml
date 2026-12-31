@@ -1,0 +1,14 @@
+name: Microphone test
+on: { push: { branches: [mic-test] } }
+permissions: { contents: read, actions: read }
+jobs:
+  mic:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+    - uses: actions/checkout@v6
+    - uses: LABSN/sound-ci-helpers@v1
+    - uses: actions/download-artifact@v6
+      with: { name: Candilix DJ 1.1.2 no-install version, path: portable, run-id: 52721581361, github-token: '${{ github.token }}' }
+    - shell: pwsh
+      run: ./mic.ps1
