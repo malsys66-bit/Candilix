@@ -38,7 +38,7 @@
                     <ObjectName>ExplorerBox</ObjectName>
                     <Layout>vertical</Layout>
                     <SizePolicy>me,me</SizePolicy>
-                    <MinimumSize>180,230</MinimumSize>
+                    <MinimumSize>180,150</MinimumSize>
                     <Children>
                       <FileExplorer></FileExplorer>
                     </Children>
