@@ -1406,7 +1406,7 @@ bool ProjectFileIO::RenameOrWarn(const FilePath& src, const FilePath& dst)
         ShowError(*ProjectFramePlacement(&mProject),
                   TranslatableString("project-file-io", "Error Writing to File"),
                   //: %1 is the file path
-                  TranslatableString("project-file-io", "Audacity failed to write file %1.\nPerhaps disk is full or not writable.\nFor tips on freeing up space, click the help button.")
+                  TranslatableString("project-file-io", "Candilix Editor failed to write file %1.\nPerhaps disk is full or not writable.\nFor tips on freeing up space, click the help button.")
                   .Format(dst),
                   "Error:_Disk_full_or_not_writable"
                   );

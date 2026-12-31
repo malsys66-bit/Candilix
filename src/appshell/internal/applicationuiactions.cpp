@@ -76,12 +76,12 @@ const UiActionList ApplicationUiActions::m_actions = {
              TranslatableString("action", "About &Qt…")
              ),
     UiAction("online-handbook",
-             au::context::UiCtxUnknown,
-             au::context::CTX_DISABLED,
+             au::context::UiCtxAny,
+             au::context::CTX_ANY,
              //: Action title: shown as a menu item or a button label; keep it short
-             TranslatableString("action", "Online &handbook"),
+             TranslatableString("action", "Candilix Editor &manual"),
              //: Action description: shown as a tooltip; can be a full sentence
-             TranslatableString("action_description", "Open online handbook")
+             TranslatableString("action_description", "Open the manual on candilix.co.uk")
              ),
     UiAction("ask-help",
              au::context::UiCtxAny,

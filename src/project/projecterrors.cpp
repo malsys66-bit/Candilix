@@ -37,8 +37,8 @@ muse::Ret make_ret(Err err, const muse::io::path_t& filePath)
     case Err::NoError:
         return muse::make_ok();
     case Err::AudacityExceptionError:
-        title = muse::mtrc("project", "Audacity exception occurred");
-        body = muse::mtrc("project", "An Audacity exception occurred while trying to open the project file:\n“%1”").arg(muse::io::toNativeSeparators(
+        title = muse::mtrc("project", "Candilix Editor had an error");
+        body = muse::mtrc("project", "A Candilix Editor error occurred while trying to open the project file:\n“%1”").arg(muse::io::toNativeSeparators(
                                                                                                                             filePath).toString());
         break;
     case Err::DatabaseError:

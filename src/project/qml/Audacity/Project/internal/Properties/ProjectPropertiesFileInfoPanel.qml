@@ -78,7 +78,7 @@ ColumnLayout {
 
         PropertyItem {
             index: 2
-            propertyName: qsTrc("project/properties", "Audacity version:")
+            propertyName: qsTrc("project/properties", "Candilix Editor version:")
             propertyValue: root.propertiesModel.version
             isFileInfoPanelProperty: true
 
