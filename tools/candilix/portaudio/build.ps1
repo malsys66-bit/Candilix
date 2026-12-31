@@ -12,6 +12,13 @@ git clone -q https://github.com/PortAudio/portaudio "$work/portaudio"
 git -C "$work/portaudio" checkout -q 147dd722548358763a8b649b3e4b41dfffbcfbb6
 Get-ChildItem $work | ForEach-Object Name
 python "$PSScriptRoot/no_inputs.py" "$work/portaudio"; if ($LASTEXITCODE) { throw "Changes failed" }
+# PortAudio says long where recent ASIO kits say ASIOInt32. Both have 32 bits on Windows.
+Get-ChildItem "$work/ASIOSDK" -Recurse -Filter *.h | ForEach-Object {
+    $text = Get-Content $_.FullName -Raw
+    if ($text -match "ASIOInt32") { $_.Name; [regex]::Matches($text, "(?m)^.*(typedef|define|using).*ASIOInt32.*$") | ForEach-Object Value }
+    $new = $text -replace "typedef\s+[\w\s]+\bASIOInt32\s*;", "typedef long ASIOInt32;"
+    if ($new -ne $text) { Set-Content $_.FullName $new -NoNewline }
+}
 # The headers of recent ASIO kits are found from its top folder
 $env:CL = "/I`"$((Resolve-Path "$work/ASIOSDK").Path)`""
 cmake -S "$work/portaudio" -B "$work/build" -G Ninja -DCMAKE_BUILD_TYPE=Release -DPA_USE_DS=ON -DPA_USE_WASAPI=ON -DPA_USE_WDMKS=ON -DPA_USE_WMME=ON -DPA_LIBNAME_ADD_SUFFIX=OFF -DPA_BUILD_SHARED=ON -DPA_BUILD_STATIC=OFF -DPA_DLL_LINK_WITH_STATIC_RUNTIME=OFF
