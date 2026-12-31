@@ -5,8 +5,8 @@
   "new": ""
  },
  "dj": {
-  "version": "1.1.3",
-  "new": "Deck names and eject buttons, Automix in the mixer, and songs only go into Automix when you put them there."
+  "version": "1.1.4",
+  "new": "Press play and the slider fades to that deck, Automix stays on decks 1 and 2, song pictures in the Automix list, and played songs leave the list."
  },
  "apex": {
   "version": "2.4.2",
