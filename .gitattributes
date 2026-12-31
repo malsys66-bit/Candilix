@@ -1,0 +1,39 @@
+# Normalize line endings of all files that Git considers to be text
+* text eol=lf
+#except images and sounds
+*.png -text
+*.gif -text
+*.jpg -text
+*.icns -text
+*.wav -text
+*.au -text
+*.ico -text
+# and weird stuff in lib-src
+*.ttl text=auto
+*.aps text=auto
+*.trig text=auto
+
+# binaries in the bundled framework
+*.ttf -text
+*.otf -text
+*.pdf -text
+*.icns -text
+*.tiff -text
+*.webp -text
+*.mp3 -text
+*.ogg -text
+*.flac -text
+*.mp4 -text
+*.dll -text
+*.lib -text
+*.exe -text
+*.zip -text
+*.gz -text
+*.7z -text
+*.bin -text
+*.woff -text
+*.woff2 -text
+*.aup4 -text
+*.aup3 -text
+*.mpg -text
+*.jpeg -text

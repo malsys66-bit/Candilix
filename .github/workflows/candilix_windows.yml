@@ -1,0 +1,102 @@
+name: Candilix Editor Windows build
+on:
+  workflow_dispatch:
+  push:
+    branches: [candilix, editor]
+    paths-ignore: ['README.md']
+concurrency:
+  group: candilix-windows
+  cancel-in-progress: true
+permissions:
+  contents: read
+env:
+  CI_DIR: buildscripts/ci
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 340
+    steps:
+    - uses: actions/checkout@v6
+    - name: Configure
+      shell: bash
+      run: |
+        cmake -DEVENT=workflow_dispatch -DBUILD_MODE=stable_build -DARTIFACT_INFO="Win_x86_64" -P ${CI_DIR}/common/ci_configure.cmake
+        for f in build.artifacts/env/*; do echo "$f: $(cat $f)"; done
+    - name: Restore compiler cache
+      id: cc
+      uses: actions/cache/restore@v5
+      with:
+        path: ${{ github.workspace }}/.ccache
+        key: win-ccache-
+        restore-keys: win-ccache-
+    - name: Setup compiler cache
+      run: |
+        choco install -y ccache
+        bash ./buildscripts/ci/tools/setup_ccache_config.sh
+    - name: Install Qt
+      uses: jurplel/install-qt-action@v4
+      with:
+        version: '6.10.1'
+        host: windows
+        target: desktop
+        arch: win64_msvc2022_64
+        modules: 'qt5compat qtnetworkauth qtshadertools qtwebsockets qtgraphs qtquick3d'
+        cache: true
+    - name: Setup environment
+      shell: bash
+      run: cmake -P ${CI_DIR}/windows/setup.cmake
+    - name: Build
+      shell: bash
+      run: |
+        source /c/build_tools/environment.sh
+        cmake -DCRASH_REPORT_URL="''" -DAUDIOPLUGINS_CRASHREPORT_URL="''" -P ${CI_DIR}/windows/ci_build.cmake
+    - name: Save compiler cache
+      if: always()
+      uses: actions/cache/save@v5
+      with:
+        key: win-ccache-${{ github.run_id }}-${{ github.run_attempt }}
+        path: ${{ github.workspace }}/.ccache
+    - name: Plugin self-test
+      shell: bash
+      run: ./build.install/bin/CandilixEditor4.exe --plugin-registration-self-test
+    - name: Package
+      shell: bash
+      run: cmake -DPACKARCH=x86_64 -P ${CI_DIR}/windows/package.cmake
+    - name: Keep installer
+      uses: actions/upload-artifact@v7
+      with:
+        name: Candilix-Editor-4.0.2
+        path: build.artifacts/*.msi
+        retention-days: 30
+    - name: Install and launch test
+      shell: pwsh
+      run: |
+        New-Item -ItemType Directory -Force shots | Out-Null
+        $msi = (Get-ChildItem build.artifacts -Filter *.msi)[0].FullName
+        $p = Start-Process msiexec -ArgumentList "/i `"$msi`" /qn /l*v shots\install.log" -Wait -PassThru
+        "msiexec exit $($p.ExitCode)"
+        $exe = Get-ChildItem "C:\Program Files*" -Recurse -Filter CandilixEditor4.exe -ErrorAction SilentlyContinue | Select-Object -First 1
+        if (-not $exe) { throw "not installed" }
+        $exe.FullName
+        Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+        function Shot($n) {
+          $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $i = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+          [System.Drawing.Graphics]::FromImage($i).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+          $i.Save("$PWD\shots\$n.png")
+        }
+        $a = Start-Process $exe.FullName -PassThru
+        Start-Sleep 3; Shot 1-splash
+        Start-Sleep 40; Shot 2-first-run
+        1..5 | % { [System.Windows.Forms.SendKeys]::SendWait("{ENTER}"); Start-Sleep 4; Shot "3-step$_" }
+        if ($a.HasExited) { throw "app closed by itself, code $($a.ExitCode)" }
+        Get-ChildItem $env:APPDATA,$env:LOCALAPPDATA,"$env:USERPROFILE\Documents" -Directory | ? Name -match 'Candilix|Audacity' | % FullName
+        Get-ChildItem "$env:LOCALAPPDATA\Candilix" -Recurse -Filter *.log -ErrorAction SilentlyContinue | Copy-Item -Destination shots
+        Stop-Process $a -Force
+    - name: Keep test pictures
+      if: always()
+      uses: actions/upload-artifact@v7
+      with:
+        name: test-pictures
+        path: shots
+        retention-days: 14
