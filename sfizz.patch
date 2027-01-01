@@ -1,0 +1,25 @@
+diff --git a/src/sfizz/Filesystem.h b/src/sfizz/Filesystem.h
+index eb7969a..ed07956 100644
+--- a/src/sfizz/Filesystem.h
++++ b/src/sfizz/Filesystem.h
+@@ -28,7 +28,7 @@ namespace sfz {
+  */
+ inline fs::path extendedLengthPath(const fs::path& path)
+ {
+-#if defined(_WIN32)
++#if defined(_WIN32) && !defined(_LIBCPP_VERSION) // libc++ can't follow these paths (Candilix Session change)
+     if (!path.is_absolute())
+         return path;
+ 
+diff --git a/src/sfizz/sfizz.cpp b/src/sfizz/sfizz.cpp
+index ccb8355..aec76cd 100644
+--- a/src/sfizz/sfizz.cpp
++++ b/src/sfizz/sfizz.cpp
+@@ -4,6 +4,7 @@
+ // license. You should have receive a LICENSE.md file along with the code.
+ // If not, contact the sfizz maintainers at https://github.com/sfztools/sfizz
+ 
++#include "Filesystem.h"
+ #include "HostFileSource.h"
+ #include "Synth.h"
+ #include "Messaging.h"

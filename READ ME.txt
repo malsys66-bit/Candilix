@@ -1,0 +1,54 @@
+CANDILIX SESSION 1.3
+DJ Candilix - Genres Bow to No One
+
+Real recorded instruments, plus a player for any SFZ soundbank.
+For 64-bit Windows 10 and 11, as a VST3 instrument. Needs about 650 MB.
+
+INSTALL
+This is an update: it needs Candilix Session 1.0 and the 1.1 update on the PC already.
+1. Save your song and close FL Studio.
+2. Run "Candilix Session 1.2 Update.exe" and say Yes when Windows asks.
+3. In FL Studio: Options > Manage plugins > Find installed plugins.
+4. Add "Candilix Session" from the list of generators.
+
+NEW IN 1.3
+- Expansion packs, with a browser that searches every sound by name. Packs go in
+  C:\ProgramData\DJ Candilix\Candilix Session\Expansions.
+
+NEW IN 1.2
+- 22 more real instruments: Steinway Grand, FM Piano, FM Clav, Harpsichord, Chamber Organ, Folk Harp,
+  Dan Tranh Zither, Strumstick, Bowed Psaltery, Tenor Recorder, Ocarina, Harmonica, Soprano Sax, Sax Stabs,
+  Xylophone, Balafon, Kalimba, Mbira, Tubular Bells, Hand Chimes, Bright Vibes and Wine Glasses.
+- World Percussion: cajon, darbuka, frame drums, slit drum, agogo, claves, guiro, cabasa, triangle, vibraslap.
+- Beat kits: 19 kits, from 808, 909 and House to Jungle, Trap and UK Garage.
+- Beat bass, Beat keys and Beat synths: 190 sounds from the same packs, playable across the keyboard.
+- Your old sounds and songs are not changed.
+
+NEW IN 1.1
+- Four real drum kits: Live Room Kit, Big Stage Kit, Tight Funk Kit and Brush Kit.
+- Two drum mixes: Dub Room Drums and Dusty Breaks.
+- Each drum has soft to loud recordings and several takes, so repeats don't sound the same.
+- Click the named pads above the keyboard to hear each drum.
+- The drums sit on the same notes as Candilix Drums, so a beat or song from
+  its Beats page plays on these kits too. Drag it onto Candilix Session.
+- They also answer from C5 up, where FL's step buttons play.
+- Your old sounds and songs are not changed.
+
+DRUM NOTES (MIDI numbers)
+36 kick, 37 side stick, 38 snare, 39 claps, 40 second snare sound, 41 floor tom,
+42 closed hat, 43 lower tom, 44 pedal hat, 45 high tom, 46 open hat, 47 low conga,
+48 high conga, 49 crash, 50 shaker, 51 ride. 52 to 57 are extras that differ by kit.
+Beat kits keep kick, snare, claps and hats on those notes. The named pads show the rest.
+
+USING IT
+- Click the sound's name for the full list: more than 250 sounds and 13 ready-made mixes.
+- Latin Percussion has one sound on each key from MIDI note 36 to 51.
+- "Load SFZ" plays any SFZ soundbank on your PC.
+- To add soundbanks to the list, put their folders in
+  Documents\DJ Candilix\Candilix Session\Soundbanks and reopen FL Studio.
+- Check a soundbank's own licence before you share it.
+
+The recordings are free to use in your music. Credits.txt says who made them.
+Keep that file with the plugin if you share it.
+
+Licence: GNU AGPL v3. The SFZ engine is sfizz (BSD 2-Clause). Source code is available with the plugin. No warranty.

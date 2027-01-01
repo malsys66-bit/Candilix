@@ -1,0 +1,7 @@
+1. Get JUCE 8.0.15 (apply juce.patch and juce_VBlank_windows.patch) and sfizz at commit 087d26b (apply sfizz.patch).
+2. Build sfizz as a static library: -DSFIZZ_STATIC=ON -DSFIZZ_SHARED=OFF -DSFIZZ_JACK=OFF -DSFIZZ_RENDER=OFF -DSFIZZ_INSTALL=OFF -DENABLE_LTO=OFF
+3. Build this folder with JUCE_PATH, SFIZZ (source) and SFIZZ_BUILD (its build folder) set. Cross-built with llvm-mingw (tc.cmake). Target Session_VST3.
+4. testSes checks the plugin. Set CANDILIX_SESSION_DIR to an Instruments folder.
+instruments/bake.py and banks.py make the instruments from the recordings listed in Credits.txt.
+
+instruments/kits.py and kits_bake.py (rename it bake.py in its own folder) make the four drum kits. tests/kitchk.py, beat.py and same.py check them.

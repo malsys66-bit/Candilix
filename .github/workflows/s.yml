@@ -1,0 +1,47 @@
+name: Candilix Session 1.3
+on: { push: { branches: [session13] } }
+permissions: { contents: write }
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    steps:
+    - uses: actions/checkout@v6
+    - name: Tools
+      run: |
+        curl -fsSL https://github.com/mstorsjo/llvm-mingw/releases/download/20261215/llvm-mingw-20261215-ucrt-ubuntu-22.04-x86_64.tar.xz | tar xJ -C /tmp; sudo mv /tmp/llvm-mingw-* /opt/mingw
+        sudo apt-get update -qq; sudo apt-get install -y -qq ninja-build libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxcomposite-dev libfreetype-dev libfontconfig1-dev libasound2-dev libxext-dev libgl-dev > /dev/null
+        git clone -q --depth 1 --branch 8.0.15 https://github.com/juce-framework/JUCE /tmp/JUCE; git -C /tmp/JUCE apply --whitespace=nowarn --ignore-whitespace $PWD/juce.patch
+        python3 - <<'E'
+        import re
+        p='/tmp/JUCE/modules/juce_gui_basics/native/juce_VBlank_windows.cpp';t=open(p).read();n=re.sub(r'else\s*\{\s*sleep \(1\);\s*\}','''{
+                sleep (16);
+                const auto stateToRead = state.fetch_or (flagPaintPending);
+                if ((stateToRead & flagExit) != 0) return;
+                if ((stateToRead & flagPaintPending) == 0) triggerAsyncUpdate();
+            }''',t,count=1);print('vblank patched',n!=t);open(p,'w').write(n)
+        E
+        git clone -q https://github.com/sfztools/sfizz /tmp/sfizz; cd /tmp/sfizz; git checkout -q 087d26b; git submodule update -q --init --recursive; git apply $GITHUB_WORKSPACE/sfizz.patch
+    - name: sfizz
+      run: |
+        cd /tmp/sfizz; cmake -S . -B bw -G Ninja -DCMAKE_TOOLCHAIN_FILE=$GITHUB_WORKSPACE/tc-ci.cmake -DCMAKE_BUILD_TYPE=Release -DSFIZZ_STATIC=ON -DSFIZZ_SHARED=OFF -DSFIZZ_JACK=OFF -DSFIZZ_RENDER=OFF -DSFIZZ_INSTALL=OFF -DENABLE_LTO=OFF > c.log || { tail -30 c.log; exit 1; }
+        cmake --build bw | tail -5
+    - name: Plugin
+      run: |
+        cmake -S . -B bw -G Ninja -DCMAKE_TOOLCHAIN_FILE=$PWD/tc-ci.cmake -DCMAKE_BUILD_TYPE=Release -DJUCE_PATH=/tmp/JUCE -DSFIZZ=/tmp/sfizz -DSFIZZ_BUILD=/tmp/sfizz/bw > c.log || { tail -40 c.log; exit 1; }
+        cmake --build bw --target Session_VST3 2>&1 | tail -25; find bw -name '*.vst3' -type d | head
+    - uses: actions/upload-artifact@v7
+      with: { name: session13, path: bw/Session_artefacts/Release/VST3, retention-days: 30 }
+    - run: |
+        mkdir o; cp -r "bw/Session_artefacts/Release/VST3/"* o/; cd o; find . -type f | xargs -d '\n' ls -la; git init -q -b session13-out; git add -A; git -c user.name=t -c user.email=t@example.com commit -qm out; git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" session13-out
+  check:
+    needs: build
+    runs-on: windows-2022
+    steps:
+    - uses: actions/download-artifact@v6
+      with: { name: session13, path: p }
+    - shell: bash
+      run: |
+        mkdir -p "/c/ProgramData/DJ Candilix/Candilix Session/Expansions/Test"; cd "/c/ProgramData/DJ Candilix/Candilix Session/Expansions/Test"; printf 'Test Pack|Bass|Test Bass|a.sfz|drive=20\n' > index.txt; echo '<region> sample=*sine' > a.sfz; cd -
+        curl -sSL -o pv.zip https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_Windows.zip && powershell -NoProfile -Command "Expand-Archive pv.zip . -Force"
+        ./pluginval.exe --strictness-level 8 --timeout-ms 200000 --validate "$(cygpath -w "$PWD/p/Candilix Session.vst3")" > pv.txt 2>&1; c=$?; grep -E "!!!|FAIL|SUCCESS|Num progr" pv.txt | head -20; tail -5 pv.txt; exit $c

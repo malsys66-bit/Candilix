@@ -1,0 +1,44 @@
+CANDILIX SESSION - WHERE THE SOUNDS COME FROM
+The recordings were trimmed, tuned, levelled, looped and re-mapped for Candilix Session by DJ Candilix.
+The people below made them freely available. They have not endorsed this plugin.
+
+Concert Grand
+  Salamander Grand Piano V3 by Alexander Holm. CC BY 3.0.
+  https://github.com/sfzinstruments/SalamanderGrandPiano
+Stage Tines
+  jRhodes3d by Jeff Learman. CC BY 4.0.
+  https://github.com/sfzinstruments/jlearman.jRhodes3d
+Reed Electric
+  E-piano recordings by Greg Sullivan, SFZ version by kinwie. CC BY 3.0.
+  https://github.com/sfzinstruments/GregSullivan.E-Pianos
+House Upright
+  Upright Piano KW, FreePats project. CC0 (public domain).
+  https://github.com/freepats/upright-piano-KW
+Full, Short and Plucked Strings, Solo Violin, Concert Harp, Brass Section, Brass Stabs, Real Flute, Marimba, Glockenspiel
+  VSCO 2 Community Edition by Versilian Studios. CC0 (public domain).
+  https://github.com/sgossner/VSCO-2-CE
+Pipe Organ, Tenor Sax, Vibes, Latin Percussion, World Percussion, Steinway Grand, FM Piano, FM Clav, Harpsichord, Chamber Organ, Folk Harp, Dan Tranh Zither, Strumstick, Bowed Psaltery, Tenor Recorder, Ocarina, Harmonica, Soprano Sax, Sax Stabs, Xylophone, Balafon, Kalimba, Mbira, Tubular Bells, Hand Chimes, Bright Vibes, Wine Glasses
+  Versilian Community Sample Library. CC0 (public domain).
+  https://github.com/sgossner/VCSL
+Finger Bass, Clean Guitar
+  Growlybass and Emily Guitar by D. Smolken / Karoryfer. CC0 (public domain).
+  https://github.com/sfzinstruments/karoryfer.growlybass
+  https://github.com/sfzinstruments/karoryfer.emilyguitar
+
+Live Room Kit
+  Virtuosity Drums by Virtuosity Musical Instruments and Versilian Studios, drummer Austin McMahon. CC0 (public domain).
+  https://github.com/sfzinstruments/virtuosity_drums
+Big Stage Kit, Brush Kit
+  Big Rusty Drums by D. Smolken / Karoryfer. CC0 (public domain).
+  https://github.com/sfzinstruments/karoryfer.big-rusty-drums
+Tight Funk Kit
+  Unruly Drums by D. Smolken / Karoryfer. CC0 (public domain).
+  https://github.com/sfzinstruments/karoryfer.unruly-drums
+Claps, congas and shaker in the kits come from the Versilian Community Sample Library, listed above.
+
+Beat kits, Beat bass, Beat keys, Beat synths
+  Mixpit sample packs. CC0 (public domain).
+  https://mixpit.nl/info
+
+Licences: https://creativecommons.org/licenses/by/3.0/  https://creativecommons.org/licenses/by/4.0/  https://creativecommons.org/publicdomain/zero/1.0/
+You can use the sounds in your own music, including music you sell. If you share the recordings themselves, keep this file with them.

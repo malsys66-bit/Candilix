@@ -1,0 +1,155 @@
+diff --git a/modules/juce_audio_plugin_client/detail/juce_PluginScaleFactorUtilities.h b/modules/juce_audio_plugin_client/detail/juce_PluginScaleFactorUtilities.h
+index ebb53e1..8442a00 100644
+--- a/modules/juce_audio_plugin_client/detail/juce_PluginScaleFactorUtilities.h
++++ b/modules/juce_audio_plugin_client/detail/juce_PluginScaleFactorUtilities.h
+@@ -32,7 +32,11 @@
+   ==============================================================================
+ */
+ 
+-#pragma once
++#pragma once
++
++#if JUCE_WINDOWS && defined (__MINGW32__)
++extern "C" __declspec (dllimport) UINT WINAPI GetDpiForWindow (HWND);
++#endif
+ 
+ namespace juce::detail
+ {
+diff --git a/modules/juce_audio_processors_headless/format_types/juce_VST3PluginFormatImpl.h b/modules/juce_audio_processors_headless/format_types/juce_VST3PluginFormatImpl.h
+index d903026..a052123 100644
+--- a/modules/juce_audio_processors_headless/format_types/juce_VST3PluginFormatImpl.h
++++ b/modules/juce_audio_processors_headless/format_types/juce_VST3PluginFormatImpl.h
+@@ -962,7 +962,7 @@ struct DescriptionLister
+         return tryLoadFast (file, file.getChildFile ("Contents").getChildFile ("moduleinfo.json"));
+     }
+ 
+-    static std::vector<PluginDescription> findDescriptionsSlow (VST3HostContextHeadless& host,
++    static std::vector<PluginDescription> findDescriptionsSlow ([[maybe_unused]] VST3HostContextHeadless& host,
+                                                                 IPluginFactory& factory,
+                                                                 const File& file)
+     {
+@@ -1026,31 +1026,9 @@ struct DescriptionLister
+ 
+             PluginDescription desc;
+ 
+-            {
+-                VSTComSmartPtr<Vst::IComponent> component;
+-
+-                if (component.loadFrom (&factory, info.cid))
+-                {
+-                    if (component->initialize (host.getFUnknown()) == kResultOk)
+-                    {
+-                        auto numInputs  = getNumSingleDirectionChannelsFor (component.get(), Direction::input);
+-                        auto numOutputs = getNumSingleDirectionChannelsFor (component.get(), Direction::output);
+-
+-                        createPluginDescription (desc, file, companyName, name,
+-                                                 info, info2.get(), infoW.get(), numInputs, numOutputs);
+-
+-                        component->terminate();
+-                    }
+-                    else
+-                    {
+-                        jassertfalse;
+-                    }
+-                }
+-                else
+-                {
+-                    jassertfalse;
+-                }
+-            }
++            // Candilix build: describe the plugin without creating an instance, as the moduleinfo.json path does.
++            // A throwaway instance is slow, and plugins with worker threads can crash when dropped straight away.
++            createPluginDescription (desc, file, companyName, name, info, info2.get(), infoW.get(), 0, 0);
+ 
+             if (araMainFactoryClassNames.find (name) != araMainFactoryClassNames.end())
+                 desc.hasARAExtension = true;
+diff --git a/modules/juce_core/system/juce_TargetPlatform.h b/modules/juce_core/system/juce_TargetPlatform.h
+index 7850b4c..beb0056 100644
+--- a/modules/juce_core/system/juce_TargetPlatform.h
++++ b/modules/juce_core/system/juce_TargetPlatform.h
+@@ -97,7 +97,7 @@
+ 
+ //==============================================================================
+ #if JUCE_WINDOWS
+-  #ifdef _MSC_VER
++  #if defined (_MSC_VER) || defined (__MINGW32__)
+     #ifdef _WIN64
+       #define JUCE_64BIT 1
+     #else
+@@ -110,7 +110,7 @@
+   #endif
+ 
+   #ifdef __MINGW32__
+-    #error "MinGW is not supported. Please use an alternative compiler."
++    /* Candilix build: MinGW allowed */
+   #endif
+ 
+   /** If defined, this indicates that the processor is little-endian. */
+diff --git a/modules/juce_graphics/native/juce_Direct2DImage_windows.cpp b/modules/juce_graphics/native/juce_Direct2DImage_windows.cpp
+index e1c9708..ab22c95 100644
+--- a/modules/juce_graphics/native/juce_Direct2DImage_windows.cpp
++++ b/modules/juce_graphics/native/juce_Direct2DImage_windows.cpp
+@@ -957,7 +957,7 @@ void Direct2DPixelData::desaturateInArea (Rectangle<int> b)
+         }
+ 
+         effect->SetInput (0, input);
+-        effect->SetValue (D2D1_SATURATION_PROP_SATURATION, 0.0f);
++        effect->SetValue (0 /* D2D1_SATURATION_PROP_SATURATION */, 0.0f);
+         return effect;
+     });
+ }
+diff --git a/modules/juce_graphics/native/juce_DirectX_windows.cpp b/modules/juce_graphics/native/juce_DirectX_windows.cpp
+index ccbd6ca..fecb6f4 100644
+--- a/modules/juce_graphics/native/juce_DirectX_windows.cpp
++++ b/modules/juce_graphics/native/juce_DirectX_windows.cpp
+@@ -622,7 +622,7 @@ DxgiAdapter::Ptr Direct2DDeviceResources::findAdapter (const DxgiAdapters& adapt
+ 
+     ComSmartPtr<IDXGIDevice> device;
+     JUCE_BEGIN_IGNORE_WARNINGS_GCC_LIKE ("-Wlanguage-extension-token")
+-    surface->GetDevice (__uuidof (device), (void**) device.resetAndGetPointerAddress());
++    surface->GetDevice (__uuidof (IDXGIDevice), (void**) device.resetAndGetPointerAddress());
+     JUCE_END_IGNORE_WARNINGS_GCC_LIKE
+ 
+     return findAdapter (adapters, device);
+diff --git a/modules/juce_gui_basics/native/accessibility/juce_UIATextProvider_windows.h b/modules/juce_gui_basics/native/accessibility/juce_UIATextProvider_windows.h
+index e2e6c14..f416d86 100644
+--- a/modules/juce_gui_basics/native/accessibility/juce_UIATextProvider_windows.h
++++ b/modules/juce_gui_basics/native/accessibility/juce_UIATextProvider_windows.h
+@@ -321,12 +321,12 @@ private:
+                         auto caretPos = [&]
+                         {
+                             if (cursorPos == 0)
+-                                return CaretPosition_BeginningOfLine;
++                                return 2;
+ 
+                             if (cursorPos == textInterface.getTotalNumCharacters())
+-                                return CaretPosition_EndOfLine;
++                                return 1;
+ 
+-                            return CaretPosition_Unknown;
++                            return 0;
+                         }();
+ 
+                         VariantHelpers::setInt (caretPos, pRetVal);
+diff --git a/modules/juce_gui_basics/native/juce_Direct2DHwndContext_windows.cpp b/modules/juce_gui_basics/native/juce_Direct2DHwndContext_windows.cpp
+index 344e93c..b440d80 100644
+--- a/modules/juce_gui_basics/native/juce_Direct2DHwndContext_windows.cpp
++++ b/modules/juce_gui_basics/native/juce_Direct2DHwndContext_windows.cpp
+@@ -144,7 +144,7 @@ public:
+ 
+         ComSmartPtr<IDXGIDevice> device;
+         JUCE_BEGIN_IGNORE_WARNINGS_GCC_LIKE ("-Wlanguage-extension-token")
+-        chain->GetDevice (__uuidof (device), (void**) device.resetAndGetPointerAddress());
++        chain->GetDevice (__uuidof (IDXGIDevice), (void**) device.resetAndGetPointerAddress());
+         JUCE_END_IGNORE_WARNINGS_GCC_LIKE
+ 
+         createBuffer (Direct2DDeviceResources::findAdapter (directX->adapters, device));
+@@ -188,7 +188,7 @@ private:
+ 
+         ComSmartPtr<IDXGISurface> surface;
+         JUCE_BEGIN_IGNORE_WARNINGS_GCC_LIKE ("-Wlanguage-extension-token")
+-        if (const auto hr = chain->GetBuffer (0, __uuidof (surface), reinterpret_cast<void**> (surface.resetAndGetPointerAddress())); FAILED (hr))
++        if (const auto hr = chain->GetBuffer (0, __uuidof (IDXGISurface), reinterpret_cast<void**> (surface.resetAndGetPointerAddress())); FAILED (hr))
+             return nullptr;
+         JUCE_END_IGNORE_WARNINGS_GCC_LIKE
+ 

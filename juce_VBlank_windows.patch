@@ -1,0 +1,5 @@
+In modules/juce_gui_basics/native/juce_VBlank_windows.cpp, VBlankThread::run(), replace the "else { sleep (1); }" branch with:
+    sleep (16);
+    const auto stateToRead = state.fetch_or (flagPaintPending);
+    if ((stateToRead & flagExit) != 0) return;
+    if ((stateToRead & flagPaintPending) == 0) triggerAsyncUpdate();
