@@ -1,7 +1,9 @@
 #pragma once
 
+#include <QList>
 #include <QObject>
 #include <QPointer>
+#include <QStringList>
 #include <QTimer>
 
 #include "preferences/usersettings.h"
@@ -12,17 +14,28 @@ class QWidget;
 
 namespace candilix {
 
+/// What was fixed or added in one version
+struct UpdateNotes {
+    QString version;
+    QStringList fixes;
+};
+
 struct UpdateAnswer {
     bool ok = false;
     /// The newest version, and in a line what changed (may be empty)
     QString version;
     QString what;
+    /// Every version the list knows, newest first
+    QList<UpdateNotes> history;
 };
 
 /// Reads what the list of versions says about Candilix DJ. Anything that isn't
 /// a plain version number is refused.
 UpdateAnswer readUpdateList(const QByteArray& text);
 bool isNewerVersion(const QString& version, const QString& mine);
+/// The fixes of every version newer than mine, as far as the newest one; if mine
+/// is the newest, its own fixes. Empty if the list has none.
+QString listOfFixes(const UpdateAnswer& answer, const QString& mine);
 
 /// Tells people when there is a newer Candilix DJ on candilix.co.uk. It reads
 /// one small public list, at most once a day, and sends nothing about them or

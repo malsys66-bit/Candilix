@@ -3,6 +3,7 @@
 #include <QApplication>
 #include <QDateTime>
 #include <QDesktopServices>
+#include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QMessageBox>
@@ -12,6 +13,8 @@
 #include <QRegularExpression>
 #include <QVersionNumber>
 #include <QWidget>
+
+#include <algorithm>
 
 #include "defs_urls.h"
 #include "mixer/playerinfo.h"
@@ -33,6 +36,8 @@ constexpr qint64 kPauseSeconds = 20 * 3600;
 constexpr int kStartDelayMillis = 8000;
 constexpr int kTimeoutMillis = 12000;
 constexpr qint64 kLargestList = 65536;
+// The most fixes the message lists; the rest are on candilix.co.uk/updates
+constexpr int kMostFixes = 12;
 
 } // namespace
 
@@ -47,7 +52,60 @@ UpdateAnswer readUpdateList(const QByteArray& text) {
     answer.ok = true;
     answer.version = version;
     answer.what = entry.value(QStringLiteral("new")).toString().simplified().left(200);
+    const QJsonArray history = entry.value(QStringLiteral("history")).toArray();
+    for (const auto& item : history) {
+        const QJsonObject one = item.toObject();
+        UpdateNotes notes;
+        notes.version = one.value(QStringLiteral("version")).toString();
+        const QJsonArray fixes = one.value(QStringLiteral("fixes")).toArray();
+        for (const auto& fix : fixes) {
+            const QString line = fix.toString().simplified().left(200);
+            if (!line.isEmpty()) {
+                notes.fixes.append(line);
+            }
+        }
+        if (kVersion.match(notes.version).hasMatch() && !notes.fixes.isEmpty()) {
+            answer.history.append(notes);
+        }
+    }
+    std::sort(answer.history.begin(), answer.history.end(), [](const UpdateNotes& a, const UpdateNotes& b) {
+        return isNewerVersion(a.version, b.version);
+    });
     return answer;
+}
+
+QString listOfFixes(const UpdateAnswer& answer, const QString& mine) {
+    const bool newer = isNewerVersion(answer.version, mine);
+    QStringList lines;
+    int shown = 0;
+    int all = 0;
+    for (const auto& notes : answer.history) {
+        const bool wanted = newer
+                ? isNewerVersion(notes.version, mine) && !isNewerVersion(notes.version, answer.version)
+                : !isNewerVersion(notes.version, mine) && !isNewerVersion(mine, notes.version);
+        if (!wanted) {
+            continue;
+        }
+        all += notes.fixes.size();
+        if (shown >= kMostFixes) {
+            continue;
+        }
+        if (!lines.isEmpty()) {
+            lines.append(QString());
+        }
+        lines.append(QObject::tr("Fixed in %1").arg(notes.version));
+        for (const auto& fix : notes.fixes) {
+            if (shown < kMostFixes) {
+                lines.append(QStringLiteral("- ") + fix);
+                ++shown;
+            }
+        }
+    }
+    if (all > shown) {
+        lines.append(QString());
+        lines.append(QObject::tr("And %1 more, listed on candilix.co.uk/updates.").arg(all - shown));
+    }
+    return lines.join(QLatin1Char('\n'));
 }
 
 bool isNewerVersion(const QString& version, const QString& mine) {
@@ -124,7 +182,9 @@ void UpdateCheck::answered(const UpdateAnswer& answer) {
         m_pConfig->setValue(kLast, QString::number(QDateTime::currentSecsSinceEpoch()));
         if (m_asked) {
             m_asked = false;
-            tell(tr("You have the newest version, %1.").arg(CANDILIX_VERSION));
+            const QString fixes = listOfFixes(answer, CANDILIX_VERSION);
+            tell(tr("You have the newest version, %1.").arg(CANDILIX_VERSION) +
+                    (fixes.isEmpty() ? QString() : QStringLiteral("\n\n") + fixes));
         }
         return;
     }
@@ -177,7 +237,10 @@ void UpdateCheck::offer() {
     pBox->setText(tr("Candilix DJ %1 is available. You have %2.").arg(m_found.version, CANDILIX_VERSION));
     QString more = tr("Download opens candilix.co.uk in your browser. "
                       "Close Candilix DJ before you install. Your songs, playlists and settings are kept.");
-    if (!m_found.what.isEmpty()) {
+    const QString fixes = listOfFixes(m_found, CANDILIX_VERSION);
+    if (!fixes.isEmpty()) {
+        more = fixes + QStringLiteral("\n\n") + more;
+    } else if (!m_found.what.isEmpty()) {
         more = tr("What's new: %1").arg(m_found.what) + QStringLiteral("\n\n") + more;
     }
     pBox->setInformativeText(more);

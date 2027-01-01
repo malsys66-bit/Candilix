@@ -3,6 +3,7 @@
 #include "candilix/updatecheck.h"
 
 using candilix::isNewerVersion;
+using candilix::listOfFixes;
 using candilix::readUpdateList;
 
 TEST(CandilixUpdateCheckTest, VersionsCompareByNumber) {
@@ -35,4 +36,14 @@ TEST(CandilixUpdateCheckTest, RefusesBrokenLists) {
                  R"({"dj":{"version":"1.2.3.4.5"}})"}) {
         EXPECT_FALSE(readUpdateList(text).ok) << text;
     }
+}
+
+TEST(CandilixUpdateCheckTest, ListsTheFixesOfEveryNewerVersion) {
+    const auto answer = readUpdateList(
+            R"({"dj":{"version":"1.1.10","history":[{"version":"1.1.8","fixes":["Eight"]},)"
+            R"({"version":"1.1.10","fixes":["Ten\na","",5,"Ten b"]},{"version":"1.1.9","fixes":["Nine"]},)"
+            R"({"version":"1.1.11","fixes":["Not out yet"]},{"version":"x","fixes":["Bad"]},7]}})");
+    EXPECT_EQ("Fixed in 1.1.10\n- Ten a\n- Ten b\n\nFixed in 1.1.9\n- Nine", listOfFixes(answer, "1.1.8"));
+    EXPECT_EQ("Fixed in 1.1.10\n- Ten a\n- Ten b", listOfFixes(answer, "1.1.10"));
+    EXPECT_EQ("", listOfFixes(readUpdateList(R"({"dj":{"version":"2.0"}})"), "1.0"));
 }
