@@ -1,0 +1,456 @@
+{
+"fm": [
+[
+"01 Electric Pianos 1",
+"Plum EP, Glow EP, Glow Pno, Moss Tine, Tine EP, Dusk Keys, Silk Keys, Roadie EP, Cream Tine, Honey Keys, Amber Tine, Neon Tine, Glow Tine, Plum Pno, Plum Keys, Dusk Tine, Moss Keys, Opal EP, Suite Pno, Opal Keys, Glow Keys, Tine Pno, Ballad Pno, Honey EP, Silk Tine, Lounge Pno, Amber EP, Honey Tine, Neon EP, Velvet Pno, Amber Keys, Opal Pno"
+],
+[
+"02 Electric Pianos 2",
+"Dusk Pno, Velvet EP, Silk Pno, Neon Keys, Neon Pno, Roadie Pno, Silk EP, Amber Pno, Opal Tine, Cream EP, Suite Keys, Moss EP, Suite Tine, Plum Tine, Tine Keys, Cream Pno, Cream Keys, Suite EP, Ballad EP, Moss Pno, Dusk EP, Honey Pno, Lounge EP, Lounge T4, Ballad P2, Roadie E7, Dusk T5, Roadie T7, Velvet T7, Roadie T3, Suite K8, Lounge P3"
+],
+[
+"03 Basses 1",
+"Solid Bas, Jab Sub, Gravel Sub, Slap Bass, Hinge Bas, Solid Sub, Jab Bas, Chunk Bas, Iron Sub, Pogo Sub, Pogo Low, Bouncy Low, Slap Sub, Chunk Sub, Pogo Bas, Rubber Sub, Wood Bas, Growl Bass, Gravel Bas, Hinge Bass, Elasti Low, Growl Low, Wood Bass, Solid Bass, Bouncy Bas, Jab Bass, Iron Low, Rubber Low, Steel Bass, Funk Bass, Pogo Bass, Steel Sub"
+],
+[
+"04 Basses 2",
+"Chunk Low, Steel Bas, Hinge Low, Funk Sub, Wood Low, Slap Low, Slap Bas, Wood Sub, Growl Sub, Growl Bas, Elasti Bas, Hinge Sub, Iron Bas, Iron Bass, Knuckl Bas, Solid Low, Elasti Sub, Chunk Bass, Funk Bas, Knuckl Sub, Funk Low, Rubber Bas, Jab Low, Knuckl S9, Steel Low, Knuckl Low, Gravel Low, Solid S6, Slap B4, Bouncy Sub, Hinge B9, Jab S4"
+],
+[
+"05 Brass",
+"Regal Horn, Blaze Horn, Flare Brss, Brazen Brs, Blaze Brss, Crest Brss, Gala Brs, Blare Brs, Stab Horn, Bold Horn, Blare Brss, Pomp Brss, Bold Brss, Stab Brss, Bold Brs, Sharp Horn, Crest Horn, Royal Brss, Regal Brs, Regal Brss, Blare Horn, Sharp Brss, Gala Brss, Flare Horn, Stab Brs, Gala Horn, Pomp Brs, Royal Brs, Crest Brs, Flare Brs, Sharp Brs, Blaze Brs"
+],
+[
+"06 Strings",
+"Lace Str, Ivory Strg, Silk Strg, Glide Bow, Cello Bow, Mist Bow, Cello Str, Frost Strg, Cello Strg, Dawn Str, Warm Str, Satin Str, Silk Str, Arctic Str, Warm Strg, Bow Strg, Ivory Bow, Mist Str, Dawn Bow, Warm Bow, Arctic Bow, Bow Str, Silk Bow, Satin Bow, Ivory Str, Satin Strg, Frost Bow, Frost Str, Dawn Strg, Lace Strg, Lace Bow, Glide Strg"
+],
+[
+"07 Pads",
+"Aurora Air, Polar Pad, Moon Sky, Halo Pad, Ether Pad, Halo Sky, Ocean Air, Aurora Sky, Vapor Pad, Cloud Pad, Moon Air, Polar Sky, Dream Pad, Haze Pad, Ocean Sky, Ocean Pad, Haze Air, Drift Sky, Haze Sky, Moon Pad, Nebula Pad, Drift Air, Ether Air, Drift Pad, Dream Air, Aurora Pad, Vapor Sky, Nebula Sky, Halo Air, Polar Air, Nebula Air, Ether Sky"
+],
+[
+"08 Organs",
+"Stage Org, Hymn Orgn, Stage Orgn, Gospel Org, Canal Org, Jazzy Orgn, Hymn Org, Jazzy Pipe, Click Org, Stage Pipe, Canal Pipe, Vicar Org, Click Pipe, Chapel Org, Hollow Org, Church Org, Jazzy Org, Bright Org, Vicar Orgn, Rotary Org, Canal Orgn, Vicar Pipe, Click Orgn, Jazzy P6, Hymn Pipe, Jazzy O5, Bright O7, Jazzy O6, Hollow O6, Church O4, Church O7, Hymn O2"
+],
+[
+"09 Clavs",
+"Funky Clv, Wah Harp, Nylon Clav, Strut Clv, Spiky Clv, Tight Clv, Crisp Clav, Choppy Clv, Wire Clav, Wire Harp, Spiky Clav, Funky Clav, Wah Clav, Chank Clav, Snap Clv, Crisp Harp, Snap Harp, Crisp Clv, Nylon Clv, Strut Clav, Snap Clav, Chank Harp, Tight Harp, Spiky Harp, Strut Harp, Funky Harp, Pluck Clav, Tight Clav, Pluck Harp, Wire Clv, Nylon Harp, Wah Clv"
+],
+[
+"10 Leads",
+"Flash Led, Whistl Led, Flash Lead, Comet Lead, Nova Lead, Nova Led, Hero Led, Fuzzy Lead, Fuzzy Solo, Razor Solo, Solar Led, Zippy Led, Sting Led, Arrow Led, Solar Solo, Arrow Lead, Sting Solo, Comet Led, Razor Lead, Hero Lead, Solar Lead, Fuzzy Led, Sting Lead, Nova Solo, Arrow Solo, Comet Solo, Razor Led, Zippy Solo, Hero Solo, Laser Led, Laser Lead, Zippy Lead"
+],
+[
+"11 Bells",
+"Gong Bell, Alarm Bel, Star Bel, Cosmic Bel, Gong Bel, Ice Bel, Temple Bel, Gong Chim, Crystl Bel, Star Chim, Toll Chim, Sleigh Bel, Ice Chim, Alarm Bell, Tower Bell, Toll Bel, Frosty Bel, Toll Bell, Ice Bell, Star Bell, Alarm Chim, Tower Bel, Tower Chim, Star B9, Silver Bel, Gong C8, Tower B5, Star B5, Alarm C6, Toll B5, Cosmic C4, Crystl B7"
+],
+[
+"12 Mallets",
+"Marim Mal, Tribal Mlt, Vibra Xylo, Marim Xylo, Cork Mlt, Toy Mlt, Marim Mlt, Vibra Mlt, Coral Mlt, Toy Xylo, Log Xylo, Coral Xylo, Log Mlt, Bamboo Mlt, Cork Mal, Pebble Mal, Wooden Mal, Pebble Mlt, Steel Mlt, Coral Mal, Steel Xylo, Wooden Mlt, Cork Xylo, Seed Xylo, Seed Mal, Vibra Mal, Log Mal, Toy Mal, Bamboo Mal, Steel Mal, Seed Mlt, Bamboo M9"
+],
+[
+"13 Plucks and Guitars",
+"Lute Pick, Zither Gtr, Banjo Gtr, String Gtr, Muted Gtr, Picked Gtr, Koto Gtr, Lute Plk, Delta Pick, Folk Gtr, Rustic Gtr, Koto Pick, Lute Gtr, Zither Plk, Nylon Pick, Steel Pick, Folk Pick, Koto Plk, Nylon Gtr, Rustic Plk, Steel Gtr, Picked Plk, String Plk, Muted Pick, Folk Plk, Banjo Plk, Delta Plk, Muted Plk, Steel Plk, Banjo Pick, Nylon Plk, Delta Gtr"
+],
+[
+"14 Flutes and Reeds",
+"Airy Reed, Wood Reed, Forest Flt, Breath Flt, Breath Wnd, Reed Flt, Shep Flt, Airy Flt, Wood Wnd, Wood Flt, Lilt Reed, Lilt Flt, Shep Wnd, Glade Reed, Oboe Reed, Reed Wnd, Mellow Flt, Oboe Flt, Bamboo Flt, Forest Wnd, Pan Flt, Pan Reed, Glade Flt, Mellow Wnd, Shep Reed, Pan Wnd, Bamboo Wnd, Airy Wnd, Glade Wnd, Oboe Wnd, Lilt Wnd, Airy R2"
+],
+[
+"15 House and Garage Stabs",
+"Minor Chd, Vocal Stb, Terrac Chd, Minor Stab, Skippy Stb, Canal Stab, Dub Chd, Skippy Chd, Dub Stab, Loft Stb, Strobe Stb, Swing Chd, Rave Chd, Terrac Stb, Swing Stab, Canal Stb, Minor Stb, Bubble Chd, Rave Stb, Bounce Stb, Vocal Stab, Rave Stab, Bubble Stb, Vocal Chd, Bounce Chd, Canal Chd, Loft Stab, Swing Stb, Dub Stb, Loft Chd, Strobe Chd, Bounce S8"
+],
+[
+"16 Drum and Bass and Techno",
+"Acid Grnd, Nitro Gr, Acid Neuro, Venom Gr, Rust Grnd, Torque Gr, Static Gr, Rust Gr, Rust Neuro, Reactr Gr, Diesel Gr, Venom Grnd, Metal Gr, Acid Gr, Snarl Grnd, Metal Grnd, Hornet Gr, Venom G7, Snarl Gr, Nitro Grnd, Foghrn Gr, Hornet N4, Venom G3, Venom G8, Snarl G6, Rust G6, Snarl G2, Static G2, Rust G7, Foghrn N8, Snarl G4, Rust N3"
+]
+],
+"wt": {
+"Bright and Buzzy": 168,
+"Glassy and Digital": 70,
+"Vocal and Resonant": 235,
+"Warm and Full": 347,
+"Smooth and Dark": 143,
+"Hollow": 37
+},
+"packs": [
+[
+"House Essentials",
+[
+[
+"Bass",
+60
+],
+[
+"Organ",
+35
+],
+[
+"Piano",
+30
+],
+[
+"Chord Stabs",
+50
+],
+[
+"Plucks",
+35
+],
+[
+"Leads",
+30
+],
+[
+"Pads",
+30
+],
+[
+"Strings",
+10
+],
+[
+"Effects",
+20
+]
+]
+],
+[
+"UK Garage",
+[
+[
+"Bass",
+60
+],
+[
+"Stabs",
+45
+],
+[
+"Organ",
+25
+],
+[
+"Keys",
+30
+],
+[
+"Plucks",
+25
+],
+[
+"Bells",
+15
+],
+[
+"Pads",
+20
+],
+[
+"Leads",
+20
+],
+[
+"Vox",
+10
+]
+]
+],
+[
+"Drum &amp; Bass",
+[
+[
+"Growl Bass",
+60
+],
+[
+"Reese",
+40
+],
+[
+"Sub",
+20
+],
+[
+"Stabs",
+40
+],
+[
+"Pads",
+45
+],
+[
+"Leads",
+25
+],
+[
+"Keys",
+20
+],
+[
+"Plucks and Bells",
+25
+],
+[
+"Effects",
+25
+]
+]
+],
+[
+"Sub &amp; Reese Bass",
+[
+[
+"Sub",
+70
+],
+[
+"Reese",
+80
+],
+[
+"Long 808 Style",
+25
+],
+[
+"Moving Bass",
+25
+]
+]
+],
+[
+"Techno",
+[
+[
+"Acid",
+50
+],
+[
+"Stabs",
+50
+],
+[
+"Bass",
+35
+],
+[
+"Sequence Plucks",
+40
+],
+[
+"Leads",
+25
+],
+[
+"Drones and Pads",
+30
+],
+[
+"Effects",
+20
+]
+]
+],
+[
+"Analogue Legends",
+[
+[
+"Bass",
+90
+],
+[
+"Leads",
+80
+],
+[
+"Brass",
+45
+],
+[
+"Strings",
+50
+],
+[
+"Pads",
+85
+],
+[
+"Keys",
+65
+],
+[
+"Poly Synths",
+45
+],
+[
+"Effects",
+40
+]
+]
+],
+[
+"Soul &amp; R&amp;B",
+[
+[
+"Electric Piano",
+45
+],
+[
+"Organ",
+35
+],
+[
+"Clav",
+20
+],
+[
+"Bass",
+40
+],
+[
+"Leads",
+30
+],
+[
+"Strings",
+25
+],
+[
+"Brass",
+20
+],
+[
+"Pads",
+20
+],
+[
+"Piano",
+15
+]
+]
+],
+[
+"Orchestra",
+[
+[
+"Strings",
+30
+],
+[
+"Short and Plucked Strings",
+18
+],
+[
+"Tremolo",
+9
+],
+[
+"Brass",
+22
+],
+[
+"Short Brass",
+10
+],
+[
+"Woodwind",
+20
+],
+[
+"Short Woodwind",
+8
+],
+[
+"Ensembles",
+15
+],
+[
+"Harp and Mallets",
+10
+],
+[
+"Cinematic Pads",
+8
+]
+]
+],
+[
+"World Instruments",
+[
+[
+"Plucked",
+35
+],
+[
+"Thumb Pianos and Balafon",
+30
+],
+[
+"Flutes and Ocarinas",
+30
+],
+[
+"Harmonicas and Reeds",
+18
+],
+[
+"Old Keyboards",
+15
+],
+[
+"Bells and Glass",
+12
+],
+[
+"Atmospheres",
+10
+]
+]
+],
+[
+"Drum Machines",
+[
+[
+"House",
+14
+],
+[
+"UK Garage",
+12
+],
+[
+"Drum and Bass",
+12
+],
+[
+"Techno",
+14
+],
+[
+"Long Boom",
+12
+],
+[
+"Electro",
+10
+],
+[
+"Disco and Funk",
+8
+],
+[
+"Soul and R&B",
+8
+],
+[
+"Reggae and Dub",
+5
+],
+[
+"Lo-Fi",
+5
+]
+]
+]
+]
+}

@@ -45,3 +45,4 @@ dialog{width:min(740px,100vw - 24px);max-height:calc(100dvh - 24px);border:0;bor
 .tube{border-top:3px solid var(--orange);background:var(--raised);padding:clamp(32px,5vw,56px) 0}.tube .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px clamp(24px,5vw,64px)}.tube .w>div{flex:1 1 340px}.tube p{margin:10px 0 0;color:var(--soft);font-size:19px;max-width:58ch}.tube .btn{flex:none}
 
 .new{display:inline-block;vertical-align:middle;font:700 14px Lato,Arial;background:var(--orange);color:#17181d;border-radius:4px;padding:3px 9px;margin-left:6px}.others{margin:18px 0 0}.head .others{font-size:17px}
+.listen{background:var(--panel);border-radius:6px;padding:22px clamp(18px,3vw,32px);margin:34px 0 40px}.listen p{margin:4px 0 14px;color:var(--soft)}.listen audio{width:100%;max-width:640px;display:block;color-scheme:dark}
