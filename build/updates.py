@@ -2,7 +2,7 @@
 For each release: add it on top of its list here, set its number in CURRENT, then run this file."""
 import json,pathlib,re,html,datetime
 W=pathlib.Path(__file__).resolve().parent.parent/'public'
-CURRENT=dict(studio='0.1.3',dj='1.1.5',apex='2.4.2',editor='4.0.2',effects='1.0',expansion='1.0')
+CURRENT=dict(studio='0.1.3',dj='1.1.5',apex='2.4.2',editor='4.0.2',effects='1.0',expansion='1.1')
 H={
 'studio':('Candilix Studio','studio','Candilix DAW',[
  ('0.1.3','2027-01-01',['The screen follows the song while it plays.',
@@ -29,7 +29,9 @@ H={
  ('2.4.1','2026-12-29',['All six tabs always show: Notes, Scope, Spectrum, Wave, Filter and Envelope.','Notes brings the bigger piano roll back to its small size.'])]),
 'editor':('Candilix Editor','editor','Candilix Editor',[('4.0.2','2026-12-31',['First version, built from Audacity 4.0.2.'])]),
 'effects':('Candilix Effects','plugins#effects','Candilix Effects',[('1.0','2026-12-31',['First version, with 29 effects.'])]),
-'expansion':('Candilix Expansion Pack','plugins','Expansion Pack',[('1.0','2027-01-01',['First version.'])]),
+'expansion':('Candilix Expansion Pack','plugins','Expansion Pack',[
+ ('1.1','2027-01-01',['Sounds that were too much alike are now clearly different: 1,892 in Session and 351 in FM Pro.','There is a small update if you have version 1.0.','A song that used a rebuilt sound plays the new one. Names and places are the same.']),
+ ('1.0','2027-01-01',['First version.'])]),
 }
 NOTE={'apex':'The numbers are APEX Pro\'s. 2.4.2 comes in Studio Pack 1.4.2.'}
 n=lambda v:tuple(map(int,v.split('.')))
