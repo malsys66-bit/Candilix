@@ -2,12 +2,24 @@
 For each release: add it on top of its list here, set its number in CURRENT, then run this file."""
 import json,pathlib,re,html,datetime
 W=pathlib.Path(__file__).resolve().parent.parent/'public'
-CURRENT=dict(studio='0.1.1',dj='1.1.4',apex='2.4.2',editor='4.0.2',effects='1.0',expansion='1.0')
+CURRENT=dict(studio='0.1.3',dj='1.1.5',apex='2.4.2',editor='4.0.2',effects='1.0',expansion='1.0')
 H={
 'studio':('Candilix Studio','studio','Candilix DAW',[
+ ('0.1.3','2027-01-01',['The screen follows the song while it plays.',
+  'The tempo can be typed, stepped with arrows, turned with the mouse wheel or dragged.',
+  'The tempo you set stays put when the song starts again.',
+  'The magnifier zooms in and out while the song plays, and has - and + buttons.',
+  'You can change instruments and presets while the song plays.',
+  'Right-click an instrument in the arranger to open or replace it.',
+  'Instrument windows such as APEX Pro stay in front of the arranger.',
+  'A plugin\'s own presets show in the Presets menu, and can be picked again.',
+  'The pattern list is grouped by instrument, and empty tracks are hidden.',
+  'The five buttons beside the tempo say what they do, and if they are on or off.',
+  'Check for updates lists what was fixed before you download.']),
  ('0.1.1','2026-12-30',['Tells you when there is a new version.','FL Studio\'s own plugin is left out of the plugin scan, because scanning it started the whole of FL Studio.']),
  ('0.1.0','2026-12-29',['First version.'])]),
 'dj':('Candilix DJ','dj','Candilix DJ',[
+ ('1.1.5','2027-01-01',['Check for Updates lists what was fixed in each new version before you download.']),
  ('1.1.4','2026-12-31',['Automix stays on decks 1 and 2.','Press play on a deck and the slider fades across to it.','Played songs leave the Automix list, and the next one loads.','Song pictures show in the Automix list.','Repeat starts switched off and has a name on its button.','The song list is always visible, also with 4 decks.']),
  ('1.1.3','2026-12-31',['Decks have names and an Eject button.','Only songs you add go into Automix, never a whole folder.','The Automix button is in the mixer.','Hidden decks stay empty.','The PC\'s microphone is left alone when the program starts.']),
  ('1.1.2','2026-12-30',['Tells you when there is a new version.','Check for Updates is in the Help menu.']),
